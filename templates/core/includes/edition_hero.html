@@ -1,0 +1,28 @@
+{% load static %}
+{# Banner of the «ESIEM 20XX» pages: edition, date, venue, schedule and countdown (inspo «ESIEM 2027 (header)»). #}
+<section class="relative overflow-hidden bg-azul-oscuro">
+  <img src="{% static 'img/web/hero-hall-etsi.jpg' %}" alt="" class="absolute inset-0 w-full h-full object-cover" aria-hidden="true">
+  <div class="absolute inset-0 bg-gradient-to-r from-azul/90 via-[#3a2160]/70 to-rojo/60"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+    <div>
+      <h1 class="text-5xl sm:text-7xl logo-esiem-bold leading-none">ESIEM <span class="text-grad-gold-red pr-2">{{ event.year }}</span></h1>
+      <p class="mt-3 text-xl sm:text-2xl font-bold">{% if event.event_date %}{{ event.event_date|date:"l j \d\e F \d\e Y"|capfirst }}{% else %}Fecha por confirmar{% endif %}</p>
+      <p class="mt-1 text-base sm:text-xl text-white/95">En la Escuela Técnica Superior de Ingeniería de Sevilla</p>
+      {% if event.schedule %}<p class="mt-1 text-base sm:text-xl text-white/95">De {{ event.schedule.0 }} a {{ event.schedule.1 }} h</p>{% endif %}
+      <p class="inline-block mt-5 px-4 py-1.5 rounded-full border-2 border-white/80 text-xs sm:text-sm font-bold">{{ event.edition_roman }} Edición Encuentro Sobre Ingeniería y Empleo</p>
+    </div>
+    {% if event.event_date %}
+    <div>
+      <div id="countdown" class="flex gap-2.5 sm:gap-3" data-target="{{ event.event_date|date:'c' }}" aria-live="off" aria-label="Cuenta atrás">
+        <div class="countdown-tile"><strong data-unit="days">--</strong><span>días</span></div>
+        <div class="countdown-tile"><strong data-unit="hours">--</strong><span>horas</span></div>
+        <div class="countdown-tile"><strong data-unit="minutes">--</strong><span>min</span></div>
+        <div class="countdown-tile"><strong data-unit="seconds">--</strong><span class="normal-case">seg</span></div>
+      </div>
+      <p id="countdown-done" class="text-2xl font-extrabold text-oro" hidden>¡El encuentro ya ha comenzado!</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% include 'core/includes/subnav.html' %}
+<script src="{% static 'js/countdown.js' %}" defer></script>

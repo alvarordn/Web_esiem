@@ -1,0 +1,31 @@
+{% load static %}
+{% comment %}
+Horizontal photo gallery with arrow buttons (static/js/gallery.js). Params: gallery_id, kicker, title, subtitle (optional).
+`gallery` (list of {src, title, caption}) comes from the view.
+{% endcomment %}
+<div>
+  <div class="flex items-end justify-between gap-4 mb-6">
+    <div>
+      <span class="kicker">{{ kicker }}</span>
+      <h2 class="text-2xl sm:text-3xl text-slate-800 mt-1">{{ title }}</h2>
+      {% if subtitle %}<p class="text-sm text-slate-500 mt-1">{{ subtitle }}</p>{% endif %}
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" data-gallery-scroll="{{ gallery_id }}" data-step="-1" aria-label="Desplazar a la izquierda" class="w-11 h-11 rounded-full bg-white border border-slate-200 hover:border-slate-300 shadow-sm flex items-center justify-center text-slate-700 font-bold transition-transform hover:scale-105">←</button>
+      <button type="button" data-gallery-scroll="{{ gallery_id }}" data-step="1" aria-label="Desplazar a la derecha" class="w-11 h-11 rounded-full grad-red-navy shadow-sm flex items-center justify-center font-bold transition-transform hover:scale-105">→</button>
+    </div>
+  </div>
+  <div id="{{ gallery_id }}" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth snap-x pb-3">
+    {% for photo in gallery %}
+      <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
+        <div class="h-52 overflow-hidden bg-slate-100">
+          <img src="{% static photo.src %}" alt="{{ photo.title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <figcaption class="p-5">
+          <p class="font-extrabold text-sm text-slate-800">{{ photo.title }}</p>
+          <p class="text-xs text-slate-500 mt-1">{{ photo.caption }}</p>
+        </figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+</div>

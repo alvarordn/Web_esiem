@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Mesas redondas{% endblock %}
+
+{% block content %}
+{% include 'core/includes/edition_hero.html' %}
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+  <div class="max-w-3xl mb-10">
+    <span class="kicker">Sesiones temáticas</span>
+    <h2 class="section-title mt-1">Mesas Redondas {{ event.edition_name }}</h2>
+    <p class="text-slate-600 text-sm sm:text-base mt-2">Encuentros sectoriales en las aulas de la ETSi donde profesionales comparten proyectos y tendencias con los estudiantes.</p>
+  </div>
+
+  {# Phase 1: programme being prepared. When the round tables are closed this block becomes their cards. #}
+  <div class="card p-8 sm:p-12 text-center max-w-3xl mx-auto">
+    <span class="w-14 h-14 rounded-2xl grad-red-gold flex items-center justify-center mx-auto mb-5 shadow-sm" aria-hidden="true">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+    </span>
+    <span class="inline-block px-3 py-1 rounded-full bg-oro/20 text-[#8a5d05] text-xs font-bold mb-3">Programa en confección</span>
+    <h3 class="text-2xl text-slate-800">Temáticas y ponentes por confirmar</h3>
+    <p class="text-slate-600 mt-3 leading-relaxed">
+      Actualmente estamos cerrando las temáticas y paneles de empresas participantes{% if table_times %} para los bloques horarios{% if event.event_date %} del <strong class="text-slate-800">{{ event.event_date|date:"j \d\e F \d\e Y" }}</strong>{% endif %} ({% for time in table_times %}{{ time }} h{% if not forloop.last %}{% if forloop.revcounter == 2 %} y {% else %}, {% endif %}{% endif %}{% endfor %}){% endif %}.
+    </p>
+    {% if table_times %}
+      <div class="mt-6 flex flex-wrap justify-center gap-2">
+        {% for time in table_times %}<span class="grad-red-navy text-xs font-bold px-3 py-1.5 rounded-full">Bloque {{ forloop.counter }} · {{ time }} h</span>{% endfor %}
+      </div>
+    {% endif %}
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="{% url 'core:contact' %}?tipo=empresa" class="btn btn-primary">Soy empresa y quiero participar en una mesa</a>
+      <a href="{% url 'core:event' %}" class="btn btn-ghost">Ver el horario de la jornada →</a>
+    </div>
+  </div>
+
+  <figure class="mt-12 relative rounded-3xl overflow-hidden shadow-sm">
+    <img src="{% static 'img/galeria/20.jpg' %}" alt="Mesa redonda de una edición anterior de ESIEM en el Aula 008" loading="lazy" class="w-full h-64 sm:h-80 object-cover">
+    <figcaption class="absolute inset-0 bg-gradient-to-t from-azul/90 via-azul/30 to-transparent flex items-end p-6 sm:p-8">
+      <p class="text-white font-extrabold text-lg sm:text-2xl max-w-xl">Así fueron las mesas redondas de ESIEM 2026 en el <span class="text-grad-gold-red">Aula 008</span></p>
+    </figcaption>
+  </figure>
+</section>
+{% endblock %}

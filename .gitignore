@@ -18,3 +18,6 @@ backups/
 Thumbs.db
 desktop.ini
 _site/
+
+# Client mockups and raw graphic resources (1+ GB; the optimized copies live in static/)
+mejorasweb_Alicia/

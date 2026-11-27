@@ -123,6 +123,24 @@ class EventSettings(models.Model):
         return f'ESIEM {self.year}'
 
     @property
+    def edition_roman(self):
+        """Ordinal of the edition in Roman numerals (ESIEM 2027 is the XXIV edition)."""
+        number = self.year - 2003
+        result = ''
+        for value, letters in ((1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'), (100, 'C'), (90, 'XC'),
+                               (50, 'L'), (40, 'XL'), (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')):
+            while number >= value:
+                result += letters
+                number -= value
+        return result
+
+    @property
+    def schedule(self):
+        """(first, last) time of the programme, e.g. ('09:30', '17:30'); None without times."""
+        times = [time for time, _ in self.programme_items if time]
+        return (times[0], times[-1]) if times else None
+
+    @property
     def programme_items(self):
         """[(time, activity)] parsed from the programme text."""
         items = []
@@ -132,3 +150,35 @@ class EventSettings(models.Model):
             time, sep, activity = line.partition('|')
             items.append((time.strip(), activity.strip()) if sep else ('', line.strip()))
         return items
+
+
+class ContactMessage(models.Model):
+    """Message sent from the public «Contacto» page; the organization reads them in the Django admin."""
+
+    class Kind(models.TextChoices):
+        COMPANY = 'empresa', 'Empresa / Entidad'
+        STUDENT = 'estudiante', 'Estudiante / Visitante'
+
+    class Interest(models.TextChoices):
+        STAND = 'stand', 'Stand corporativo en ESIEM'
+        STAND_TABLE = 'stand_mesa', 'Stand + participación en mesa redonda temática'
+        CHAIR = 'catedra', 'Información sobre Cátedra de Empresa / evento exclusivo en la ETSi'
+        OTHER = 'otra', 'Otra consulta institucional'
+
+    kind = models.CharField('motivo', max_length=12, choices=Kind.choices, default=Kind.COMPANY)
+    name = models.CharField('nombre y apellidos', max_length=150)
+    email = models.EmailField('correo electrónico')
+    company = models.CharField('empresa / entidad', max_length=200, blank=True)
+    phone = models.CharField('teléfono', max_length=40, blank=True)
+    interest = models.CharField('modalidad de interés', max_length=12, choices=Interest.choices, blank=True)
+    message = models.TextField('mensaje')
+    created_at = models.DateTimeField('recibido', auto_now_add=True)
+    handled = models.BooleanField('atendido', default=False)
+
+    class Meta:
+        verbose_name = 'mensaje de contacto'
+        verbose_name_plural = 'mensajes de contacto'
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'{self.name} · {self.get_kind_display()}'

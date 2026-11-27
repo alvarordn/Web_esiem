@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Ediciones Anteriores{% endblock %}
+
+{% block content %}
+{# Banner with title, description and cumulative figures #}
+<section class="relative overflow-hidden bg-azul-oscuro text-white">
+  <img src="{% static 'img/galeria/5.jpg' %}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover">
+  <div class="absolute inset-0 bg-gradient-to-r from-azul/90 via-[#3a2160]/75 to-rojo/60"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <div class="max-w-3xl">
+      <p class="inline-block px-4 py-1.5 rounded-full border-2 border-white/80 text-xs sm:text-sm font-bold">Histórico ESIEM · Desde 2003</p>
+      <h1 class="mt-5 text-4xl sm:text-6xl logo-esiem-bold leading-[1.05]">Ediciones <span class="text-grad-gold-red pr-2">Anteriores</span></h1>
+      <p class="mt-4 text-base sm:text-lg text-white/90 leading-relaxed">Más de veinte años consolidando el encuentro de referencia entre los estudiantes de la Escuela Técnica Superior de Ingeniería de Sevilla y el tejido industrial nacional e internacional.</p>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-10">
+      {% for value, label, highlight in figures %}
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5">
+          <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">{% if highlight %}<span class="text-grad-gold-red">{{ value }}</span>{% else %}{{ value }}{% endif %}</p>
+          <p class="text-xs sm:text-sm text-white/85 mt-1">{{ label }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-20">
+  {# Timeline #}
+  <section>
+    <div class="max-w-3xl mb-10">
+      <span class="kicker">Evolución del encuentro</span>
+      <h2 class="section-title mt-1">Histórico de ediciones</h2>
+      <p class="text-slate-600 text-sm sm:text-base mt-2">Recorre los hitos de las últimas convocatorias y consulta los catálogos oficiales de empresas participantes.</p>
+    </div>
+    <ol class="relative border-l-2 border-slate-200 ml-3 sm:ml-5 space-y-8">
+      {% for edition in editions %}
+        <li class="pl-7 sm:pl-10 relative">
+          <span aria-hidden="true" class="absolute -left-[11px] top-7 w-5 h-5 rounded-full border-[3px] border-fondo shadow {% if edition.highlight %}grad-red-gold{% else %}grad-red-navy{% endif %}"></span>
+          <article class="card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="{% if edition.highlight %}grad-red-gold{% else %}grad-red-navy{% endif %} text-xs font-extrabold px-3 py-1 rounded-full">{{ edition.name }}</span>
+                <span class="text-xs font-semibold text-slate-500">{{ edition.date }}</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-bold">{{ edition.companies }}</span>
+              </div>
+              <h3 class="text-xl text-slate-800">{{ edition.title }}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">{{ edition.text }}</p>
+            </div>
+            {% if edition.link %}
+              <a href="{{ edition.link.1 }}" target="_blank" rel="noopener" class="btn btn-primary shrink-0">📄 {{ edition.link.0 }}</a>
+            {% else %}
+              <span class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-400 text-xs sm:text-sm font-medium shrink-0">{{ edition.note }}</span>
+            {% endif %}
+          </article>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  {% if tv_video %}
+  {# Canal Sur report on ESIEM 2025 #}
+  <section class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <div class="lg:col-span-5 space-y-3">
+      <span class="kicker">ESIEM en los medios</span>
+      <h2 class="section-title">ESIEM 2025 en Canal Sur</h2>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Reportaje informativo de Canal Sur sobre el encuentro: empresas, estudiantes y organización en la Escuela Técnica Superior de Ingeniería de Sevilla.</p>
+    </div>
+    <div class="lg:col-span-7">
+      <video class="w-full rounded-3xl shadow-xl bg-azul-oscuro aspect-video" controls preload="none" playsinline
+             poster="{% static 'img/galeria/5.jpg' %}">
+        <source src="{% static 'video/canalsur.mp4' %}" type="video/mp4">
+        Tu navegador no puede reproducir este vídeo.
+      </video>
+    </div>
+  </section>
+  {% endif %}
+
+  {# Gallery #}
+  {% include 'core/includes/gallery.html' with gallery_id='galeria-anteriores' kicker='Fotografías reales' title='Galería de ediciones anteriores' subtitle='Desliza horizontalmente para recorrer los stands, aulas y momentos de networking.' %}
+
+  {# Companies wall #}
+  <section class="card p-8 sm:p-12">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="kicker">Confianza empresarial</span>
+      <h2 class="section-title mt-1">Algunas de las empresas que han participado</h2>
+      <p class="text-sm sm:text-base text-slate-600 mt-2">Compañías líderes en aeronáutica, energía, consultoría, defensa, telecomunicaciones e infraestructuras han confiado en ESIEM para captar talento.</p>
+    </div>
+    <ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+      {% for name in past_companies %}
+        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">{{ name }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {# Final CTA #}
+  <section class="grad-red-navy rounded-3xl p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl relative overflow-hidden">
+    <div class="wave-lines absolute inset-0 pointer-events-none"></div>
+    <div class="relative">
+      <h2 class="text-2xl sm:text-3xl">¿Quieres formar parte de <span class="text-grad-gold-red">{{ event.edition_name }}</span>?</h2>
+      <p class="text-white/85 mt-2 max-w-2xl">Reserva el espacio de tu empresa{% if event.event_date %} para el próximo {{ event.event_date|date:"j \d\e F \d\e Y" }}{% endif %} o consulta todas las novedades de la {{ event.edition_roman }} edición.</p>
+    </div>
+    <div class="relative flex flex-wrap gap-3 shrink-0">
+      <a href="{% url 'core:contact' %}?tipo=empresa" class="btn btn-accent">Solicitar stand para empresa</a>
+      <a href="{% url 'core:event' %}" class="btn btn-glass">Ver {{ event.edition_name }}</a>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/gallery.js' %}" defer></script>
+{% endblock %}

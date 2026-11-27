@@ -1,9 +1,17 @@
+from django.conf import settings
+from django.contrib.staticfiles import finders
 from django.http import Http404
-from django.shortcuts import render
+from django.shortcuts import redirect, render
+from django.templatetags.static import static
+from django.urls import reverse
 
 from crm.models import Company, Sector
 
 from . import content
+from .forms import ContactForm
+from .models import ContactMessage, EventSettings
+
+IMAGE_EXTENSIONS = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg')
 
 
 def _public_companies():
@@ -11,6 +19,7 @@ def _public_companies():
     result = []
     for company in companies:
         doc = getattr(company, 'documentation', None)
+        advert = doc.advert if doc and doc.advert else None
         result.append({
             'name': company.name,
             'sector': company.sector,
@@ -18,15 +27,33 @@ def _public_companies():
             'summary': company.summary,
             'website': company.website,
             'logo': doc.logo.url if doc and doc.logo else '',
+            # The advert is catalogue material: shown as «Convocatoria destacada» in the company card.
+            'advert': advert.url if advert else '',
+            'advertIsImage': bool(advert) and advert.name.lower().endswith(IMAGE_EXTENSIONS),
         })
     return result
+
+
+def _gallery():
+    return [{'src': path, 'title': title, 'caption': caption} for path, title, caption in content.GALLERY]
 
 
 def home(request):
     return render(request, 'core/home.html', {
         'home_figures': content.HOME_FIGURES,
         'organizers': content.ORGANIZERS,
-        'featured_companies': _public_companies()[:12],
+        'carousel': content.HOME_CAROUSEL,
+        'carousel_urls': [{'src': static(path), 'alt': alt} for path, alt in content.HOME_CAROUSEL],
+    })
+
+
+def event_info(request):
+    return render(request, 'core/event.html', {
+        'gallery': _gallery(),
+        'documents': content.EVENT_DOCUMENTS,
+        'organizers': content.ORGANIZERS,
+        'map_url': content.MAP_EMBED_URL,
+        'transport': content.TRANSPORT,
     })
 
 
@@ -34,17 +61,19 @@ def letter(request):
     return render(request, 'core/letter.html')
 
 
-def etsi(request):
-    return render(request, 'core/etsi.html', {
-        'figures': content.ETSI_FIGURES,
-        'pars': content.ETSI_PARS,
-        'pars_url': content.ETSI_PARS_URL,
-        'studies_url': content.ETSI_STUDIES_URL,
-        'degrees': content.ETSI_DEGREES,
-        'masters': content.ETSI_MASTERS,
-        'double_masters': content.ETSI_DOUBLE_MASTERS,
-        'doctorates': content.ETSI_DOCTORATES,
+def directory(request):
+    companies = _public_companies()
+    used_sectors = {c['sector'] for c in companies}
+    return render(request, 'core/directory.html', {
+        'companies': companies,
+        'sectors': [(value, label) for value, label in Sector.choices if value in used_sectors],
     })
+
+
+def round_tables(request):
+    event = EventSettings.load()
+    times = [time for time, activity in event.programme_items if time and 'mesa redonda' in activity.lower()]
+    return render(request, 'core/round_tables.html', {'table_times': times})
 
 
 def exhibitors(request):
@@ -61,16 +90,16 @@ def exhibitors(request):
     })
 
 
-def event_info(request):
-    return render(request, 'core/event.html')
-
-
-def directory(request):
-    companies = _public_companies()
-    used_sectors = {c['sector'] for c in companies}
-    return render(request, 'core/directory.html', {
-        'companies': companies,
-        'sectors': [(value, label) for value, label in Sector.choices if value in used_sectors],
+def etsi(request):
+    return render(request, 'core/etsi.html', {
+        'figures': content.ETSI_FIGURES,
+        'pars': content.ETSI_PARS,
+        'pars_url': content.ETSI_PARS_URL,
+        'studies_url': content.ETSI_STUDIES_URL,
+        'degrees': content.ETSI_DEGREES,
+        'masters': content.ETSI_MASTERS,
+        'double_masters': content.ETSI_DOUBLE_MASTERS,
+        'doctorates': content.ETSI_DOCTORATES,
     })
 
 
@@ -78,12 +107,37 @@ def chairs(request):
     return render(request, 'core/chairs.html', {'chairs': content.CHAIRS, 'chairs_url': content.CHAIRS_URL})
 
 
+def past_editions(request):
+    return render(request, 'core/past_editions.html', {
+        'figures': content.PAST_FIGURES,
+        'editions': content.PAST_EDITIONS,
+        'gallery': _gallery(),
+        'past_companies': content.PAST_COMPANIES,
+        # Canal Sur report (compressed copy of recursos_graficos/vid); the block is hidden until the file exists.
+        'tv_video': finders.find('video/canalsur.mp4') is not None,
+    })
+
+
 def organizers(request):
     return render(request, 'core/organizers.html', {'organizers': content.ORGANIZERS})
 
 
-def follow(request):
-    return render(request, 'core/follow.html')  # social_links comes from the context processor
+def contact(request):
+    """«Contacto»: the message is stored as a ContactMessage (Django admin). ?tipo=empresa|estudiante preselects
+    the reason; after sending, the page shows the confirmation (?enviado=1)."""
+    if request.method == 'POST' and not getattr(settings, 'STATIC_EXPORT', False):
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect(f"{reverse('core:contact')}?enviado=1#formulario")
+    else:
+        kind = request.GET.get('tipo')
+        form = ContactForm(initial={'kind': kind if kind in ContactMessage.Kind.values else ContactMessage.Kind.COMPANY})
+    return render(request, 'core/contact.html', {
+        'form': form,
+        'sent': request.GET.get('enviado') == '1',
+        'people': content.CONTACT_PEOPLE,
+    })
 
 
 LEGAL_PAGES = {

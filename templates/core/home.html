@@ -3,109 +3,226 @@
 {% block title %}{{ event.edition_name }}{% endblock %}
 
 {% block content %}
-<section class="relative overflow-hidden bg-azul text-white">
-  <img src="{% static 'img/esiem-isotipo.svg' %}" alt="" aria-hidden="true" class="absolute -right-24 -bottom-24 w-[420px] md:w-[560px] opacity-15 pointer-events-none select-none">
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24">
-    <p class="uppercase tracking-[.2em] text-oro font-bold text-sm">Encuentro Sobre Ingeniería y Empleo</p>
-    <h1 class="text-5xl md:text-7xl mt-3">{{ event.edition_name }}</h1>
-    <p class="mt-4 text-lg md:text-xl max-w-2xl text-blue-100">
-      La feria de empleo y talento de la Escuela Técnica Superior de Ingeniería de la Universidad de Sevilla.
-    </p>
-    <p class="mt-6 text-lg font-semibold">
-      {% if event.event_date %}{{ event.event_date|date:"l j \d\e F \d\e Y" }}{% else %}Fecha por confirmar{% endif %}
-      <span class="opacity-70 font-normal">· {{ event.venue }}</span>
-    </p>
+{# 1. Hero with background video #}
+<section id="inicio" class="relative">
+  <div class="relative w-full min-h-[540px] lg:min-h-[620px] flex items-center overflow-hidden bg-slate-900">
+    <img src="{% static 'img/web/hero-hall-etsi.jpg' %}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover">
+    <video autoplay muted loop playsinline preload="auto" poster="{% static 'img/web/hero-hall-etsi.jpg' %}" class="absolute inset-0 w-full h-full object-cover" aria-hidden="true">
+      <source src="{% static 'video/hero.mp4' %}" type="video/mp4">
+    </video>
+    <div class="absolute inset-0 z-[1] bg-gradient-to-r from-slate-950/85 via-slate-900/65 to-slate-900/30"></div>
 
-    {% if event.event_date %}
-    <div id="countdown" class="mt-8 flex flex-wrap gap-3" data-target="{{ event.event_date|date:'c' }}" aria-live="polite">
-      <div class="countdown-unit"><strong data-unit="days">--</strong><span>días</span></div>
-      <div class="countdown-unit"><strong data-unit="hours">--</strong><span>horas</span></div>
-      <div class="countdown-unit"><strong data-unit="minutes">--</strong><span>minutos</span></div>
-      <div class="countdown-unit"><strong data-unit="seconds">--</strong><span>segundos</span></div>
-    </div>
-    <p id="countdown-done" class="mt-8 text-2xl font-display text-oro" hidden>¡El encuentro ya ha comenzado!</p>
-    {% endif %}
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-medium mb-6">
+          <span class="w-2 h-2 rounded-full bg-oro animate-pulse"></span>
+          <span>{{ event.edition_roman }} Edición · {% if event.event_date %}{{ event.event_date|date:"j \d\e F \d\e Y" }}{% else %}fecha por confirmar{% endif %} · ETSi Sevilla</span>
+        </div>
 
-    <div class="mt-10 flex flex-wrap gap-3">
-      <a href="{% url 'core:directory' %}" class="btn btn-accent">Ver empresas participantes</a>
-      <a href="{% url 'core:letter' %}" class="btn border-white/40 text-white hover:bg-white/10">Carta del director</a>
-      {% if not static_export %}<a href="{% url 'accounts:register' %}" class="btn border-white/40 text-white hover:bg-white/10">Soy empresa invitada</a>{% endif %}
-    </div>
-  </div>
-</section>
+        <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.08] mb-5">
+          Conectamos el talento de la <span class="text-grad-gold-red pr-1">ETSi</span> con la industria del futuro.
+        </h1>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-8 relative">
-  <div class="card grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-gray-200 overflow-hidden">
-    {% for value, label in home_figures %}
-      <div class="p-6 text-center">
-        <p class="font-display text-4xl {% cycle 'text-oro' 'text-azul' 'text-rojo' 'text-azul' %}">{{ value }}</p>
-        <p class="text-sm text-gray-600 mt-1">{{ label }}</p>
+        <p class="text-base sm:text-lg text-slate-100 leading-relaxed max-w-2xl mb-8">
+          El <strong class="font-bold text-white">Encuentro Sobre Ingeniería y Empleo (ESIEM)</strong> reúne cada año en Sevilla a más de 70 empresas líderes y a miles de futuros ingenieros en una jornada de stands, mesas redondas y oportunidades reales.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="{% url 'core:event' %}" class="grad-red-gold px-7 py-3.5 rounded-xl text-white font-bold text-sm shadow-lg hover:brightness-105 transition-all inline-flex items-center gap-2">
+            <span>Explorar {{ event.edition_name }}</span><span aria-hidden="true">→</span>
+          </a>
+          <a href="{% url 'core:contact' %}?tipo=empresa" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/40 text-white font-bold text-sm transition-all">
+            Participar como empresa
+          </a>
+        </div>
       </div>
-    {% endfor %}
+    </div>
+  </div>
+
+  {# Figures bar overlapping the hero #}
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 sm:-mt-14 relative z-20">
+    <div class="bg-white rounded-2xl shadow-xl shadow-slate-200/80 border border-slate-100 py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-slate-200/80">
+      {% for prefix, value, label in home_figures %}
+        <div class="px-6 sm:px-7 py-3 lg:py-0 flex flex-col justify-center">
+          <p class="{% if prefix %}text-3xl sm:text-4xl{% else %}text-2xl sm:text-3xl{% endif %} font-extrabold text-slate-800 tracking-tight whitespace-nowrap">{% if prefix %}<span class="text-grad-gold-red">{{ prefix }}</span>{% endif %}{{ value }}</p>
+          <p class="text-xs text-slate-500 mt-2 leading-snug">{{ label }}</p>
+        </div>
+      {% endfor %}
+    </div>
   </div>
 </section>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 mt-12">
-  {% include 'core/includes/participation_cta.html' %}
-</section>
-
-<section class="max-w-7xl mx-auto px-4 sm:px-6 mt-16 grid gap-6 md:grid-cols-3">
-  <a href="{% url 'core:event' %}" class="card p-6 hover:border-azul transition-colors group">
-    <p class="text-sm font-bold text-oro uppercase tracking-wider">La jornada</p>
-    <h2 class="text-2xl mt-2 group-hover:text-azul">Programa de {{ event.edition_name }}</h2>
-    <p class="text-gray-600 mt-2">Stands de empresas, presentaciones y mesas redondas durante toda la jornada.</p>
-  </a>
-  <a href="{% url 'core:directory' %}" class="card p-6 hover:border-azul transition-colors group">
-    <p class="text-sm font-bold text-rojo uppercase tracking-wider">Directorio</p>
-    <h2 class="text-2xl mt-2 group-hover:text-azul">Empresas expositoras</h2>
-    <p class="text-gray-600 mt-2">Filtra por sector y descubre qué empresas estarán presentes este año.</p>
-  </a>
-  <a href="{% url 'core:letter' %}" class="card p-6 hover:border-azul transition-colors group">
-    <p class="text-sm font-bold text-azul uppercase tracking-wider">Bienvenida</p>
-    <h2 class="text-2xl mt-2 group-hover:text-azul">Carta del director</h2>
-    <p class="text-gray-600 mt-2">Los objetivos y valores que guían el encuentro entre empresas y talento de ingeniería.</p>
-  </a>
-</section>
-
-{% if featured_companies %}
-<section class="max-w-7xl mx-auto px-4 sm:px-6 mt-16">
-  <div class="flex items-end justify-between gap-4">
-    <h2 class="text-3xl">Ya han confirmado</h2>
-    <a href="{% url 'core:directory' %}" class="text-azul font-semibold hover:underline">Ver todas →</a>
+{# 2. What ESIEM is: students vs companies #}
+<section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+  <div class="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
+    <span class="kicker">Un puente directo hacia el empleo</span>
+    <h2 class="section-title mt-1">Una jornada diseñada para impulsar carreras y equipos</h2>
+    <p class="text-slate-600 text-sm sm:text-base mt-4 max-w-2xl mx-auto leading-relaxed">
+      Organizado conjuntamente por la Dirección de la <strong class="font-bold text-slate-800">ETSi</strong> y sus asociaciones estudiantiles para eliminar barreras entre las aulas y los departamentos de ingeniería.
+    </p>
   </div>
-  <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-    {% for company in featured_companies %}
-      <div class="card logo-tile" title="{{ company.name }}">
-        {% if company.logo %}<img src="{{ company.logo }}" alt="{{ company.name }}" loading="lazy">{% else %}<span class="font-semibold text-center">{{ company.name }}</span>{% endif %}
+
+  <div class="grid md:grid-cols-2 gap-8 items-stretch">
+    <article class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+      <div class="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-100 shrink-0">
+        <img src="{% static 'img/web/tarjeta-estudiante.jpg' %}" alt="Estudiantes conversando en los stands de ESIEM" loading="lazy" class="w-full h-full object-cover">
+        <span class="grad-red-navy absolute bottom-4 left-6 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-md">Como Estudiante</span>
       </div>
-    {% endfor %}
-  </div>
-</section>
-{% endif %}
+      <div class="p-7 sm:p-8 flex-grow flex flex-col">
+        <h3 class="text-2xl font-extrabold text-slate-800">Para Estudiantes de la ETSi</h3>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+          Tanto si estás en los últimos cursos buscando tu <strong class="font-bold text-slate-800">primera oportunidad o prácticas</strong>, como si estás empezando el grado y quieres conocer las <strong class="font-bold text-slate-800">salidas reales de tu especialidad</strong>.
+        </p>
+        <ul class="check-list mt-6 mb-8">
+          <li><span><strong>Contacto cara a cara</strong> con ingenieros y responsables de selección en los stands del hall.</span></li>
+          <li><span><strong>Mesas redondas temáticas</strong> sobre retos tecnológicos, empleabilidad y competencias clave.</span></li>
+          <li><span><strong>Catálogo digital</strong> con los perfiles buscados y canales directos de envío de CV.</span></li>
+        </ul>
+        <a href="{% url 'core:directory' %}" class="mt-auto self-start inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-6 py-3 rounded-xl transition-colors text-sm">
+          <span>Ver empresas participantes</span><span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
 
-{% if not static_export %}
-<section class="max-w-7xl mx-auto px-4 sm:px-6 mt-16">
-  <div class="card p-8 md:p-10 flex flex-col md:flex-row gap-6 md:items-center justify-between border-l-8 border-l-oro">
-    <div>
-      <h2 class="text-3xl">¿Tu empresa ha recibido la invitación?</h2>
-      <p class="text-gray-600 mt-2 max-w-2xl">Regístrate con la clave de invitación para gestionar tu stand, tus asistentes y tu dossier corporativo.</p>
-    </div>
-    <div class="flex gap-3 shrink-0">
-      <a href="{% url 'accounts:register' %}" class="btn btn-primary">Formulario de participación</a>
-    </div>
+    <article class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+      <div class="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-100 shrink-0">
+        <img src="{% static 'img/web/tarjeta-empresa.jpg' %}" alt="Equipo de una empresa atendiendo en su stand" loading="lazy" class="w-full h-full object-cover">
+        <span class="grad-red-navy absolute bottom-4 left-6 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-md">Como Empresa</span>
+      </div>
+      <div class="p-7 sm:p-8 flex-grow flex flex-col">
+        <h3 class="text-2xl font-extrabold text-slate-800">Para Empresas y Organizaciones</h3>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+          Posiciona tu marca empleadora ante <strong class="font-bold text-slate-800">casi 6.000 alumnos</strong> de las <strong class="font-bold text-slate-800">5 ingenierías superiores</strong>, grados Andalucía Tech y másteres especializados de la Universidad de Sevilla.
+        </p>
+        <ul class="check-list mt-6 mb-8">
+          <li><span><strong>Stand equipado</strong> (mobiliario, electricidad y WiFi) con apoyo continuo de alumnos colaboradores.</span></li>
+          <li><span><strong>Difusión en el catálogo oficial</strong>, web y redes sociales antes y durante el evento.</span></li>
+          <li><span>Posibilidad de organizar un <strong>evento o taller exclusivo</strong> en la ETSi durante el año.</span></li>
+        </ul>
+        <a href="{% url 'core:contact' %}?tipo=empresa" class="mt-auto self-start grad-red-gold inline-flex items-center gap-2 font-bold px-6 py-3 rounded-xl shadow-sm hover:brightness-105 transition-all text-sm">
+          <span>Solicitar información de stand</span><span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
   </div>
 </section>
-{% endif %}
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 mt-16">
-  <div class="flex items-end justify-between gap-4">
-    <h2 class="text-3xl">Organizadores</h2>
-    <a href="{% url 'core:organizers' %}" class="text-azul font-semibold hover:underline">Más →</a>
+{# 3. Social networks #}
+<section class="bg-white border-y border-slate-200/80 py-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+    <div class="max-w-2xl">
+      <span class="kicker">Comunidad ESIEM</span>
+      <h2 class="text-2xl sm:text-3xl text-slate-800 mt-1.5 leading-snug">Sigue todas las novedades, empresas confirmadas y el histórico del encuentro en nuestras redes</h2>
+      <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+        Publicamos cada semana las entidades que se suman a {{ event.edition_name }}, los horarios de mesas redondas y los mejores momentos vividos en la Escuela a través de <strong class="text-slate-800">LinkedIn</strong> e <strong class="text-slate-800">Instagram</strong>.
+      </p>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-4 shrink-0">
+      {% for social in social_links %}
+        <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 p-5 rounded-2xl border border-slate-200/80 bg-fondo hover:bg-white hover:shadow-md transition-all">
+          <span class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform" style="background: {{ social.brand }}">
+            <span aria-hidden="true" class="block w-6 h-6 bg-white"
+                  style="-webkit-mask: url('{% static social.icon %}') center / contain no-repeat; mask: url('{% static social.icon %}') center / contain no-repeat;"></span>
+          </span>
+          <span>
+            <span class="block font-extrabold text-sm text-slate-800 group-hover:text-rojo transition-colors">{{ social.title }}</span>
+            <span class="block text-xs text-slate-500 mt-0.5">{{ social.tagline }}</span>
+          </span>
+        </a>
+      {% endfor %}
+    </div>
   </div>
-  {% include 'core/includes/organizer_logos.html' %}
 </section>
+
+{# 4. Past editions preview: gradient wave + carousel #}
+<section class="relative pt-14 pb-16 overflow-hidden">
+  <div class="w-full overflow-hidden leading-none -mb-1">
+    <svg viewBox="0 0 1440 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-14 sm:h-24" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="waveGradTop" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#C81D25" />
+          <stop offset="38%" stop-color="#7B2048" />
+          <stop offset="78%" stop-color="#0B236B" />
+        </linearGradient>
+      </defs>
+      <path d="M0,45 C180,115 360,-15 540,45 C720,105 900,-15 1080,45 C1260,105 1380,15 1440,35 L1440,110 L0,110 Z" fill="url(#waveGradTop)" />
+    </svg>
+  </div>
+
+  <div class="grad-red-navy relative pt-8 pb-36 sm:pb-44 text-white">
+    <div class="wave-lines absolute inset-0 pointer-events-none"></div>
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <p class="text-[11px] font-extrabold uppercase tracking-wider text-oro">Trayectoria consolidada</p>
+      <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mt-2">
+        Más de <span class="text-grad-gold-red">dos décadas</span> impulsando el talento ingeniero en Sevilla
+      </h2>
+      <p class="text-white/85 text-sm sm:text-base mt-4 max-w-2xl mx-auto leading-relaxed">Repasa las cifras, el ambiente en el hall de la ETSi y los catálogos oficiales de empresas que participaron en las últimas ediciones de ESIEM.</p>
+      <div class="mt-6">
+        <a href="{% url 'core:past_editions' %}" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-semibold underline underline-offset-4 transition-all">
+          <span>Ver Ediciones Anteriores</span><span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="carousel" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-28 sm:-mt-36 relative z-20" aria-roledescription="carrusel" aria-label="Fotos de ediciones anteriores">
+    <div class="relative flex items-center justify-center">
+      <button type="button" data-carousel="prev" aria-label="Foto anterior" class="absolute left-2 sm:left-4 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white text-slate-700 shadow-lg flex items-center justify-center font-bold text-xl transition-transform hover:scale-105">‹</button>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center w-full">
+        <button type="button" data-carousel="prev" tabindex="-1" aria-hidden="true" class="hidden md:block md:col-span-3 h-52 lg:h-56 rounded-2xl overflow-hidden shadow-md bg-slate-200 opacity-85 hover:opacity-100 cursor-pointer transition-all">
+          <img data-slot="prev" src="{% static carousel.0.0 %}" alt="" class="w-full h-full object-cover carousel-smooth">
+        </button>
+        <div class="md:col-span-6 h-64 sm:h-72 lg:h-80 rounded-2xl overflow-hidden white-glow-shadow bg-slate-200 transition-all">
+          <img data-slot="curr" src="{% static carousel.1.0 %}" alt="{{ carousel.1.1 }}" class="w-full h-full object-cover carousel-smooth">
+        </div>
+        <button type="button" data-carousel="next" tabindex="-1" aria-hidden="true" class="hidden md:block md:col-span-3 h-52 lg:h-56 rounded-2xl overflow-hidden shadow-md bg-slate-200 opacity-85 hover:opacity-100 cursor-pointer transition-all">
+          <img data-slot="next" src="{% static carousel.2.0 %}" alt="" class="w-full h-full object-cover carousel-smooth">
+        </button>
+      </div>
+
+      <button type="button" data-carousel="next" aria-label="Foto siguiente" class="absolute right-2 sm:right-4 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white text-slate-700 shadow-lg flex items-center justify-center font-bold text-xl transition-transform hover:scale-105">›</button>
+    </div>
+
+    <div class="flex items-center justify-center gap-2 mt-5">
+      {% for src, alt in carousel %}
+        <button type="button" data-carousel-dot="{{ forloop.counter0 }}" aria-label="Imagen {{ forloop.counter }}" class="carousel-dot h-2 rounded-full transition-all {% if forloop.counter0 == 1 %}w-6 grad-red-navy{% else %}w-2 bg-slate-300 hover:bg-slate-400{% endif %}"></button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 5. Photo collage + organizers #}
+<section class="relative pt-4 pb-12 overflow-hidden">
+  <div class="pointer-events-none select-none absolute inset-x-0 bottom-0 flex justify-center items-center z-0 opacity-[0.06]" aria-hidden="true">
+    <img src="{% static 'img/esiem-logo.png' %}" alt="" class="w-[520px] sm:w-[680px] max-w-none object-contain grayscale">
+  </div>
+
+  <div class="w-full mb-14 relative z-10">
+    <div class="grid md:grid-cols-2 gap-4 sm:gap-6 items-center w-full px-4 sm:px-0">
+      <div class="w-full flex items-center justify-center md:-ml-6">
+        <img src="{% static 'img/web/collage-izq.jpg' %}" alt="Estudiantes en el stand de una empresa durante ESIEM" loading="lazy" class="blob-left w-full aspect-[16/10] object-cover shadow-xl shadow-slate-300/60">
+      </div>
+      <div class="w-full flex items-center justify-center md:ml-6 md:mt-16">
+        <img src="{% static 'img/web/collage-der.jpg' %}" alt="Estudiantes conversando a la salida de una mesa redonda de ESIEM" loading="lazy" class="blob-right w-full aspect-[16/10] object-cover shadow-xl shadow-slate-300/60">
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-800 tracking-tight mb-10">Organizado conjuntamente por</h2>
+    {% include 'core/includes/organizer_logos.html' %}
+    <div class="mt-9">
+      <a href="{% url 'core:organizers' %}" class="grad-red-navy text-white font-bold text-xs sm:text-sm px-7 py-3 rounded-full shadow-md hover:opacity-95 transition-opacity inline-flex items-center gap-2">
+        <span>Conocer más sobre los organizadores</span><span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{{ carousel_urls|json_script:"carousel-data" }}
 {% endblock %}
 
 {% block scripts %}
-<script src="{% static 'js/countdown.js' %}" defer></script>
+<script src="{% static 'js/home.js' %}" defer></script>
 {% endblock %}

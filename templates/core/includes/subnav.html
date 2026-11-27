@@ -1,0 +1,10 @@
+{# Pages of the current header section (nav_group from core.context_processors.event), under the page banner. #}
+{% if nav_group and nav_group.children|length > 1 %}
+<nav class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-20 z-30" aria-label="{{ nav_group.label }}">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-8 sm:gap-10 overflow-x-auto no-scrollbar">
+    {% for child in nav_group.children %}
+      <a href="{{ child.url }}" class="subnav-item{% if child.active %} active{% endif %}"{% if child.active %} aria-current="page"{% endif %}>{{ child.label }}</a>
+    {% endfor %}
+  </div>
+</nav>
+{% endif %}

@@ -1,8 +1,9 @@
 {% load static %}
-<div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-7">
   {% for org in organizers %}
-    <a href="{{ org.url }}" target="_blank" rel="noopener noreferrer" class="card logo-tile h-28 hover:border-azul transition-colors" title="{{ org.name }}">
-      {% if org.logo %}<img src="{% static org.logo %}" alt="{{ org.name }}" loading="lazy">{% else %}<span class="font-display text-xl text-azul text-center">{{ org.name }}</span>{% endif %}
+    <a href="{{ org.url }}" target="_blank" rel="noopener noreferrer" title="{{ org.name }}"
+       class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex items-center justify-center h-36 sm:h-44 hover:shadow-md transition-shadow">
+      {% if org.logo %}<img src="{% static org.logo %}" alt="{{ org.name }}" loading="lazy" class="max-h-24 sm:max-h-28 w-auto object-contain">{% else %}<span class="font-extrabold text-xl text-azul text-center">{{ org.name }}</span>{% endif %}
     </a>
   {% endfor %}
 </div>

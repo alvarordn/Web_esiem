@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Contacto{% endblock %}
+
+{% block content %}
+{% include 'core/includes/page_hero.html' with image='img/galeria/esiem2026-voluntarios01.jpg' before='Contacto' subtitle='¿Quieres reservar un stand para tu empresa o tienes alguna duda sobre la jornada? Escríbenos directamente.' pill='Atención a empresas y estudiantes' %}
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+  {# Official contacts #}
+  <div class="lg:col-span-5 space-y-6">
+    <div class="card p-7 space-y-6">
+      {% for person in people %}
+        <div class="{% if not forloop.first %}pt-5 border-t border-slate-100{% endif %}">
+          <span class="kicker">{{ person.kicker }}</span>
+          <h2 class="text-lg text-slate-800 mt-1">{{ person.name }}</h2>
+          {% if person.role %}<p class="text-xs text-slate-500">{{ person.role }}</p>{% endif %}
+          <div class="mt-3 space-y-1 text-sm text-slate-700">
+            <p><span aria-hidden="true">📧</span> <a href="mailto:{{ person.email }}" class="font-semibold text-azul hover:text-rojo hover:underline">{{ person.email }}</a></p>
+            {% if person.phone %}<p><span aria-hidden="true">📞</span> <a href="tel:{{ person.phone|cut:' ' }}" class="hover:text-rojo">{{ person.phone }}</a></p>{% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="grad-red-navy rounded-3xl p-6 text-sm leading-relaxed">
+      <p class="font-extrabold mb-1">Dirección postal para envíos y recepción:</p>
+      <p class="text-white/85">Escuela Técnica Superior de Ingeniería (ETSi)<br>{% for line in address_lines %}{{ line }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</p>
+    </div>
+
+    {% if not static_export %}
+    <div class="card p-6 text-sm">
+      <p class="font-extrabold text-slate-800">¿Tu empresa ya tiene la clave de invitación?</p>
+      <p class="text-slate-600 mt-1">Rellena directamente el formulario de participación de {{ event.edition_name }}.</p>
+      <a href="{% url 'accounts:register' %}" class="inline-block mt-3 text-sm font-bold text-grad-red-navy hover:underline">Formulario de participación →</a>
+    </div>
+    {% endif %}
+  </div>
+
+  {# Form #}
+  <div id="formulario" class="lg:col-span-7 card p-8 sm:p-10 scroll-mt-28">
+    {% if sent %}
+      <div class="py-10 text-center space-y-4 fade-in" role="status">
+        <span class="w-16 h-16 rounded-full grad-red-gold flex items-center justify-center mx-auto text-2xl font-bold" aria-hidden="true">✓</span>
+        <h2 class="text-2xl text-slate-800">¡Mensaje enviado correctamente!</h2>
+        <p class="text-sm text-slate-600 max-w-md mx-auto">Hemos registrado tu consulta. El equipo de coordinación de <strong class="text-slate-800">{{ event.edition_name }}</strong> se pondrá en contacto contigo a la mayor brevedad posible.</p>
+        <a href="{% url 'core:contact' %}#formulario" class="inline-block mt-2 text-xs font-bold text-azul hover:text-rojo underline">Enviar otra consulta</a>
+      </div>
+    {% elif static_export %}
+      <div class="text-center py-6">
+        <h2 class="text-2xl text-slate-800">Escríbenos</h2>
+        <p class="text-sm text-slate-600 mt-2">Envía tu consulta por correo a la organización y te responderemos a la mayor brevedad.</p>
+        <a href="mailto:{{ general_email }}?subject={{ 'Consulta sobre '|urlencode }}{{ event.edition_name|urlencode }}" class="btn btn-primary mt-6">{{ general_email }}</a>
+      </div>
+    {% else %}
+      <form method="post" action="{% url 'core:contact' %}#formulario" class="space-y-5" id="contact-form" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <fieldset>
+          <legend class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-3">Selecciona el motivo de tu consulta</legend>
+          <div class="grid sm:grid-cols-2 gap-3">
+            {% for radio in form.kind %}
+              <label class="relative block cursor-pointer">
+                {{ radio.tag }}
+                <span class="block h-full p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 transition-all peer-checked:border-azul peer-checked:bg-azul/5 peer-focus-visible:ring-2 peer-focus-visible:ring-oro">
+                  <span class="block font-bold text-sm text-slate-800">{% if radio.data.value == 'empresa' %}🏢 Soy Empresa / Entidad{% else %}🎓 Soy Estudiante / Visitante{% endif %}</span>
+                  <span class="block text-xs text-slate-600 mt-0.5">{% if radio.data.value == 'empresa' %}Interés en stand, patrocinio o mesas redondas{% else %}Dudas sobre asistencia, horarios o actividades{% endif %}</span>
+                </span>
+              </label>
+            {% endfor %}
+          </div>
+          {{ form.kind.errors }}
+        </fieldset>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          {% include 'includes/form_field.html' with field=form.name %}
+          {% include 'includes/form_field.html' with field=form.email %}
+        </div>
+
+        <div id="contact-company-fields" class="space-y-5">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div class="field">
+              <label for="{{ form.company.id_for_label }}">{{ form.company.label }}</label>
+              {{ form.company }}
+              {{ form.company.errors }}
+            </div>
+            {% include 'includes/form_field.html' with field=form.phone %}
+          </div>
+          {% include 'includes/form_field.html' with field=form.interest %}
+        </div>
+
+        {% include 'includes/form_field.html' with field=form.message %}
+        {% include 'includes/form_field.html' with field=form.accept_privacy %}
+        <p class="text-xs text-slate-500 -mt-2"><a class="text-azul font-semibold underline" href="{% url 'core:legal' 'privacidad' %}" target="_blank">Política de privacidad</a></p>
+
+        <button class="btn btn-primary w-full py-3.5">Enviar consulta a la organización</button>
+      </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+{% if not sent and not static_export %}
+<script>
+  // Company-only fields are shown only when «Soy Empresa / Entidad» is selected.
+  (function () {
+    var form = document.getElementById('contact-form');
+    var fields = document.getElementById('contact-company-fields');
+    function sync() {
+      var kind = form.querySelector('input[name="kind"]:checked');
+      fields.hidden = !kind || kind.value !== 'empresa';
+    }
+    form.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+{% endif %}
+{% endblock %}

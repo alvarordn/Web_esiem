@@ -1,29 +1,55 @@
-"""Institutional content for the public pages (taken from esiem.es). Logos are paths under static/."""
+"""Institutional content for the public pages. Structure and texts follow the client's mockup
+(mejorasweb_Alicia/maqueta_web(estructura)/index.html); logos and photos are paths under static/."""
 
+# Organizers page cards (and the logos / footer list everywhere else).
 ORGANIZERS = [
     {
         'name': 'ETSi · Universidad de Sevilla',
-        'description': 'Escuela Técnica Superior de Ingeniería de Sevilla, sede y organizadora del encuentro.',
-        'logo': 'img/etsi.jpg',
+        'title': 'Escuela Técnica Superior de Ingeniería de Sevilla (ETSi)',
+        'kicker': 'Institución anfitriona',
+        'description': 'Centro universitario de la Universidad de Sevilla cuya misión es el estudio, la docencia y la '
+                       'investigación en el ámbito de la Ingeniería, formando a casi 6.000 alumnos en 5 programas PARS '
+                       '(Aeronáutico, Caminos, Industrial, Químico y Telecomunicación), 3 Grados Andalucía Tech y 7 '
+                       'Másteres universitarios, con más de 17.000 titulados en sus más de 50 años de trayectoria.',
+        'logo': 'img/organizadores/etsi.png',
         'url': 'https://www.etsi.us.es',
-    },
-    {
-        'name': 'ESTIEM Local Group Seville',
-        'description': 'Grupo local de ESTIEM, la asociación europea de estudiantes de Ingeniería Industrial y Organización.',
-        'logo': 'img/organizadores/estiem-sevilla.png',
-        'url': 'https://www.estiem.org',
+        'links': [('Web oficial: www.etsi.us.es', 'https://www.etsi.us.es')],
     },
     {
         'name': 'EUROAVIA Sevilla',
-        'description': 'Sección sevillana de EUROAVIA, la asociación europea de estudiantes de ingeniería aeroespacial.',
-        'logo': 'img/organizadores/euroavia-sevilla.png',  # rendered from estilo/Asociaciones/EUROAVIA/Logo Sevilla Extended.ai
+        'title': 'EUROAVIA Sevilla',
+        'kicker': 'Asociación aeroespacial',
+        'description': 'Fundada en 2008 dentro de la Asociación Europea de Estudiantes de Ingeniería Aeroespacial (creada '
+                       'en 1959, con más de 40 grupos locales en 16 países), EUROAVIA Sevilla es la sede local más '
+                       'numerosa de Europa con más de 200 socios. Organiza talleres técnicos (cohetes, aeroplanos, '
+                       'CATIA, MATLAB, LaTeX), visitas industriales y congresos internacionales.',
+        'logo': 'img/organizadores/euroavia-sevilla-logo.png',
         'url': 'https://sevilla.euroavia.eu',
+        'links': [('EUROAVIA Sevilla', 'https://sevilla.euroavia.eu'), ('EUROAVIA Internacional', 'https://euroavia.eu')],
     },
     {
-        'name': 'Vantus',
-        'description': '',
-        'logo': 'img/organizadores/vantus.svg',
-        'url': 'https://vantusteam.com/',
+        'name': 'ESTIEM Local Group Seville',
+        'title': 'ESTIEM Local Group Seville',
+        'kicker': 'Organización Industrial y Gestión',
+        'description': 'ESTIEM reúne a más de 60.000 estudiantes europeos de Ingeniería de 77 universidades en 26 países. '
+                       'Especializada en el ámbito de la Organización Industrial, impulsa programas como Lean Six Sigma, '
+                       'la competición europea de consultoría TIMES y encuentros internacionales como el Council '
+                       'Meeting, acercando a futuros ingenieros y empresas de toda Europa.',
+        'logo': 'img/organizadores/estiem-sevilla-logo.png',
+        'url': 'https://www.estiemlgseville.org',
+        'links': [('ESTIEM LG Seville', 'https://www.estiemlgseville.org'), ('ESTIEM Europa', 'https://www.estiem.org')],
+    },
+    {
+        'name': 'VANTUS AeroTeam',
+        'title': 'VANTUS AeroTeam',
+        'kicker': 'Equipo de competición RPA',
+        'description': 'Bajo el lema «Diseña, Crea, Vuela», el equipo de Vehículo Aéreo No Tripulado de la Universidad de '
+                       'Sevilla reúne a estudiantes de la ETSi organizados en departamentos técnicos (dinámica de vuelo, '
+                       'estructuras, actuaciones y sistemas) y de apoyo para diseñar, fabricar y volar aeronaves ligeras '
+                       'radiocontroladas en competiciones universitarias internacionales.',
+        'logo': 'img/organizadores/vantus.png',
+        'url': 'https://vantusteam.com',
+        'links': [('Web oficial: vantusteam.com', 'https://vantusteam.com')],
     },
 ]
 
@@ -68,40 +94,119 @@ CHAIRS = [
     {'name': 'Cátedra évo de Movilidad de Nueva Generación', 'logo': 'img/catedras/evo.jpeg'},
 ]
 
-# Institutional contact, shown in the footer and on the exhibitors page.
-# Provisional generic address: confirm the mailbox exists before launch.
-GENERAL_EMAIL = 'contacto@esiem.es'
+# General mailbox of the organization (footer, exhibitors page, «Escríbenos» links).
+GENERAL_EMAIL = 'esiem-etsi@us.es'
 
 CONTACT_EMAILS = [
-    {'label': 'Dirección', 'email': 'direccion-esiem-etsi@us.es'},
-    {'label': 'Dudas e información', 'email': GENERAL_EMAIL},
+    {'label': 'Email', 'email': GENERAL_EMAIL},
+    {'label': 'Innovación', 'email': 'innovacion-etsi@us.es'},
+]
+
+# People on the «Contacto» page.
+CONTACT_PEOPLE = [
+    {'kicker': 'Dirección e Innovación ETSi', 'name': 'Sergio Esteban Roncero',
+     'role': 'Subdirector de Innovación · ETSi Sevilla', 'email': 'innovacion-etsi@us.es', 'phone': '608 745 894'},
+    {'kicker': 'Coordinación General ESIEM', 'name': 'Secretaría y Organización ESIEM',
+     'role': 'Gestión de empresas, stands, catálogo y mesas redondas', 'email': GENERAL_EMAIL, 'phone': ''},
+    {'kicker': 'Gestión Administrativa y Facturación', 'name': 'Sra. Rosa Vela',
+     'role': '', 'email': 'relemp-etsi@us.es', 'phone': '954 487 310'},
 ]
 
 # Icons: simple-icons (CC0) in static/img/redes/; `brand` is the CSS background of the icon tile.
 SOCIAL_LINKS = [
-    {'name': 'Instagram', 'handle': '@esiem_etsi', 'url': 'https://www.instagram.com/esiem_etsi/',
-     'icon': 'img/redes/instagram.svg',
-     'brand': 'linear-gradient(45deg, #F58529, #DD2A7B 50%, #8134AF 75%, #515BD4)'},
-    {'name': 'LinkedIn', 'handle': 'ESIEM', 'url': 'https://www.linkedin.com/company/esiem/',
-     'icon': 'img/redes/linkedin.svg', 'brand': '#0A66C2'},
-    {'name': 'X (Twitter)', 'handle': '@esiem_etsi', 'url': 'https://x.com/esiem_etsi',
-     'icon': 'img/redes/x.svg', 'brand': '#000000'},
+    {'name': 'LinkedIn', 'title': 'LinkedIn Oficial', 'handle': 'ESIEM', 'url': 'https://www.linkedin.com/company/esiem/',
+     'icon': 'img/redes/linkedin.svg', 'brand': '#0A66C2', 'tagline': 'Empresas, ponentes y red profesional'},
+    {'name': 'Instagram', 'title': 'Instagram (@esiem_etsi)', 'handle': '@esiem_etsi',
+     'url': 'https://www.instagram.com/esiem_etsi/', 'icon': 'img/redes/instagram.svg',
+     'brand': 'linear-gradient(45deg, #F58529, #DD2A7B 50%, #8134AF 75%, #515BD4)', 'tagline': 'Día a día, avisos y ambiente'},
 ]
 
-# Source: Memoria de actividades ETSi 2023-2024 (etsi.us.es); the School was created in December 1963.
+# «Sobre la ETSi» figures (ESIEM dossier): (value, label).
 ETSI_FIGURES = [
-    ('+60', 'años de historia'),
-    ('+5.500', 'estudiantes'),
-    ('+500', 'profesores'),
-    ('761', 'titulados en el curso 2023-24'),
+    ('+50 años', 'De historia y excelencia académica'),
+    ('+17.000', 'Ingenieros titulados en sus aulas'),
+    ('~6.000', 'Estudiantes activos y +500 profesores'),
+    ('~900 / año', 'Nuevos egresados de Grado y Máster'),
 ]
 
-# Figures strip on the home page (full labels, 4 items to fill the grid).
+# Figures bar floating under the home hero: (prefix, number, label).
 HOME_FIGURES = [
-    ('+4.000', 'estudiantes potenciales asistentes a la feria'),
-    ('+60', 'años de historia de la ETSi'),
-    ('+5.500', 'estudiantes en la ETSi'),
-    ('+500', 'profesores'),
+    ('+', '20 años', 'De trayectoria conectando universidad y empresa'),
+    ('+', '70', 'Empresas y entidades referentes en cada edición'),
+    ('+', '4.000', 'Estudiantes convocados de grado y máster'),
+    ('', '100% Enfoque', 'Suspensión parcial de clases para facilitar asistencia'),
+]
+
+# Photos of past editions in the home carousel (static paths); the second one starts centred.
+HOME_CAROUSEL = [
+    ('img/web/carrusel-1.jpg', 'Stand de empresa en ESIEM'),
+    ('img/web/carrusel-2.jpg', 'Ponencia y encuentro empresarial en ESIEM'),
+    ('img/web/carrusel-3.jpg', 'Estudiantes en la zona de stands de la ETSi'),
+    ('img/web/carrusel-4.jpg', 'Punto de información de ESIEM'),
+]
+
+# Horizontal photo gallery («Información» of the edition and «Ediciones anteriores»): (path, title, caption).
+GALLERY = [
+    ('img/galeria/esiem2026-stands01.jpg', 'Hall principal de la ETSi', 'La zona de stands llena de estudiantes durante ESIEM 2026.'),
+    ('img/galeria/17.jpg', 'Networking directo con reclutadores', 'Conversaciones cara a cara en el stand de Airbus.'),
+    ('img/galeria/19.jpg', 'Mesas redondas en el Aula 008', 'Paneles temáticos con responsables técnicos de empresas líderes.'),
+    ('img/galeria/7.jpg', 'Zona de stands corporativos', 'Estudiantes conociendo programas de prácticas y primer empleo.'),
+    ('img/galeria/27.jpg', 'Aulas llenas durante las ponencias', 'Gran acogida de alumnos de grado y máster en las sesiones sectoriales.'),
+    ('img/galeria/22.jpg', 'Presentaciones de empresa', 'Exposición de proyectos tecnológicos e innovación industrial.'),
+    ('img/galeria/13.jpg', 'Energía y transición', 'El equipo de Cox atendiendo a estudiantes en su stand.'),
+    ('img/galeria/esiem2026-interaccion03.jpg', 'Asesoramiento personalizado', 'Resolviendo dudas sobre procesos de selección.'),
+    ('img/galeria/18.jpg', 'Industria y climatización', 'Estudiantes en el stand de Carrier.'),
+    ('img/galeria/12.jpg', 'Talento para diseñar el futuro', 'Entrega de currículums en el stand de Sener.'),
+    ('img/galeria/esiem2026-voluntarios03.jpg', 'El equipo de ESIEM 2026', 'Alumnos voluntarios que hacen posible la jornada.'),
+]
+
+# «Ediciones anteriores»: cumulative figures (value, label, highlighted), timeline and companies wall.
+PAST_FIGURES = [
+    ('23', 'Ediciones celebradas con éxito', True),
+    ('+75', 'Empresas en la última edición (2026)', False),
+    ('+4.000', 'Estudiantes asistentes por jornada', False),
+    ('+150', 'Entidades distintas que han participado', True),
+]
+
+PAST_EDITIONS = [
+    {'name': 'ESIEM 2026', 'date': '19 de marzo de 2026', 'companies': '+75 empresas', 'highlight': True,
+     'title': 'Récord de stands en el hall y consolidación de las mesas redondas temáticas',
+     'text': 'Participación masiva de alumnos de Grado y Máster con mesas redondas simultáneas en aulas como el Aula 008 '
+             'sobre Energía Renovable, Sistemas Eléctricos Inteligentes y Automatización e Industria 4.0.',
+     'link': ('Catálogo ESIEM 2026 (PDF)', 'https://www.esiem.es/ESIEM_CATALOGO.pdf'), 'note': ''},
+    {'name': 'ESIEM 2025', 'date': 'Marzo de 2025', 'companies': '70 empresas', 'highlight': False,
+     'title': 'Impulso a los eventos exclusivos empresa-alumno durante todo el curso',
+     'text': 'Ampliación de la zona expositiva a las galerías superiores de la ETSi e incorporación de talleres prácticos '
+             'sobre habilidades transversales, procesos de selección técnica y certificaciones.',
+     'link': None, 'note': 'Archivo histórico 2025'},
+    {'name': 'ESIEM 2024', 'date': 'Marzo de 2024', 'companies': '65 empresas', 'highlight': False,
+     'title': 'XXI Edición · Consolidación del formato de mesas redondas por especialidad',
+     'text': 'Gran protagonismo del sector aeroespacial, energético, consultoría tecnológica e infraestructuras, '
+             'fortaleciendo la colaboración entre la Dirección de la Escuela y las asociaciones estudiantiles.',
+     'link': None, 'note': 'Archivo histórico 2024'},
+    {'name': 'ESIEM 2023 · XX Aniversario', 'date': 'Marzo de 2023', 'companies': '+60 empresas', 'highlight': False,
+     'title': 'Celebración de los 20 años de ESIEM en la ETSi',
+     'text': 'Edición conmemorativa de dos décadas acercando oportunidades laborales reales a miles de egresados de la '
+             'Universidad de Sevilla.',
+     'link': None, 'note': 'Edición XX Aniversario'},
+]
+
+PAST_COMPANIES = ['AIRBUS', 'Moeve', 'INDRA GROUP', 'HITACHI', 'Sener', 'GHENOVA', 'Ineco', 'Carrier', 'ALTEN', 'COX',
+                  'Quest Global', 'Schneider', 'Endesa', 'EY', 'PwC', 'CT INGENIEROS', 'EIFFAGE', 'ANALOG DEVICES']
+
+# Postal address of the ETSi (footer, «Te esperamos en la ETSi», contact page) and how to get there.
+ADDRESS_LINES = ['Camino de los Descubrimientos, s/n', 'Isla de la Cartuja · 41092 Sevilla']
+MAP_EMBED_URL = 'https://www.google.com/maps?q=Escuela+Tecnica+Superior+de+Ingenieria+Universidad+de+Sevilla&z=15&output=embed'
+TRANSPORT = [
+    ('🚌', 'Autobuses urbanos (TUSSAM):', 'Líneas C1, C2 y 02 (parada Camino de los Descubrimientos).'),
+    ('🚲', 'Carril bici y Sevici:', 'Estaciones en la puerta principal de la Escuela.'),
+]
+
+# «Documentación del evento» on the edition page; `url` empty shows «Próximamente».
+EVENT_DOCUMENTS = [
+    {'title': 'Catálogo oficial', 'text': 'Fichas de empresas, perfiles y ofertas', 'url': ''},
+    {'title': 'Plano de ubicación de stands', 'text': 'Distribución por pasillos y hall de la ETSi', 'url': ''},
+    {'title': 'Programa de mesas redondas', 'text': 'Temáticas confirmadas, aulas y horarios', 'url': ''},
 ]
 
 # Academic offer, from https://etsi.us.es/estudios-y-titulaciones (programmes marked "no se oferta" left out).

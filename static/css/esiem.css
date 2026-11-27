@@ -1,4 +1,5 @@
-/* ESIEM design tokens (Manual de Identidad ESIEM) and shared components.
+/* ESIEM design tokens and shared components, following the web mockup (mejorasweb_Alicia/maqueta_web(estética)):
+   Inter, navy / red / gold gradients, white rounded cards on a light grey background.
    Layout uses Tailwind utilities; brand colors are also exposed to Tailwind via @theme in base.html.
    Rules live in Tailwind's cascade layers so utilities (md:hidden, border-white/40…) can override them;
    this file loads before Tailwind's runtime styles, so it declares the layer order itself. */
@@ -8,75 +9,211 @@
 /* Not in "base": Tailwind's preflight lives there and loads later, so it would reset these. */
 @layer components {
 :root {
-  --esiem-gold: #D99309;
-  --esiem-red: #921D1A;
-  --esiem-blue: #002F7D;
-  /* Tints used by the isotype artwork */
-  --esiem-gold-light: #FCBF45;
-  --esiem-red-light: #B6191E;
-  --esiem-blue-light: #24398C;
+  --esiem-gold: #F2B830;
+  --esiem-red: #C81D25;
+  --esiem-red-deep: #A61922;
+  --esiem-blue: #0B236B;
+  --esiem-blue-dark: #071747;
+  --esiem-plum: #7B2048;
+  --esiem-orange: #E06B2B;
 
-  --ink: #1d1d1b;
-  --muted: #5b6170;
-  --line: #e3e5ea;
+  --grad-red-navy: linear-gradient(90deg, #C81D25 0%, #7B2048 38%, #0B236B 78%);
+  --grad-red-gold: linear-gradient(90deg, #C81D25 0%, #E06B2B 52%, #F2B830 100%);
+  --grad-gold-red: linear-gradient(90deg, #F2B830 0%, #E06B2B 50%, #C81D25 100%);
+
+  --ink: #1E293B;
+  --muted: #64748B;
+  --line: #E2E8F0;
   --surface: #ffffff;
-  --surface-alt: #f5f6f8;
+  --surface-alt: #F4F5F7;
 
-  --font-display: 'Myriad Pro', 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
-  --font-body: 'Source Sans 3', 'Myriad Pro', system-ui, sans-serif;
-  --radius: 10px;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: var(--font-body);
+  --radius: 12px;
+
+  color-scheme: light;
 }
 
 body {
   font-family: var(--font-body);
   color: var(--ink);
   background: var(--surface-alt);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+::selection { background: rgb(242 184 48 / .3); color: var(--esiem-blue); }
 
 .font-display,
 h1, h2, h3 {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 }
 
 @layer components {
-/* Stripe in the three brand colors, echoing the isotype */
-.brand-stripe {
-  height: 6px;
-  background: linear-gradient(90deg, var(--esiem-gold) 0 33.3%, var(--esiem-red) 33.3% 66.6%, var(--esiem-blue) 66.6%);
+/* ---- Gradients (from the mockup) ---- */
+.grad-red-navy { background: var(--grad-red-navy); color: #fff; }
+.grad-red-gold { background: var(--grad-red-gold); color: #fff; }
+.grad-gold-red { background: var(--grad-gold-red); color: #fff; }
+.text-grad-gold-red,
+.text-grad-red-navy,
+.text-grad-red-navy-vert {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.text-grad-gold-red { background-image: var(--grad-gold-red); }
+.text-grad-red-navy { background-image: var(--grad-red-navy); }
+.text-grad-red-navy-vert { background-image: linear-gradient(180deg, #C81D25 0%, #7B2048 45%, #0B236B 100%); }
+
+/* ESIEM logotype: heavy italic */
+.logo-esiem-bold {
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  -webkit-text-stroke: 0.65px currentColor;
 }
 
+/* Small uppercase label above a heading */
+.kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  background-image: var(--grad-gold-red);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Section heading with the vertical red → navy gradient */
+.section-title {
+  font-size: clamp(1.6rem, 1.1rem + 2vw, 2.625rem);
+  line-height: 1.2;
+  background-image: linear-gradient(180deg, #C81D25 0%, #7B2048 45%, #0B236B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---- Header navigation ---- */
+.nav-item {
+  display: inline-block;
+  padding: 4px 0;
+  color: #475569;
+  font-weight: 600;
+  transition: all .2s ease;
+}
+.nav-item:hover {
+  background-image: linear-gradient(90deg, #C81D25 0%, #7B2048 45%, #0B236B 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-weight: 700;
+}
+.nav-item.active,
+.nav-item.active:hover {
+  background-image: linear-gradient(90deg, #E59A10 0%, #DF652B 50%, #C81D25 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-weight: 800;
+}
+
+/* Sub-navigation under the page banner (same treatment as the header links) */
+.subnav-item {
+  display: inline-block;
+  padding: .9rem 0;
+  font-size: .8rem;
+  font-weight: 600;
+  color: #475569;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+.subnav-item:hover { color: var(--esiem-blue); }
+.subnav-item.active {
+  font-weight: 800;
+  background-image: linear-gradient(90deg, #E59A10 0%, #DF652B 50%, #C81D25 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---- Decorative ---- */
+.wave-lines {
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, .14) 0px, rgba(255, 255, 255, .14) 1px, transparent 1px, transparent 14px);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .9) 35%, rgba(0, 0, 0, .9) 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .9) 35%, rgba(0, 0, 0, .9) 70%, transparent 100%);
+}
+.white-glow-shadow {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .55), 0 18px 38px -10px rgba(255, 255, 255, .45), 0 20px 35px -15px rgba(11, 35, 107, .35);
+}
+.carousel-smooth { transition: opacity .3s ease, transform .3s ease; }
+/* Organic shapes for the photo collage */
+.blob-left { border-radius: 38% 62% 55% 45% / 48% 40% 60% 52%; }
+.blob-right { border-radius: 58% 42% 40% 60% / 55% 60% 40% 45%; }
+.fade-in { animation: esiem-fade-in .3s ease-out forwards; }
+@keyframes esiem-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Check-mark list of the audience cards */
+.check-list { display: grid; gap: .875rem; font-size: .875rem; color: #475569; }
+.check-list li { display: flex; align-items: flex-start; gap: .75rem; }
+.check-list li::before {
+  content: '✓';
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: .125rem;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #94A3B8;
+  font-size: .75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.check-list strong { color: var(--ink); font-weight: 700; }
+
+/* ---- Buttons ---- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: .5rem;
-  padding: .6rem 1.15rem;
+  padding: .7rem 1.25rem;
   border-radius: var(--radius);
-  font-weight: 600;
+  font-weight: 700;
+  font-size: .9rem;
   border: 1px solid transparent;
-  transition: background-color .15s, color .15s, border-color .15s, opacity .15s;
+  transition: background-color .15s, color .15s, border-color .15s, opacity .15s, filter .15s;
   cursor: pointer;
   line-height: 1.2;
 }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
-.btn-primary { background: var(--esiem-blue); color: #fff; }
-.btn-primary:hover:not(:disabled) { background: #00225c; }
-.btn-accent { background: var(--esiem-gold); color: #1d1d1b; }
-.btn-accent:hover:not(:disabled) { background: #c28207; }
+.btn-primary { background: var(--grad-red-navy); color: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, .08); }
+.btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+.btn-accent { background: var(--grad-red-gold); color: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, .08); }
+.btn-accent:hover:not(:disabled) { filter: brightness(1.05); }
 .btn-danger { background: var(--esiem-red); color: #fff; }
-.btn-danger:hover:not(:disabled) { background: #761714; }
-.btn-ghost { background: transparent; color: var(--esiem-blue); border-color: var(--line); }
-.btn-ghost:hover:not(:disabled) { border-color: var(--esiem-blue); }
-.btn-sm { padding: .35rem .7rem; font-size: .875rem; }
+.btn-danger:hover:not(:disabled) { background: var(--esiem-red-deep); }
+.btn-ghost { background: #fff; color: #334155; border-color: var(--line); }
+.btn-ghost:hover:not(:disabled) { background: #F8FAFC; border-color: #CBD5E1; color: var(--esiem-blue); }
+.btn-glass { background: rgb(255 255 255 / .15); color: #fff; border-color: rgb(255 255 255 / .4); backdrop-filter: blur(12px); }
+.btn-glass:hover:not(:disabled) { background: rgb(255 255 255 / .25); }
+.btn-sm { padding: .4rem .8rem; font-size: .8rem; }
 /* Acceptance / rejection of companies that sent the participation form. */
 .btn-accept { background: #1f7a3d; color: #fff; }
 .btn-accept:hover:not(:disabled) { background: #17602f; }
 .btn-reject { background: var(--esiem-red); color: #fff; }
-.btn-reject:hover:not(:disabled) { background: #761714; }
+.btn-reject:hover:not(:disabled) { background: var(--esiem-red-deep); }
 
 /* Custom file picker (panel uploads): <label.file-picker><input type=file><span.file-picker-btn>
    <span.file-picker-name></label>. The native input stays in the label (clicking anywhere opens the
@@ -88,7 +225,7 @@ h1, h2, h3 {
   gap: .75rem;
   min-width: 0;
   padding: .3rem;
-  border: 1px solid #cfd3db;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
   cursor: pointer;
@@ -110,7 +247,7 @@ h1, h2, h3 {
   padding: .4rem .85rem;
   border: 1px solid var(--esiem-blue);
   border-radius: calc(var(--radius) - 2px);
-  background: #e1eaf8;
+  background: #e3e8f5;
   color: var(--esiem-blue);
   font-size: .875rem;
   font-weight: 600;
@@ -130,7 +267,7 @@ h1, h2, h3 {
 
 /* Any other native file input: framed field with a visible button. */
 input[type=file] {
-  border: 1px solid #cfd3db;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
   padding: .3rem;
@@ -145,7 +282,7 @@ input[type=file]::file-selector-button {
   padding: .4rem .85rem;
   border: 1px solid var(--esiem-blue);
   border-radius: calc(var(--radius) - 2px);
-  background: #e1eaf8;
+  background: #e3e8f5;
   color: var(--esiem-blue);
   font: inherit;
   font-weight: 600;
@@ -155,23 +292,27 @@ input[type=file]::file-selector-button:hover { background: var(--esiem-blue); co
 
 .card {
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: calc(var(--radius) + 4px);
+  border: 1px solid rgb(226 232 240 / .8);
+  border-radius: 1.5rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
 }
+a.card { transition: box-shadow .2s, border-color .2s; }
+a.card:hover { box-shadow: 0 4px 12px -2px rgba(15, 23, 42, .1); }
 
 .input, .field input:not([type=checkbox]):not([type=radio]):not([type=file]), .field select, .field textarea {
   width: 100%;
-  padding: .55rem .75rem;
-  border: 1px solid #cfd3db;
+  padding: .65rem .9rem;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
   font: inherit;
+  font-size: .9rem;
 }
 .input:focus, .field input:focus, .field select:focus, .field textarea:focus {
-  outline: 2px solid color-mix(in srgb, var(--esiem-blue) 35%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--esiem-blue) 25%, transparent);
   border-color: var(--esiem-blue);
 }
-.field label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: .3rem; }
+.field label { display: block; font-weight: 700; font-size: .8rem; color: #334155; margin-bottom: .3rem; }
 /* RadioSelect: each option renders as <div><label><input> text</label></div> */
 .field div > div > label { display: flex; align-items: center; gap: .5rem; font-weight: 400; }
 .field .helptext, .field-help { display: block; font-size: .8rem; color: var(--muted); margin-top: .25rem; }
@@ -187,7 +328,7 @@ input[type=file]::file-selector-button:hover { background: var(--esiem-blue); co
   cursor: pointer;
 }
 .tab:hover { color: var(--esiem-blue); }
-.tab[aria-selected="true"] { color: var(--esiem-blue); border-bottom-color: var(--esiem-gold); }
+.tab[aria-selected="true"] { color: var(--esiem-blue); font-weight: 800; border-image: var(--grad-gold-red) 1; }
 
 .badge {
   display: inline-block;
@@ -195,13 +336,13 @@ input[type=file]::file-selector-button:hover { background: var(--esiem-blue); co
   border-radius: 999px;
   font-size: .75rem;
   font-weight: 700;
-  background: var(--surface-alt);
+  background: #F1F5F9;
   color: var(--muted);
 }
 .badge-interested,
 .badge-invited { background: #fdf1d8; color: #8a5d05; }
-.badge-confirmed { background: #e1eaf8; color: var(--esiem-blue); }
-.badge-declined { background: #f7e1e0; color: var(--esiem-red); }
+.badge-confirmed { background: #e3e8f5; color: var(--esiem-blue); }
+.badge-declined { background: #fbe3e4; color: var(--esiem-red); }
 
 .timeline { border-left: 3px solid var(--line); margin-left: .5rem; padding-left: 1.25rem; }
 .timeline-item { position: relative; padding-bottom: 1.1rem; }
@@ -213,7 +354,7 @@ input[type=file]::file-selector-button:hover { background: var(--esiem-blue); co
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  background: var(--esiem-gold);
+  background: var(--grad-gold-red);
   border: 2px solid #fff;
 }
 .timeline-item.kind-system::before { background: var(--esiem-blue); }
@@ -225,28 +366,44 @@ input[type=file]::file-selector-button:hover { background: var(--esiem-blue); co
 
 .toast {
   position: fixed;
-  right: 1rem;
-  bottom: 1rem;
+  right: 1.25rem;
+  bottom: 1.25rem;
   z-index: 60;
   max-width: min(420px, calc(100vw - 2rem));
   padding: .8rem 1rem;
   border-radius: var(--radius);
   color: #fff;
-  background: var(--esiem-blue);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+  font-size: .85rem;
+  font-weight: 500;
+  background: #0F172A;
+  border: 1px solid rgb(255 255 255 / .1);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, .2);
 }
 .toast.error { background: var(--esiem-red); }
 
+/* Countdown inside a card (home): red → navy tiles */
 .countdown-unit {
-  min-width: 5.5rem;
-  padding: .9rem .6rem;
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, .1);
-  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: .75rem;
+  padding: .75rem .375rem;
+  color: #fff;
   text-align: center;
+  background: var(--grad-red-navy);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .08);
 }
-.countdown-unit strong { display: block; font-family: var(--font-display); font-style: italic; font-size: 2.6rem; line-height: 1; }
-.countdown-unit span { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; opacity: .85; }
+.countdown-unit strong { display: block; font-size: 1.5rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.countdown-unit span { display: block; margin-top: .375rem; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; opacity: .95; }
+/* Countdown on the page banner: big red → gold tiles */
+.countdown-tile {
+  min-width: 4.5rem;
+  padding: .6rem .6rem .5rem;
+  border-radius: 1rem;
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(135deg, #C81D25 0%, #E06B2B 55%, #F2B830 100%);
+  box-shadow: 0 10px 25px -8px rgba(7, 23, 71, .45);
+}
+.countdown-tile strong { display: block; font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.countdown-tile span { display: block; margin-top: .2rem; font-size: clamp(.75rem, .65rem + .4vw, 1.05rem); font-weight: 800; text-transform: uppercase; }
 
 .logo-tile {
   height: 96px;
@@ -258,9 +415,19 @@ input[type=file]::file-selector-button:hover { background: var(--esiem-blue); co
 }
 .logo-tile img { max-height: 100%; max-width: 100%; object-fit: contain; }
 
-.prose-esiem p { margin-bottom: 1rem; line-height: 1.7; }
-.prose-esiem h2 { font-size: 1.5rem; margin: 2rem 0 .75rem; color: var(--esiem-blue); }
-.prose-esiem ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
+.prose-esiem p { margin-bottom: 1rem; line-height: 1.75; color: #475569; }
+.prose-esiem strong { color: var(--ink); }
+.prose-esiem h2 { font-size: 1.4rem; margin: 2rem 0 .75rem; color: var(--ink); }
+.prose-esiem ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem; color: #475569; }
 }
 
 [hidden] { display: none !important; }
+
+@layer components {
+/* Horizontal galleries: scrollable without a visible scrollbar */
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+/* Dialogs (company card in «Empresas confirmadas») */
+dialog.modal { padding: 0; border: 0; background: transparent; max-width: min(56rem, calc(100vw - 2rem)); width: 100%; margin: auto; }
+dialog.modal::backdrop { background: rgb(2 6 23 / .7); backdrop-filter: blur(4px); }
+}
