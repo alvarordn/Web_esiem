@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light only">
+  <title>Mesas redondas · Encuentro Sobre Ingeniería y Empleo</title>
+  <meta name="description" content="ESIEM, el Encuentro Sobre Ingeniería y Empleo de la ETSi de la Universidad de Sevilla.">
+  <link rel="icon" type="image/png" href="../static/img/esiem-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-oro: #F2B830;
+      --color-rojo: #C81D25;
+      --color-rojo-oscuro: #A61922;
+      --color-azul: #0B236B;
+      --color-azul-oscuro: #071747;
+      --color-fondo: #F4F5F7;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+  </style>
+  <link rel="stylesheet" href="../static/css/esiem.css?v=1795780344">
+  
+</head>
+<body class="min-h-screen flex flex-col bg-fondo text-slate-800 antialiased">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_12px_rgba(15,23,42,0.03)]">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4" aria-label="Principal">
+      <a href="../" class="flex items-center gap-3 group shrink-0" aria-label="Inicio ESIEM">
+        <img src="../static/img/esiem-logo.png" alt="" class="w-11 h-11 object-contain shrink-0 transition-transform group-hover:scale-105">
+        <span>
+          <span class="flex items-center gap-2">
+            <span class="text-2xl logo-esiem-bold text-slate-800 leading-none">ESIEM</span>
+            <span class="grad-red-gold text-[10px] font-extrabold px-2 py-0.5 rounded-full">2027</span>
+          </span>
+          <span class="hidden sm:block text-[10px] font-medium text-slate-500 mt-1">Encuentro Sobre Ingeniería y Empleo · ETSi</span>
+        </span>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-7 text-xs">
+        
+          <a href="../" class="nav-item">Inicio</a>
+        
+          <a href="../esiem/" class="nav-item active" aria-current="page">ESIEM 2027</a>
+        
+          <a href="../etsi/" class="nav-item">La Escuela (ETSi)</a>
+        
+          <a href="../ediciones/" class="nav-item">Ediciones Anteriores</a>
+        
+          <a href="../organizadores/" class="nav-item">Organizadores</a>
+        
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 text-xs">
+        <div class="hidden sm:flex lg:hidden xl:flex items-center gap-1">
+          
+            <a href="https://www.linkedin.com/company/esiem/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn oficial de ESIEM" class="p-2 group">
+              <span aria-hidden="true" class="block w-5 h-5 bg-slate-500 group-hover:bg-rojo transition-colors"
+                    style="-webkit-mask: url('../static/img/redes/linkedin.svg') center / contain no-repeat; mask: url('../static/img/redes/linkedin.svg') center / contain no-repeat;"></span>
+            </a>
+          
+            <a href="https://www.instagram.com/esiem_etsi/" target="_blank" rel="noopener noreferrer" aria-label="Instagram oficial de ESIEM" class="p-2 group">
+              <span aria-hidden="true" class="block w-5 h-5 bg-slate-500 group-hover:bg-rojo transition-colors"
+                    style="-webkit-mask: url('../static/img/redes/instagram.svg') center / contain no-repeat; mask: url('../static/img/redes/instagram.svg') center / contain no-repeat;"></span>
+            </a>
+          
+        </div>
+        
+
+
+        <a href="../contacto/" class="grad-red-navy text-white font-bold px-4 py-2 rounded-lg shadow-sm hover:opacity-95 transition-opacity">Contacto</a>
+        <button type="button" id="nav-toggle" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Menú" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"../></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-6 py-4 space-y-1 text-sm font-semibold text-slate-700 shadow-lg">
+      
+        <a href="../" class="block py-1.5 ">Inicio</a>
+        
+      
+        <a href="../esiem/" class="block py-1.5 text-rojo font-bold">ESIEM 2027</a>
+        
+          
+            <a href="../esiem/" class="block py-1 pl-4 text-xs text-slate-500">Información</a>
+          
+            <a href="../carta/" class="block py-1 pl-4 text-xs text-slate-500">Carta del Director</a>
+          
+            <a href="../empresas/" class="block py-1 pl-4 text-xs text-slate-500">Empresas confirmadas</a>
+          
+            <a href="../mesas-redondas/" class="block py-1 pl-4 text-xs text-rojo font-bold">Mesas redondas</a>
+          
+            <a href="../expositores/" class="block py-1 pl-4 text-xs text-slate-500">Expositores</a>
+          
+        
+      
+        <a href="../etsi/" class="block py-1.5 ">La Escuela (ETSi)</a>
+        
+          
+            <a href="../etsi/" class="block py-1 pl-4 text-xs text-slate-500">Sobre la ETSi y Titulaciones</a>
+          
+            <a href="../catedras/" class="block py-1 pl-4 text-xs text-slate-500">Cátedras de Empresa (21)</a>
+          
+        
+      
+        <a href="../ediciones/" class="block py-1.5 ">Ediciones Anteriores</a>
+        
+      
+        <a href="../organizadores/" class="block py-1.5 ">Organizadores</a>
+        
+      
+      <div class="pt-3 mt-2 border-t border-slate-100 flex items-center justify-between">
+        <span class="text-xs text-slate-500 font-medium">Síguenos en redes</span>
+        <span class="flex items-center gap-2">
+          
+            <a href="https://www.linkedin.com/company/esiem/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-1.5 group">
+              <span aria-hidden="true" class="block w-5 h-5 bg-slate-600 group-hover:bg-rojo"
+                    style="-webkit-mask: url('../static/img/redes/linkedin.svg') center / contain no-repeat; mask: url('../static/img/redes/linkedin.svg') center / contain no-repeat;"></span>
+            </a>
+          
+            <a href="https://www.instagram.com/esiem_etsi/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="p-1.5 group">
+              <span aria-hidden="true" class="block w-5 h-5 bg-slate-600 group-hover:bg-rojo"
+                    style="-webkit-mask: url('../static/img/redes/instagram.svg') center / contain no-repeat; mask: url('../static/img/redes/instagram.svg') center / contain no-repeat;"></span>
+            </a>
+          
+        </span>
+      </div>
+      
+    </div>
+  </header>
+
+  
+
+  <main class="flex-1">
+
+
+<section class="relative overflow-hidden bg-azul-oscuro">
+  <img src="../static/img/web/hero-hall-etsi.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" aria-hidden="true">
+  <div class="absolute inset-0 bg-gradient-to-r from-azul/90 via-[#3a2160]/70 to-rojo/60"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+    <div>
+      <h1 class="text-5xl sm:text-7xl logo-esiem-bold leading-none">ESIEM <span class="text-grad-gold-red pr-2">2027</span></h1>
+      <p class="mt-3 text-xl sm:text-2xl font-bold">Jueves 11 de marzo de 2027</p>
+      <p class="mt-1 text-base sm:text-xl text-white/95">En la Escuela Técnica Superior de Ingeniería de Sevilla</p>
+      <p class="mt-1 text-base sm:text-xl text-white/95">De 09:30 a 18:00 h</p>
+      <p class="inline-block mt-5 px-4 py-1.5 rounded-full border-2 border-white/80 text-xs sm:text-sm font-bold">XXIV Edición Encuentro Sobre Ingeniería y Empleo</p>
+    </div>
+    
+    <div>
+      <div id="countdown" class="flex gap-2.5 sm:gap-3" data-target="2027-03-11T10:00:00+01:00" aria-live="off" aria-label="Cuenta atrás">
+        <div class="countdown-tile"><strong data-unit="days">--</strong><span>días</span></div>
+        <div class="countdown-tile"><strong data-unit="hours">--</strong><span>horas</span></div>
+        <div class="countdown-tile"><strong data-unit="minutes">--</strong><span>min</span></div>
+        <div class="countdown-tile"><strong data-unit="seconds">--</strong><span class="normal-case">seg</span></div>
+      </div>
+      <p id="countdown-done" class="text-2xl font-extrabold text-oro" hidden>¡El encuentro ya ha comenzado!</p>
+    </div>
+    
+  </div>
+</section>
+
+
+<nav class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-20 z-30" aria-label="ESIEM 2027">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-8 sm:gap-10 overflow-x-auto no-scrollbar">
+    
+      <a href="../esiem/" class="subnav-item">Información</a>
+    
+      <a href="../carta/" class="subnav-item">Carta del Director</a>
+    
+      <a href="../empresas/" class="subnav-item">Empresas confirmadas</a>
+    
+      <a href="../mesas-redondas/" class="subnav-item active" aria-current="page">Mesas redondas</a>
+    
+      <a href="../expositores/" class="subnav-item">Expositores</a>
+    
+  </div>
+</nav>
+
+
+<script src="../static/js/countdown.js" defer></script>
+
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+  <div class="max-w-3xl mb-10">
+    <span class="kicker">Sesiones temáticas</span>
+    <h2 class="section-title mt-1">Mesas Redondas ESIEM 2027</h2>
+    <p class="text-slate-600 text-sm sm:text-base mt-2">Encuentros sectoriales en las aulas de la ETSi donde profesionales comparten proyectos y tendencias con los estudiantes.</p>
+  </div>
+
+  
+  <div class="card p-8 sm:p-12 text-center max-w-3xl mx-auto">
+    <span class="w-14 h-14 rounded-2xl grad-red-gold flex items-center justify-center mx-auto mb-5 shadow-sm" aria-hidden="true">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"../></svg>
+    </span>
+    <span class="inline-block px-3 py-1 rounded-full bg-oro/20 text-[#8a5d05] text-xs font-bold mb-3">Programa en confección</span>
+    <h3 class="text-2xl text-slate-800">Temáticas y ponentes por confirmar</h3>
+    <p class="text-slate-600 mt-3 leading-relaxed">
+      Actualmente estamos cerrando las temáticas y paneles de empresas participantes para los bloques horarios del <strong class="text-slate-800">11 de marzo de 2027</strong> (10:45 h, 12:00 h, 15:00 h y 16:15 h).
+    </p>
+    
+      <div class="mt-6 flex flex-wrap justify-center gap-2">
+        <span class="grad-red-navy text-xs font-bold px-3 py-1.5 rounded-full">Bloque 1 · 10:45 h</span><span class="grad-red-navy text-xs font-bold px-3 py-1.5 rounded-full">Bloque 2 · 12:00 h</span><span class="grad-red-navy text-xs font-bold px-3 py-1.5 rounded-full">Bloque 3 · 15:00 h</span><span class="grad-red-navy text-xs font-bold px-3 py-1.5 rounded-full">Bloque 4 · 16:15 h</span>
+      </div>
+    
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="../contacto/?tipo=empresa" class="btn btn-primary">Soy empresa y quiero participar en una mesa</a>
+      <a href="../esiem/" class="btn btn-ghost">Ver el horario de la jornada →</a>
+    </div>
+  </div>
+
+  <figure class="mt-12 relative rounded-3xl overflow-hidden shadow-sm">
+    <img src="../static/img/galeria/20.jpg" alt="Mesa redonda de una edición anterior de ESIEM en el Aula 008" loading="lazy" class="w-full h-64 sm:h-80 object-cover">
+    <figcaption class="absolute inset-0 bg-gradient-to-t from-azul/90 via-azul/30 to-transparent flex items-end p-6 sm:p-8">
+      <p class="text-white font-extrabold text-lg sm:text-2xl max-w-xl">Así fueron las mesas redondas de ESIEM 2026 en el <span class="text-grad-gold-red">Aula 008</span></p>
+    </figcaption>
+  </figure>
+</section>
+</main>
+
+  
+  <footer class="grad-red-navy text-white mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 text-xs">
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <img src="../static/img/esiem-logo.png" alt="" class="w-9 h-9 object-contain">
+          <span class="text-2xl logo-esiem-bold tracking-tight">ESIEM 2027</span>
+        </div>
+        <p class="text-white/80 leading-relaxed">Encuentro Sobre Ingeniería y Empleo de la Escuela Técnica Superior de Ingeniería de Sevilla. XXIV Edición · 11 de marzo de 2027.</p>
+        <div class="flex items-center gap-2 pt-1">
+          
+            <a href="https://www.linkedin.com/company/esiem/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors group">
+              <span aria-hidden="true" class="block w-4 h-4 bg-white group-hover:bg-oro transition-colors"
+                    style="-webkit-mask: url('../static/img/redes/linkedin.svg') center / contain no-repeat; mask: url('../static/img/redes/linkedin.svg') center / contain no-repeat;"></span>
+            </a>
+          
+            <a href="https://www.instagram.com/esiem_etsi/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors group">
+              <span aria-hidden="true" class="block w-4 h-4 bg-white group-hover:bg-oro transition-colors"
+                    style="-webkit-mask: url('../static/img/redes/instagram.svg') center / contain no-repeat; mask: url('../static/img/redes/instagram.svg') center / contain no-repeat;"></span>
+            </a>
+          
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-white text-sm mb-3">Navegación</h4>
+        <ul class="space-y-1.5 text-white/85">
+          <li><a href="../" class="hover:text-white hover:underline">Inicio</a></li><li><a href="../esiem/" class="hover:text-white hover:underline">ESIEM 2027</a></li><li><a href="../etsi/" class="hover:text-white hover:underline">La Escuela (ETSi)</a></li><li><a href="../ediciones/" class="hover:text-white hover:underline">Ediciones Anteriores</a></li><li><a href="../organizadores/" class="hover:text-white hover:underline">Organizadores</a></li>
+          <li><a href="../contacto/" class="hover:text-white hover:underline">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-white text-sm mb-3">Organizadores</h4>
+        <ul class="space-y-1.5 text-white/85">
+          
+            <li><a href="https://www.etsi.us.es" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">ETSi · Universidad de Sevilla</a></li>
+          
+            <li><a href="https://sevilla.euroavia.eu" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">EUROAVIA Sevilla</a></li>
+          
+            <li><a href="https://www.estiemlgseville.org" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">ESTIEM Local Group Seville</a></li>
+          
+            <li><a href="https://vantusteam.com" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">VANTUS AeroTeam</a></li>
+          
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-white text-sm mb-3">Ubicación y contacto</h4>
+        <p class="text-white/85 leading-relaxed">Camino de los Descubrimientos, s/n<br>Isla de la Cartuja · 41092 Sevilla<br></p>
+        <p class="text-white/85 pt-3 leading-relaxed">
+          
+            Email: <a href="mailto:esiem-etsi@us.es" class="underline font-semibold break-all">esiem-etsi@us.es</a><br>
+          
+            Innovación: <a href="mailto:innovacion-etsi@us.es" class="underline font-semibold break-all">innovacion-etsi@us.es</a>
+          
+        </p>
+      </div>
+    </div>
+
+    <div class="border-t border-white/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row gap-3 items-center justify-between text-[11px] text-white/80">
+        <p>© 2027 ESIEM · Encuentro Sobre Ingeniería y Empleo · Escuela Técnica Superior de Ingeniería (Universidad de Sevilla).</p>
+        <p class="flex flex-wrap gap-x-4 gap-y-1">
+          <a href="../legal/aviso-legal/" class="hover:text-white hover:underline">Aviso legal</a>
+          <a href="../legal/privacidad/" class="hover:text-white hover:underline">Privacidad</a>
+          <a href="../legal/cookies/" class="hover:text-white hover:underline">Cookies</a>
+          
+        </p>
+      </div>
+    </div>
+  </footer>
+  
+
+  <div id="cookie-banner" class="fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-200 shadow-lg" hidden>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row gap-3 sm:items-center justify-between text-sm text-slate-600">
+      <p>Usamos únicamente cookies técnicas necesarias para el funcionamiento de la web (sesión y seguridad). <a class="text-azul font-semibold underline" href="../legal/cookies/">Más información</a>.</p>
+      <button type="button" class="btn btn-primary btn-sm" id="cookie-accept">Entendido</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      var menu = document.getElementById('mobile-menu');
+      toggle.addEventListener('click', function () {
+        var open = menu.classList.toggle('hidden') === false;
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      var banner = document.getElementById('cookie-banner');
+      var seen = false;
+      try { seen = localStorage.getItem('esiem-cookies') === '1'; } catch (e) {}
+      if (!seen) banner.hidden = false;
+      document.getElementById('cookie-accept').addEventListener('click', function () {
+        try { localStorage.setItem('esiem-cookies', '1'); } catch (e) {}
+        banner.hidden = true;
+      });
+    })();
+  </script>
+  
+</body>
+</html>

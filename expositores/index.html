@@ -1,164 +1,290 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light only">
   <title>Información para expositores · Encuentro Sobre Ingeniería y Empleo</title>
   <meta name="description" content="Stand, presentaciones, catering y coste de participación de las empresas expositoras en ESIEM 2027.">
-  <link rel="icon" type="image/svg+xml" href="../static/img/esiem-isotipo.svg">
+  <link rel="icon" type="image/png" href="../static/img/esiem-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@1,600;1,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
   
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
   <style type="text/tailwindcss">
     @theme {
-      --color-oro: #D99309;
-      --color-rojo: #921D1A;
-      --color-azul: #002F7D;
-      --color-azul-oscuro: #00225c;
-      --font-display: 'Myriad Pro', 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+      --color-oro: #F2B830;
+      --color-rojo: #C81D25;
+      --color-rojo-oscuro: #A61922;
+      --color-azul: #0B236B;
+      --color-azul-oscuro: #071747;
+      --color-fondo: #F4F5F7;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
   </style>
-  <link rel="stylesheet" href="../static/css/esiem.css?v=1794560191">
+  <link rel="stylesheet" href="../static/css/esiem.css?v=1795780344">
   
 </head>
-<body class="min-h-screen flex flex-col">
-  <div class="brand-stripe"></div>
-  <header class="bg-white border-b border-gray-200 sticky top-0 z-40">
-    <nav class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
-      <a href="../" class="flex items-center gap-3 shrink-0" aria-label="Inicio ESIEM">
-        <img src="../static/img/esiem-isotipo.svg" alt="" class="h-10 w-auto">
-        <span class="font-display text-2xl text-[#1d1d1b]">ESIEM</span>
+<body class="min-h-screen flex flex-col bg-fondo text-slate-800 antialiased">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_12px_rgba(15,23,42,0.03)]">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4" aria-label="Principal">
+      <a href="../" class="flex items-center gap-3 group shrink-0" aria-label="Inicio ESIEM">
+        <img src="../static/img/esiem-logo.png" alt="" class="w-11 h-11 object-contain shrink-0 transition-transform group-hover:scale-105">
+        <span>
+          <span class="flex items-center gap-2">
+            <span class="text-2xl logo-esiem-bold text-slate-800 leading-none">ESIEM</span>
+            <span class="grad-red-gold text-[10px] font-extrabold px-2 py-0.5 rounded-full">2027</span>
+          </span>
+          <span class="hidden sm:block text-[10px] font-medium text-slate-500 mt-1">Encuentro Sobre Ingeniería y Empleo · ETSi</span>
+        </span>
       </a>
-      <button type="button" class="xl:hidden btn btn-ghost btn-sm" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menú</button>
-      <div id="nav-menu" class="hidden xl:flex absolute xl:static top-16 left-0 right-0 bg-white xl:bg-transparent border-b xl:border-0 border-gray-200 flex-col xl:flex-row xl:items-center gap-1 xl:gap-4 p-4 xl:p-0 font-semibold text-[14px]">
+
+      <div class="hidden lg:flex items-center gap-7 text-xs">
         
-          <a class="py-2 whitespace-nowrap hover:text-azul " href="../">Inicio</a>
+          <a href="../" class="nav-item">Inicio</a>
         
-          <a class="py-2 whitespace-nowrap hover:text-azul " href="../carta/">Carta del director</a>
+          <a href="../esiem/" class="nav-item active" aria-current="page">ESIEM 2027</a>
         
-          <a class="py-2 whitespace-nowrap hover:text-azul " href="../etsi/">ETSi</a>
+          <a href="../etsi/" class="nav-item">La Escuela (ETSi)</a>
         
-          <a class="py-2 whitespace-nowrap hover:text-azul " href="../esiem/">ESIEM 2027</a>
+          <a href="../ediciones/" class="nav-item">Ediciones Anteriores</a>
         
-          <a class="py-2 whitespace-nowrap hover:text-azul text-azul" href="../expositores/" aria-current="page">Expositores</a>
-        
-          <a class="py-2 whitespace-nowrap hover:text-azul " href="../empresas/">Empresas</a>
-        
-          <a class="py-2 whitespace-nowrap hover:text-azul " href="../catedras/">Cátedras</a>
-        
-          <a class="py-2 whitespace-nowrap hover:text-azul " href="../organizadores/">Organizadores</a>
-        
-          <a class="py-2 whitespace-nowrap hover:text-azul " href="../siguenos/">Síguenos</a>
-        
-        
+          <a href="../organizadores/" class="nav-item">Organizadores</a>
         
       </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 text-xs">
+        <div class="hidden sm:flex lg:hidden xl:flex items-center gap-1">
+          
+            <a href="https://www.linkedin.com/company/esiem/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn oficial de ESIEM" class="p-2 group">
+              <span aria-hidden="true" class="block w-5 h-5 bg-slate-500 group-hover:bg-rojo transition-colors"
+                    style="-webkit-mask: url('../static/img/redes/linkedin.svg') center / contain no-repeat; mask: url('../static/img/redes/linkedin.svg') center / contain no-repeat;"></span>
+            </a>
+          
+            <a href="https://www.instagram.com/esiem_etsi/" target="_blank" rel="noopener noreferrer" aria-label="Instagram oficial de ESIEM" class="p-2 group">
+              <span aria-hidden="true" class="block w-5 h-5 bg-slate-500 group-hover:bg-rojo transition-colors"
+                    style="-webkit-mask: url('../static/img/redes/instagram.svg') center / contain no-repeat; mask: url('../static/img/redes/instagram.svg') center / contain no-repeat;"></span>
+            </a>
+          
+        </div>
+        
+
+
+        <a href="../contacto/" class="grad-red-navy text-white font-bold px-4 py-2 rounded-lg shadow-sm hover:opacity-95 transition-opacity">Contacto</a>
+        <button type="button" id="nav-toggle" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Menú" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"../></svg>
+        </button>
+      </div>
     </nav>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-6 py-4 space-y-1 text-sm font-semibold text-slate-700 shadow-lg">
+      
+        <a href="../" class="block py-1.5 ">Inicio</a>
+        
+      
+        <a href="../esiem/" class="block py-1.5 text-rojo font-bold">ESIEM 2027</a>
+        
+          
+            <a href="../esiem/" class="block py-1 pl-4 text-xs text-slate-500">Información</a>
+          
+            <a href="../carta/" class="block py-1 pl-4 text-xs text-slate-500">Carta del Director</a>
+          
+            <a href="../empresas/" class="block py-1 pl-4 text-xs text-slate-500">Empresas confirmadas</a>
+          
+            <a href="../mesas-redondas/" class="block py-1 pl-4 text-xs text-slate-500">Mesas redondas</a>
+          
+            <a href="../expositores/" class="block py-1 pl-4 text-xs text-rojo font-bold">Expositores</a>
+          
+        
+      
+        <a href="../etsi/" class="block py-1.5 ">La Escuela (ETSi)</a>
+        
+          
+            <a href="../etsi/" class="block py-1 pl-4 text-xs text-slate-500">Sobre la ETSi y Titulaciones</a>
+          
+            <a href="../catedras/" class="block py-1 pl-4 text-xs text-slate-500">Cátedras de Empresa (21)</a>
+          
+        
+      
+        <a href="../ediciones/" class="block py-1.5 ">Ediciones Anteriores</a>
+        
+      
+        <a href="../organizadores/" class="block py-1.5 ">Organizadores</a>
+        
+      
+      <div class="pt-3 mt-2 border-t border-slate-100 flex items-center justify-between">
+        <span class="text-xs text-slate-500 font-medium">Síguenos en redes</span>
+        <span class="flex items-center gap-2">
+          
+            <a href="https://www.linkedin.com/company/esiem/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-1.5 group">
+              <span aria-hidden="true" class="block w-5 h-5 bg-slate-600 group-hover:bg-rojo"
+                    style="-webkit-mask: url('../static/img/redes/linkedin.svg') center / contain no-repeat; mask: url('../static/img/redes/linkedin.svg') center / contain no-repeat;"></span>
+            </a>
+          
+            <a href="https://www.instagram.com/esiem_etsi/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="p-1.5 group">
+              <span aria-hidden="true" class="block w-5 h-5 bg-slate-600 group-hover:bg-rojo"
+                    style="-webkit-mask: url('../static/img/redes/instagram.svg') center / contain no-repeat; mask: url('../static/img/redes/instagram.svg') center / contain no-repeat;"></span>
+            </a>
+          
+        </span>
+      </div>
+      
+    </div>
   </header>
 
   
 
   <main class="flex-1">
-<section class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-  <p class="text-sm font-bold text-oro uppercase tracking-wider">ESIEM 2027 · Empresas</p>
-  <h1 class="text-4xl md:text-5xl mt-2">Información para expositores</h1>
-  <p class="text-gray-600 mt-4 max-w-3xl">Todo lo que incluye la participación de tu empresa en el Encuentro: stand, presentaciones, jornada exclusiva en la ETSi y catering.</p>
 
-  <nav class="mt-6 flex flex-wrap gap-2" aria-label="Secciones">
+
+<section class="relative overflow-hidden bg-azul-oscuro">
+  <img src="../static/img/web/hero-hall-etsi.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" aria-hidden="true">
+  <div class="absolute inset-0 bg-gradient-to-r from-azul/90 via-[#3a2160]/70 to-rojo/60"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+    <div>
+      <h1 class="text-5xl sm:text-7xl logo-esiem-bold leading-none">ESIEM <span class="text-grad-gold-red pr-2">2027</span></h1>
+      <p class="mt-3 text-xl sm:text-2xl font-bold">Jueves 11 de marzo de 2027</p>
+      <p class="mt-1 text-base sm:text-xl text-white/95">En la Escuela Técnica Superior de Ingeniería de Sevilla</p>
+      <p class="mt-1 text-base sm:text-xl text-white/95">De 09:30 a 18:00 h</p>
+      <p class="inline-block mt-5 px-4 py-1.5 rounded-full border-2 border-white/80 text-xs sm:text-sm font-bold">XXIV Edición Encuentro Sobre Ingeniería y Empleo</p>
+    </div>
     
-      <a href="#stand" class="rounded-full border border-gray-300 px-4 py-1.5 text-sm font-semibold hover:border-azul hover:text-azul">Stand</a>
+    <div>
+      <div id="countdown" class="flex gap-2.5 sm:gap-3" data-target="2027-03-11T10:00:00+01:00" aria-live="off" aria-label="Cuenta atrás">
+        <div class="countdown-tile"><strong data-unit="days">--</strong><span>días</span></div>
+        <div class="countdown-tile"><strong data-unit="hours">--</strong><span>horas</span></div>
+        <div class="countdown-tile"><strong data-unit="minutes">--</strong><span>min</span></div>
+        <div class="countdown-tile"><strong data-unit="seconds">--</strong><span class="normal-case">seg</span></div>
+      </div>
+      <p id="countdown-done" class="text-2xl font-extrabold text-oro" hidden>¡El encuentro ya ha comenzado!</p>
+    </div>
     
-      <a href="#presentacion" class="rounded-full border border-gray-300 px-4 py-1.5 text-sm font-semibold hover:border-azul hover:text-azul">Presentación</a>
+  </div>
+</section>
+
+
+<nav class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-20 z-30" aria-label="ESIEM 2027">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-8 sm:gap-10 overflow-x-auto no-scrollbar">
     
-      <a href="#catering" class="rounded-full border border-gray-300 px-4 py-1.5 text-sm font-semibold hover:border-azul hover:text-azul">Catering</a>
+      <a href="../esiem/" class="subnav-item">Información</a>
     
-      <a href="#coste" class="rounded-full border border-gray-300 px-4 py-1.5 text-sm font-semibold hover:border-azul hover:text-azul">Coste</a>
+      <a href="../carta/" class="subnav-item">Carta del Director</a>
     
-      <a href="#contacto" class="rounded-full border border-gray-300 px-4 py-1.5 text-sm font-semibold hover:border-azul hover:text-azul">Contacto</a>
+      <a href="../empresas/" class="subnav-item">Empresas confirmadas</a>
+    
+      <a href="../mesas-redondas/" class="subnav-item">Mesas redondas</a>
+    
+      <a href="../expositores/" class="subnav-item active" aria-current="page">Expositores</a>
+    
+  </div>
+</nav>
+
+
+<script src="../static/js/countdown.js" defer></script>
+
+
+<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+  <div class="text-center max-w-4xl mx-auto mb-10 sm:mb-12">
+    <span class="kicker">ESIEM 2027 · Empresas</span>
+    <h2 class="section-title mt-1">Información para expositores</h2>
+    <p class="text-slate-600 text-sm sm:text-base mt-4 max-w-2xl mx-auto leading-relaxed">Todo lo que incluye la participación de tu empresa en el Encuentro: stand, presentaciones, jornada exclusiva en la ETSi y catering.</p>
+  </div>
+
+  <nav class="flex flex-wrap justify-center gap-2" aria-label="Secciones">
+    
+      <a href="#stand" class="rounded-full bg-white border border-slate-200 shadow-sm px-4 py-1.5 text-xs font-bold text-slate-600 hover:border-rojo/40 hover:text-rojo transition-colors">Stand</a>
+    
+      <a href="#presentacion" class="rounded-full bg-white border border-slate-200 shadow-sm px-4 py-1.5 text-xs font-bold text-slate-600 hover:border-rojo/40 hover:text-rojo transition-colors">Presentación</a>
+    
+      <a href="#catering" class="rounded-full bg-white border border-slate-200 shadow-sm px-4 py-1.5 text-xs font-bold text-slate-600 hover:border-rojo/40 hover:text-rojo transition-colors">Catering</a>
+    
+      <a href="#coste" class="rounded-full bg-white border border-slate-200 shadow-sm px-4 py-1.5 text-xs font-bold text-slate-600 hover:border-rojo/40 hover:text-rojo transition-colors">Coste</a>
+    
+      <a href="#contacto" class="rounded-full bg-white border border-slate-200 shadow-sm px-4 py-1.5 text-xs font-bold text-slate-600 hover:border-rojo/40 hover:text-rojo transition-colors">Contacto</a>
     
   </nav>
 
   
-  <article id="stand" class="card p-6 md:p-8 mt-8 border-t-4 border-t-azul scroll-mt-24">
-    <h2 class="text-3xl">Stand</h2>
+  <article id="stand" class="card p-7 sm:p-8 mt-8 scroll-mt-24">
+    <h2 class="text-2xl sm:text-3xl text-slate-800">Stand</h2>
     <div class="mt-4 grid gap-6 md:grid-cols-[1fr_auto] md:items-start">
-      <p class="text-lg text-gray-700">El stand será de <strong>3 × 2 m²</strong> e irá ubicado en la planta baja de la Escuela. Se trata de un <strong>stand modular blanco de 2,5 m de alto</strong>.</p>
+      <p class="text-lg text-slate-600">El stand será de <strong>3 × 2 m²</strong> e irá ubicado en la planta baja de la Escuela. Se trata de un <strong>stand modular blanco de 2,5 m de alto</strong>.</p>
       <img src="../static/img/expositores/stand01.jpg" width="230" height="169" alt="Stand modular blanco de ESIEM" class="rounded-xl shadow ring-1 ring-black/5 md:w-64">
     </div>
 
-    <h3 class="font-display text-2xl text-azul mt-8">Características técnicas</h3>
-    <ul class="mt-4 space-y-3 text-gray-700">
-      <li class="flex gap-3"><span class="text-oro">●</span><span>Suelo debidamente acondicionado con moqueta tipo ferial color azul azafata con plástico protector.</span></li>
-      <li class="flex gap-3"><span class="text-oro">●</span><span>Estructura de perfilería de aluminio lacado en blanco de 2,5 m de altura con cerramiento en panelería de melamina color blanco de 1 m de ancho. Frontis en fachada para rótulo con texto en vinilo adhesivo color negro (15 caracteres máximo).</span></li>
-      <li class="flex gap-3"><span class="text-oro">●</span><span>Instalación eléctrica con un cuadro eléctrico monofásico con una base de enchufe para diferencial y magnetotérmico, e iluminación de 50 W/m² a base de focos halógenos orientables en carril electrificado, ubicados en la cara interna de la platabanda.</span></li>
-      <li class="flex gap-3"><span class="text-oro">●</span><span>El stand estará cerrado completamente por los paneles de melamina blancos antes descritos, excepto por la parte frontal.</span></li>
+    <h3 class="text-xl font-extrabold text-slate-800 mt-8">Características técnicas</h3>
+    <ul class="mt-4 space-y-3 text-slate-600">
+      <li class="flex gap-3"><span aria-hidden="true" class="mt-2 w-1.5 h-1.5 rounded-full grad-gold-red shrink-0"></span><span>Suelo debidamente acondicionado con moqueta tipo ferial color azul azafata con plástico protector.</span></li>
+      <li class="flex gap-3"><span aria-hidden="true" class="mt-2 w-1.5 h-1.5 rounded-full grad-gold-red shrink-0"></span><span>Estructura de perfilería de aluminio lacado en blanco de 2,5 m de altura con cerramiento en panelería de melamina color blanco de 1 m de ancho. Frontis en fachada para rótulo con texto en vinilo adhesivo color negro (15 caracteres máximo).</span></li>
+      <li class="flex gap-3"><span aria-hidden="true" class="mt-2 w-1.5 h-1.5 rounded-full grad-gold-red shrink-0"></span><span>Instalación eléctrica con un cuadro eléctrico monofásico con una base de enchufe para diferencial y magnetotérmico, e iluminación de 50 W/m² a base de focos halógenos orientables en carril electrificado, ubicados en la cara interna de la platabanda.</span></li>
+      <li class="flex gap-3"><span aria-hidden="true" class="mt-2 w-1.5 h-1.5 rounded-full grad-gold-red shrink-0"></span><span>El stand estará cerrado completamente por los paneles de melamina blancos antes descritos, excepto por la parte frontal.</span></li>
     </ul>
 
-    <h3 class="font-display text-2xl text-azul mt-8">Mobiliario incluido</h3>
+    <h3 class="text-xl font-extrabold text-slate-800 mt-8">Mobiliario incluido</h3>
     <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       
-        <li class="rounded-xl bg-gray-50 border border-gray-200 p-4">
-          <p class="font-display text-3xl text-oro">1</p>
-          <p class="text-gray-700 mt-1">Repisa de melamina horizontal de 1 × 0,30 m</p>
+        <li class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4">
+          <p class="text-3xl font-extrabold text-grad-gold-red inline-block">1</p>
+          <p class="text-slate-600 mt-1">Repisa de melamina horizontal de 1 × 0,30 m</p>
         </li>
       
-        <li class="rounded-xl bg-gray-50 border border-gray-200 p-4">
-          <p class="font-display text-3xl text-oro">1</p>
-          <p class="text-gray-700 mt-1">Taburete</p>
+        <li class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4">
+          <p class="text-3xl font-extrabold text-grad-gold-red inline-block">1</p>
+          <p class="text-slate-600 mt-1">Taburete</p>
         </li>
       
-        <li class="rounded-xl bg-gray-50 border border-gray-200 p-4">
-          <p class="font-display text-3xl text-oro">2</p>
-          <p class="text-gray-700 mt-1">Sillas</p>
+        <li class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4">
+          <p class="text-3xl font-extrabold text-grad-gold-red inline-block">2</p>
+          <p class="text-slate-600 mt-1">Sillas</p>
         </li>
       
-        <li class="rounded-xl bg-gray-50 border border-gray-200 p-4">
-          <p class="font-display text-3xl text-oro">1</p>
-          <p class="text-gray-700 mt-1">Mostrador vitrina de 1 m de ancho con puertas y cerradura</p>
+        <li class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4">
+          <p class="text-3xl font-extrabold text-grad-gold-red inline-block">1</p>
+          <p class="text-slate-600 mt-1">Mostrador vitrina de 1 m de ancho con puertas y cerradura</p>
         </li>
       
     </ul>
 
     <div class="mt-8 grid gap-4 grid-cols-2 lg:grid-cols-4">
       
-        <figure class="rounded-xl border border-gray-200 bg-white p-3 flex flex-col">
+        <figure class="rounded-2xl border border-slate-200/80 bg-white p-3 shadow-sm flex flex-col">
           <button type="button" data-lightbox="../static/img/expositores/stand02.jpg" data-caption="Stand para empresas"
                   class="group relative block w-full cursor-zoom-in rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-azul"
                   aria-label="Ampliar imagen: Stand para empresas">
             <img src="../static/img/expositores/stand02.jpg" alt="Stand para empresas" loading="lazy" class="rounded-lg w-full aspect-[4/3] object-contain bg-gray-50 transition-transform group-hover:scale-[1.03]">
-            <span aria-hidden="true" class="absolute right-2 bottom-2 rounded-full bg-azul/85 text-white w-8 h-8 grid place-items-center text-lg leading-none opacity-80 group-hover:opacity-100">+</span>
+            <span aria-hidden="true" class="absolute right-2 bottom-2 rounded-full grad-red-navy text-white w-8 h-8 grid place-items-center text-lg leading-none opacity-80 group-hover:opacity-100">+</span>
           </button>
           <figcaption class="text-sm font-semibold text-center mt-2">Stand para empresas</figcaption>
         </figure>
       
-        <figure class="rounded-xl border border-gray-200 bg-white p-3 flex flex-col">
+        <figure class="rounded-2xl border border-slate-200/80 bg-white p-3 shadow-sm flex flex-col">
           <button type="button" data-lightbox="../static/img/expositores/stand-medidas.svg" data-caption="Medidas del stand"
                   class="group relative block w-full cursor-zoom-in rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-azul"
                   aria-label="Ampliar imagen: Medidas del stand">
             <img src="../static/img/expositores/stand-medidas.svg" alt="Medidas del stand" loading="lazy" class="rounded-lg w-full aspect-[4/3] object-contain bg-gray-50 transition-transform group-hover:scale-[1.03]">
-            <span aria-hidden="true" class="absolute right-2 bottom-2 rounded-full bg-azul/85 text-white w-8 h-8 grid place-items-center text-lg leading-none opacity-80 group-hover:opacity-100">+</span>
+            <span aria-hidden="true" class="absolute right-2 bottom-2 rounded-full grad-red-navy text-white w-8 h-8 grid place-items-center text-lg leading-none opacity-80 group-hover:opacity-100">+</span>
           </button>
           <figcaption class="text-sm font-semibold text-center mt-2">Medidas del stand</figcaption>
         </figure>
       
-        <figure class="rounded-xl border border-gray-200 bg-white p-3 flex flex-col">
+        <figure class="rounded-2xl border border-slate-200/80 bg-white p-3 shadow-sm flex flex-col">
           <button type="button" data-lightbox="../static/img/expositores/stand04.jpg" data-caption="Vitrina mostrador"
                   class="group relative block w-full cursor-zoom-in rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-azul"
                   aria-label="Ampliar imagen: Vitrina mostrador">
             <img src="../static/img/expositores/stand04.jpg" alt="Vitrina mostrador" loading="lazy" class="rounded-lg w-full aspect-[4/3] object-contain bg-gray-50 transition-transform group-hover:scale-[1.03]">
-            <span aria-hidden="true" class="absolute right-2 bottom-2 rounded-full bg-azul/85 text-white w-8 h-8 grid place-items-center text-lg leading-none opacity-80 group-hover:opacity-100">+</span>
+            <span aria-hidden="true" class="absolute right-2 bottom-2 rounded-full grad-red-navy text-white w-8 h-8 grid place-items-center text-lg leading-none opacity-80 group-hover:opacity-100">+</span>
           </button>
           <figcaption class="text-sm font-semibold text-center mt-2">Vitrina mostrador</figcaption>
         </figure>
       
-        <figure class="rounded-xl border border-gray-200 bg-white p-3 flex flex-col">
+        <figure class="rounded-2xl border border-slate-200/80 bg-white p-3 shadow-sm flex flex-col">
           <button type="button" data-lightbox="../static/img/expositores/stand05.jpg" data-caption="Repisa inclinada"
                   class="group relative block w-full cursor-zoom-in rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-azul"
                   aria-label="Ampliar imagen: Repisa inclinada">
             <img src="../static/img/expositores/stand05.jpg" alt="Repisa inclinada" loading="lazy" class="rounded-lg w-full aspect-[4/3] object-contain bg-gray-50 transition-transform group-hover:scale-[1.03]">
-            <span aria-hidden="true" class="absolute right-2 bottom-2 rounded-full bg-azul/85 text-white w-8 h-8 grid place-items-center text-lg leading-none opacity-80 group-hover:opacity-100">+</span>
+            <span aria-hidden="true" class="absolute right-2 bottom-2 rounded-full grad-red-navy text-white w-8 h-8 grid place-items-center text-lg leading-none opacity-80 group-hover:opacity-100">+</span>
           </button>
           <figcaption class="text-sm font-semibold text-center mt-2">Repisa inclinada</figcaption>
         </figure>
@@ -167,47 +293,47 @@
   </article>
 
   
-  <article id="presentacion" class="card p-6 md:p-8 mt-6 border-t-4 border-t-rojo scroll-mt-24">
-    <h2 class="text-3xl">Presentación</h2>
-    <div class="prose-esiem text-gray-700 mt-4 space-y-4">
+  <article id="presentacion" class="card p-7 sm:p-8 mt-6 scroll-mt-24">
+    <h2 class="text-2xl sm:text-3xl text-slate-800">Presentación</h2>
+    <div class="prose-esiem text-slate-600 mt-4 space-y-4">
       <p>Continuando con el espíritu de acercamiento de los alumnos a la situación laboral, las empresas que así lo soliciten tendrán a su disposición <strong>cuatro salas con medios audiovisuales</strong> (cañón proyector, ordenador, micrófono, etc.) para realizar su presentación.</p>
       <p>Las primeras rondas de presentaciones comenzarán a media mañana y las segundas serán posteriores al almuerzo. En ellas, turnos de cuatro empresas de distintos sectores expondrán simultáneamente. La duración de la charla estará comprendida <strong>entre quince y treinta minutos</strong>, en función del número de empresas que la soliciten, y en ella tendrán la posibilidad de exponer a los asistentes el funcionamiento de su empresa y las distintas posibilidades de trabajo que ofrece. Durante este tiempo, el stand permanecerá atendido por los miembros del grupo de trabajo que se asignará a cada empresa participante.</p>
     </div>
-    <div class="mt-6 rounded-xl border-l-4 border-l-oro bg-oro/10 p-5">
-      <h3 class="font-display text-xl text-azul">Jornada exclusiva en la ETSi</h3>
-      <p class="text-gray-700 mt-2">Adicionalmente, con la participación en ESIEM se ofrece a la empresa la posibilidad de celebrar una jornada exclusiva en la ETSi en la fecha que desee, entre la celebración del Encuentro y la finalización del año. De este modo podrá hacer llegar más información sobre las actividades que desarrolla, qué perfiles busca, realizar talleres o, directamente, presentar su oferta de prácticas o contratos a todos los alumnos de la ETSi.</p>
+    <div class="mt-6 rounded-2xl grad-red-navy p-6 text-white">
+      <h3 class="text-lg font-extrabold">Jornada exclusiva en la <span class="text-grad-gold-red">ETSi</span></h3>
+      <p class="text-white/90 text-sm leading-relaxed mt-2">Adicionalmente, con la participación en ESIEM se ofrece a la empresa la posibilidad de celebrar una jornada exclusiva en la ETSi en la fecha que desee, entre la celebración del Encuentro y la finalización del año. De este modo podrá hacer llegar más información sobre las actividades que desarrolla, qué perfiles busca, realizar talleres o, directamente, presentar su oferta de prácticas o contratos a todos los alumnos de la ETSi.</p>
     </div>
   </article>
 
   <div class="mt-6 grid gap-6 md:grid-cols-2">
     
-    <article id="catering" class="card p-6 md:p-8 border-t-4 border-t-oro scroll-mt-24">
-      <h2 class="text-3xl">Catering</h2>
-      <p class="text-gray-700 mt-4">Se servirán cafés por la mañana y un almuerzo para todos los responsables de las empresas que participan en la jornada. A tal efecto, rogamos especifiquen el número de personas de cada empresa que asistirá al Foro.</p>
+    <article id="catering" class="card p-7 sm:p-8 scroll-mt-24">
+      <h2 class="text-2xl sm:text-3xl text-slate-800">Catering</h2>
+      <p class="text-slate-600 mt-4">Se servirán cafés por la mañana y un almuerzo para todos los responsables de las empresas que participan en la jornada. A tal efecto, rogamos especifiquen el número de personas de cada empresa que asistirá al Foro.</p>
     </article>
 
     
-    <article id="coste" class="card p-6 md:p-8 border-t-4 border-t-azul scroll-mt-24 flex flex-col">
-      <h2 class="text-3xl">Coste de participación</h2>
-      <p class="text-gray-700 mt-4">En esta edición, el contrato de participación tiene un coste de:</p>
-      <p class="font-display text-4xl text-azul mt-2">1.500 € + IVA</p>
+    <article id="coste" class="card p-7 sm:p-8 scroll-mt-24 flex flex-col">
+      <h2 class="text-2xl sm:text-3xl text-slate-800">Coste de participación</h2>
+      <p class="text-slate-600 mt-4">En esta edición, el contrato de participación tiene un coste de:</p>
+      <p class="text-4xl font-extrabold text-grad-red-navy inline-block self-start mt-2">1.500 € + IVA</p>
       
     </article>
   </div>
 
   
-  <article id="contacto" class="card p-6 md:p-8 mt-6 border-l-8 border-l-oro scroll-mt-24">
-    <p class="text-sm font-bold text-oro uppercase tracking-wider">Contacto</p>
+  <article id="contacto" class="card p-7 sm:p-8 mt-6 scroll-mt-24">
+    <span class="kicker">Contacto</span>
     <div class="grid sm:grid-cols-2 gap-4 mt-3">
       
       <div>
-        <p class="font-display text-2xl">Dirección</p>
-        <a href="mailto:direccion-esiem-etsi@us.es" class="font-semibold text-azul hover:text-oro break-all">direccion-esiem-etsi@us.es</a>
+        <p class="text-lg font-extrabold text-slate-800">Email</p>
+        <a href="mailto:esiem-etsi@us.es" class="font-semibold text-azul hover:text-rojo break-all">esiem-etsi@us.es</a>
       </div>
       
       <div>
-        <p class="font-display text-2xl">Dudas e información</p>
-        <a href="mailto:contacto@esiem.es" class="font-semibold text-azul hover:text-oro break-all">contacto@esiem.es</a>
+        <p class="text-lg font-extrabold text-slate-800">Innovación</p>
+        <a href="mailto:innovacion-etsi@us.es" class="font-semibold text-azul hover:text-rojo break-all">innovacion-etsi@us.es</a>
       </div>
       
     </div>
@@ -217,53 +343,82 @@
 </main>
 
   
-  <footer class="bg-[#0f1b33] text-gray-300 mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid gap-8 md:grid-cols-4">
+  <footer class="grad-red-navy text-white mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 text-xs">
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <img src="../static/img/esiem-logo.png" alt="" class="w-9 h-9 object-contain">
+          <span class="text-2xl logo-esiem-bold tracking-tight">ESIEM 2027</span>
+        </div>
+        <p class="text-white/80 leading-relaxed">Encuentro Sobre Ingeniería y Empleo de la Escuela Técnica Superior de Ingeniería de Sevilla. XXIV Edición · 11 de marzo de 2027.</p>
+        <div class="flex items-center gap-2 pt-1">
+          
+            <a href="https://www.linkedin.com/company/esiem/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors group">
+              <span aria-hidden="true" class="block w-4 h-4 bg-white group-hover:bg-oro transition-colors"
+                    style="-webkit-mask: url('../static/img/redes/linkedin.svg') center / contain no-repeat; mask: url('../static/img/redes/linkedin.svg') center / contain no-repeat;"></span>
+            </a>
+          
+            <a href="https://www.instagram.com/esiem_etsi/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors group">
+              <span aria-hidden="true" class="block w-4 h-4 bg-white group-hover:bg-oro transition-colors"
+                    style="-webkit-mask: url('../static/img/redes/instagram.svg') center / contain no-repeat; mask: url('../static/img/redes/instagram.svg') center / contain no-repeat;"></span>
+            </a>
+          
+        </div>
+      </div>
+
       <div>
-        <p class="font-display text-2xl text-white">ESIEM</p>
-        <p class="text-sm mt-1">Encuentro Sobre Ingeniería y Empleo</p>
-        <p class="text-sm mt-3">ETSi, Universidad de Sevilla</p>
-        <p class="text-sm mt-4">
-          <span class="font-semibold text-white">Contacto</span>
+        <h4 class="font-bold text-white text-sm mb-3">Navegación</h4>
+        <ul class="space-y-1.5 text-white/85">
+          <li><a href="../" class="hover:text-white hover:underline">Inicio</a></li><li><a href="../esiem/" class="hover:text-white hover:underline">ESIEM 2027</a></li><li><a href="../etsi/" class="hover:text-white hover:underline">La Escuela (ETSi)</a></li><li><a href="../ediciones/" class="hover:text-white hover:underline">Ediciones Anteriores</a></li><li><a href="../organizadores/" class="hover:text-white hover:underline">Organizadores</a></li>
+          <li><a href="../contacto/" class="hover:text-white hover:underline">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-white text-sm mb-3">Organizadores</h4>
+        <ul class="space-y-1.5 text-white/85">
           
-          <br><span class="text-gray-400">Dirección:</span>
-          <a class="font-semibold text-oro hover:text-white break-all" href="mailto:direccion-esiem-etsi@us.es">direccion-esiem-etsi@us.es</a>
+            <li><a href="https://www.etsi.us.es" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">ETSi · Universidad de Sevilla</a></li>
           
-          <br><span class="text-gray-400">Dudas e información:</span>
-          <a class="font-semibold text-oro hover:text-white break-all" href="mailto:contacto@esiem.es">contacto@esiem.es</a>
+            <li><a href="https://sevilla.euroavia.eu" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">EUROAVIA Sevilla</a></li>
+          
+            <li><a href="https://www.estiemlgseville.org" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">ESTIEM Local Group Seville</a></li>
+          
+            <li><a href="https://vantusteam.com" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">VANTUS AeroTeam</a></li>
+          
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-white text-sm mb-3">Ubicación y contacto</h4>
+        <p class="text-white/85 leading-relaxed">Camino de los Descubrimientos, s/n<br>Isla de la Cartuja · 41092 Sevilla<br></p>
+        <p class="text-white/85 pt-3 leading-relaxed">
+          
+            Email: <a href="mailto:esiem-etsi@us.es" class="underline font-semibold break-all">esiem-etsi@us.es</a><br>
+          
+            Innovación: <a href="mailto:innovacion-etsi@us.es" class="underline font-semibold break-all">innovacion-etsi@us.es</a>
           
         </p>
       </div>
-      <div class="text-sm space-y-2">
-        <p class="font-semibold text-white">El encuentro</p>
-        <a class="block hover:text-white" href="../esiem/">ESIEM 2027</a>
-        <a class="block hover:text-white" href="../empresas/">Empresas participantes</a>
-        
-      </div>
-      <div class="text-sm space-y-2">
-        <p class="font-semibold text-white">Síguenos</p>
-        
-          <a class="block hover:text-white" href="https://www.instagram.com/esiem_etsi/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        
-          <a class="block hover:text-white" href="https://www.linkedin.com/company/esiem/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        
-          <a class="block hover:text-white" href="https://x.com/esiem_etsi" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
-        
-      </div>
-      <div class="text-sm space-y-2">
-        <p class="font-semibold text-white">Legal</p>
-        <a class="block hover:text-white" href="../legal/aviso-legal/">Aviso legal</a>
-        <a class="block hover:text-white" href="../legal/privacidad/">Privacidad</a>
-        <a class="block hover:text-white" href="../legal/cookies/">Cookies</a>
+    </div>
+
+    <div class="border-t border-white/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row gap-3 items-center justify-between text-[11px] text-white/80">
+        <p>© 2027 ESIEM · Encuentro Sobre Ingeniería y Empleo · Escuela Técnica Superior de Ingeniería (Universidad de Sevilla).</p>
+        <p class="flex flex-wrap gap-x-4 gap-y-1">
+          <a href="../legal/aviso-legal/" class="hover:text-white hover:underline">Aviso legal</a>
+          <a href="../legal/privacidad/" class="hover:text-white hover:underline">Privacidad</a>
+          <a href="../legal/cookies/" class="hover:text-white hover:underline">Cookies</a>
+          
+        </p>
       </div>
     </div>
-    <div class="brand-stripe"></div>
   </footer>
   
 
-  <div id="cookie-banner" class="fixed bottom-0 inset-x-0 z-50 bg-white border-t border-gray-200 shadow-lg" hidden>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row gap-3 sm:items-center justify-between text-sm">
-      <p>Usamos únicamente cookies técnicas necesarias para el funcionamiento de la web (sesión y seguridad). <a class="text-azul underline" href="../legal/cookies/">Más información</a>.</p>
+  <div id="cookie-banner" class="fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-200 shadow-lg" hidden>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row gap-3 sm:items-center justify-between text-sm text-slate-600">
+      <p>Usamos únicamente cookies técnicas necesarias para el funcionamiento de la web (sesión y seguridad). <a class="text-azul font-semibold underline" href="../legal/cookies/">Más información</a>.</p>
       <button type="button" class="btn btn-primary btn-sm" id="cookie-accept">Entendido</button>
     </div>
   </div>
@@ -271,10 +426,9 @@
   <script>
     (function () {
       var toggle = document.getElementById('nav-toggle');
-      var menu = document.getElementById('nav-menu');
+      var menu = document.getElementById('mobile-menu');
       toggle.addEventListener('click', function () {
         var open = menu.classList.toggle('hidden') === false;
-        menu.classList.toggle('flex', open);
         toggle.setAttribute('aria-expanded', String(open));
       });
       var banner = document.getElementById('cookie-banner');
@@ -293,7 +447,7 @@
 <dialog id="lightbox" class="m-auto max-w-[min(92vw,960px)] w-full bg-transparent p-0 backdrop:bg-black/80" aria-label="Imagen ampliada">
   <figure class="relative">
     <img id="lightbox-img" src="" alt="" class="w-full max-h-[80vh] object-contain rounded-xl bg-white">
-    <figcaption id="lightbox-caption" class="mt-3 text-center text-white font-display text-2xl"></figcaption>
+    <figcaption id="lightbox-caption" class="mt-3 text-center text-white text-xl font-extrabold"></figcaption>
     <button type="button" data-lightbox-close class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-oro text-white text-2xl leading-none shadow-lg hover:bg-rojo" aria-label="Cerrar">×</button>
   </figure>
 </dialog>
