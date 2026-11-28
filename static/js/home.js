@@ -1,4 +1,4 @@
-// Home page: photo carousel of past editions (previous, current and next photo; arrows and dots).
+// Home page: photo carousel of past editions (previous, current and next photo; arrows and dots; the centre one enlarges).
 (function () {
   const root = document.getElementById('carousel');
   if (!root) return;
@@ -23,5 +23,8 @@
   root.querySelectorAll('[data-carousel="prev"]').forEach((b) => b.addEventListener('click', () => move(-1)));
   root.querySelectorAll('[data-carousel="next"]').forEach((b) => b.addEventListener('click', () => move(1)));
   dots.forEach((dot) => dot.addEventListener('click', () => { current = Number(dot.dataset.carouselDot); render(); }));
+  // Clicking the centre photo enlarges it in the shared lightbox, browsable through every carousel photo.
+  const zoomTriggers = root.querySelectorAll('[data-lightbox-group="inicio"]');
+  root.querySelector('[data-carousel-zoom]').addEventListener('click', () => zoomTriggers[current].click());
   images.forEach((image) => { new Image().src = image.src; });  // preload, so rotating doesn't flash
 })();
