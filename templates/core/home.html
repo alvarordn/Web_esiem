@@ -173,9 +173,9 @@
         <button type="button" data-carousel="prev" tabindex="-1" aria-hidden="true" class="hidden md:block md:col-span-3 h-52 lg:h-56 rounded-2xl overflow-hidden shadow-md bg-slate-200 opacity-85 hover:opacity-100 cursor-pointer transition-all">
           <img data-slot="prev" src="{% static carousel.0.0 %}" alt="" class="w-full h-full object-cover carousel-smooth">
         </button>
-        <div class="md:col-span-6 h-64 sm:h-72 lg:h-80 rounded-2xl overflow-hidden white-glow-shadow bg-slate-200 transition-all">
+        <button type="button" data-carousel-zoom aria-label="Ampliar foto" class="block md:col-span-6 h-64 sm:h-72 lg:h-80 rounded-2xl overflow-hidden white-glow-shadow bg-slate-200 transition-all cursor-zoom-in">
           <img data-slot="curr" src="{% static carousel.1.0 %}" alt="{{ carousel.1.1 }}" class="w-full h-full object-cover carousel-smooth">
-        </div>
+        </button>
         <button type="button" data-carousel="next" tabindex="-1" aria-hidden="true" class="hidden md:block md:col-span-3 h-52 lg:h-56 rounded-2xl overflow-hidden shadow-md bg-slate-200 opacity-85 hover:opacity-100 cursor-pointer transition-all">
           <img data-slot="next" src="{% static carousel.2.0 %}" alt="" class="w-full h-full object-cover carousel-smooth">
         </button>
@@ -183,6 +183,9 @@
 
       <button type="button" data-carousel="next" aria-label="Foto siguiente" class="absolute right-2 sm:right-4 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white text-slate-700 shadow-lg flex items-center justify-center font-bold text-xl transition-transform hover:scale-105">›</button>
     </div>
+
+    {# Hidden lightbox triggers, one per photo: the enlarged view can browse all of them (home.js clicks the current one). #}
+    {% for src, alt in carousel %}<span hidden data-lightbox="{% static src %}" data-lightbox-group="inicio" data-caption="{{ alt }}"></span>{% endfor %}
 
     <div class="flex items-center justify-center gap-2 mt-5">
       {% for src, alt in carousel %}
@@ -224,5 +227,7 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{% static 'js/home.js' %}" defer></script>
+{% load esiem_static %}
+{% include 'includes/lightbox.html' %}
+<script src="{% static_v 'js/home.js' %}" defer></script>
 {% endblock %}
