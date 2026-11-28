@@ -1,4 +1,4 @@
-{# Call to action for companies without an invitation: write to the generic mailbox. #}
+{# Call to action for companies without an invitation: send them to the «Contacto» page (company reason preselected). #}
 <aside class="relative overflow-hidden rounded-3xl grad-red-navy text-white p-7 md:p-8 shadow-lg flex flex-col md:flex-row md:items-center gap-5 justify-between">
   <div class="flex items-start gap-4">
     <span class="shrink-0 grid place-items-center w-12 h-12 rounded-full grad-red-gold text-white" aria-hidden="true">
@@ -6,8 +6,8 @@
     </span>
     <div>
       <p class="text-2xl md:text-3xl font-extrabold tracking-tight">¿Quiere tu empresa estar en {{ event.edition_name }}?</p>
-      <p class="mt-1 text-white/90">Escríbenos a <a href="mailto:{{ general_email }}" class="font-semibold text-oro underline underline-offset-2 hover:text-white break-all">{{ general_email }}</a> y te contaremos cómo participar.</p>
+      <p class="mt-1 text-white/90">Contacta con nosotros y te contaremos cómo participar.</p>
     </div>
   </div>
-  <a href="mailto:{{ general_email }}?subject={{ 'Participación en '|urlencode }}{{ event.edition_name|urlencode }}" class="btn btn-accent shrink-0 self-start md:self-auto">Escríbenos</a>
+  <a href="{% url 'core:contact' %}?tipo=empresa" class="btn btn-accent shrink-0 self-start md:self-auto">Contacta con nosotros</a>
 </aside>
