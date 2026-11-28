@@ -37,11 +37,11 @@
             <span class="text-2xl logo-esiem-bold text-slate-800 leading-none">ESIEM</span>
             <span class="grad-red-gold text-[10px] font-extrabold px-2 py-0.5 rounded-full">{{ event.year }}</span>
           </span>
-          <span class="hidden sm:block text-[10px] font-medium text-slate-500 mt-1">Encuentro Sobre Ingeniería y Empleo · ETSi</span>
+          <span class="hidden sm:block lg:hidden xl:block text-[10px] font-medium text-slate-500 mt-1">Encuentro Sobre Ingeniería y Empleo · ETSi</span>
         </span>
       </a>
 
-      <div class="hidden lg:flex items-center gap-7 text-xs">
+      <div class="hidden lg:flex items-center gap-4 xl:gap-7 text-xs whitespace-nowrap">
         {% for group in nav_groups %}
           <a href="{{ group.url }}" class="nav-item{% if group.active %} active{% endif %}"{% if group.active %} aria-current="page"{% endif %}>{{ group.label }}</a>
         {% endfor %}
@@ -57,7 +57,7 @@
           {% endfor %}
         </div>
         {% include 'includes/header_account.html' %}
-        <a href="{% url 'core:contact' %}" class="grad-red-navy text-white font-bold px-4 py-2 rounded-lg shadow-sm hover:opacity-95 transition-opacity{% if contact_active %} ring-2 ring-oro ring-offset-2{% endif %}"{% if contact_active %} aria-current="page"{% endif %}>Contacto</a>
+        <a href="{% url 'core:contact' %}" class="whitespace-nowrap grad-red-navy text-white font-bold px-4 py-2 rounded-lg shadow-sm hover:opacity-95 transition-opacity{% if contact_active %} ring-2 ring-oro ring-offset-2{% endif %}"{% if contact_active %} aria-current="page"{% endif %}>Contacto</a>
         <button type="button" id="nav-toggle" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Menú" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>

@@ -86,8 +86,15 @@
       <p class="text-sm sm:text-base text-slate-600 mt-2">Compañías líderes en aeronáutica, energía, consultoría, defensa, telecomunicaciones e infraestructuras han confiado en ESIEM para captar talento.</p>
     </div>
     <ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-      {% for name in past_companies %}
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">{{ name }}</li>
+      {% for name, logo in past_companies %}
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          {% if logo %}
+            <img src="{% static logo %}" alt="Logo de {{ name }}" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">{{ name }}</span>
+          {% else %}
+            <span class="font-extrabold text-slate-700 tracking-wide">{{ name }}</span>
+          {% endif %}
+        </li>
       {% endfor %}
     </ul>
   </section>

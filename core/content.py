@@ -65,8 +65,6 @@ CHAIRS = [
     {'name': 'Cátedra de Prevención de Riesgos Laborales PRL', 'logo': 'img/catedras/prl.png',
      'url': f'{_CHAIR}/catedra-de-prevencion-de-riesgos-laborales-prl'},
     {'name': 'Cátedra Moeve Energía', 'logo': 'img/catedras/moeve.jpg', 'url': f'{_CHAIR}/catedra-cepsa-energia'},
-    {'name': 'Cátedra Alter Technology', 'logo': 'img/catedras/alter-technology.png',
-     'url': f'{_CHAIR}/catedra-alter-technology'},
     {'name': 'Cátedra del Agua de EMASESA', 'logo': 'img/catedras/emasesa.png',
      'url': f'{_CHAIR}/catedra-del-agua-de-emasesa'},
     {'name': 'Cátedra Economía Circular', 'logo': 'img/catedras/economia-circular.svg',
@@ -99,15 +97,14 @@ GENERAL_EMAIL = 'esiem-etsi@us.es'
 
 CONTACT_EMAILS = [
     {'label': 'Email', 'email': GENERAL_EMAIL},
-    {'label': 'Innovación', 'email': 'innovacion-etsi@us.es'},
+    {'label': 'Dirección', 'email': 'direccion-esiem-etsi@us.es'},
 ]
 
 # People on the «Contacto» page.
 CONTACT_PEOPLE = [
-    {'kicker': 'Dirección e Innovación ETSi', 'name': 'Sergio Esteban Roncero',
-     'role': 'Subdirector de Innovación · ETSi Sevilla', 'email': 'innovacion-etsi@us.es', 'phone': '608 745 894'},
     {'kicker': 'Coordinación General ESIEM', 'name': 'Secretaría y Organización ESIEM',
      'role': 'Gestión de empresas, stands, catálogo y mesas redondas', 'email': GENERAL_EMAIL, 'phone': ''},
+    {'kicker': 'Dirección', 'name': 'Dirección de ESIEM', 'role': '', 'email': 'direccion-esiem-etsi@us.es', 'phone': ''},
     {'kicker': 'Gestión Administrativa y Facturación', 'name': 'Sra. Rosa Vela',
      'role': '', 'email': 'relemp-etsi@us.es', 'phone': '954 487 310'},
 ]
@@ -149,7 +146,7 @@ HOME_CAROUSEL = [
 GALLERY = [
     ('img/galeria/esiem2026-stands01.jpg', 'Hall principal de la ETSi', 'La zona de stands llena de estudiantes durante ESIEM 2026.'),
     ('img/galeria/17.jpg', 'Networking directo con reclutadores', 'Conversaciones cara a cara en el stand de Airbus.'),
-    ('img/galeria/19.jpg', 'Mesas redondas en el Aula 008', 'Paneles temáticos con responsables técnicos de empresas líderes.'),
+    ('img/galeria/19.jpg', 'Mesas redondas', 'Paneles temáticos con responsables técnicos de empresas líderes.'),
     ('img/galeria/7.jpg', 'Zona de stands corporativos', 'Estudiantes conociendo programas de prácticas y primer empleo.'),
     ('img/galeria/27.jpg', 'Aulas llenas durante las ponencias', 'Gran acogida de alumnos de grado y máster en las sesiones sectoriales.'),
     ('img/galeria/22.jpg', 'Presentaciones de empresa', 'Exposición de proyectos tecnológicos e innovación industrial.'),
@@ -171,7 +168,7 @@ PAST_FIGURES = [
 PAST_EDITIONS = [
     {'name': 'ESIEM 2026', 'date': '19 de marzo de 2026', 'companies': '+75 empresas', 'highlight': True,
      'title': 'Récord de stands en el hall y consolidación de las mesas redondas temáticas',
-     'text': 'Participación masiva de alumnos de Grado y Máster con mesas redondas simultáneas en aulas como el Aula 008 '
+     'text': 'Participación masiva de alumnos de Grado y Máster con mesas redondas simultáneas '
              'sobre Energía Renovable, Sistemas Eléctricos Inteligentes y Automatización e Industria 4.0.',
      'link': ('Catálogo ESIEM 2026 (PDF)', 'https://www.esiem.es/ESIEM_CATALOGO.pdf'), 'note': ''},
     {'name': 'ESIEM 2025', 'date': 'Marzo de 2025', 'companies': '70 empresas', 'highlight': False,
@@ -191,12 +188,23 @@ PAST_EDITIONS = [
      'link': None, 'note': 'Edición XX Aniversario'},
 ]
 
-PAST_COMPANIES = ['AIRBUS', 'Moeve', 'INDRA GROUP', 'HITACHI', 'Sener', 'GHENOVA', 'Ineco', 'Carrier', 'ALTEN', 'COX',
-                  'Quest Global', 'Schneider', 'Endesa', 'EY', 'PwC', 'CT INGENIEROS', 'EIFFAGE', 'ANALOG DEVICES']
+# (name, logo) for «Algunas de las empresas que han participado»; logos trimmed from estilo/Empresas.
+# A company without logo ('') shows its name only.
+PAST_COMPANIES = [
+    ('Airbus', 'img/empresas/airbus.png'), ('Moeve', 'img/empresas/moeve.png'), ('Indra Group', 'img/empresas/indra.png'),
+    ('Hitachi', 'img/empresas/hitachi.png'), ('Ghenova', 'img/empresas/ghenova.png'), ('Ineco', 'img/empresas/ineco.png'),
+    ('Carrier', 'img/empresas/carrier.png'), ('Alten', 'img/empresas/alten.png'),
+    ('Schneider Electric', 'img/empresas/schneider.png'), ('Endesa', 'img/empresas/endesa.png'),
+    ('CT Ingenieros', 'img/empresas/ct-ingenieros.png'), ('Accenture', 'img/empresas/accenture.png'),
+    ('Acciona', 'img/empresas/acciona.png'), ('Aertec', 'img/empresas/aertec.png'), ('Ayesa', 'img/empresas/ayesa.png'),
+    ('Capgemini', 'img/empresas/capgemini.png'), ('Huawei', 'img/empresas/huawei.png'), ('Minsait', 'img/empresas/minsait.png'),
+]
 
 # Postal address of the ETSi (footer, «Te esperamos en la ETSi», contact page) and how to get there.
 ADDRESS_LINES = ['Camino de los Descubrimientos, s/n', 'Isla de la Cartuja · 41092 Sevilla']
-MAP_EMBED_URL = 'https://www.google.com/maps?q=Escuela+Tecnica+Superior+de+Ingenieria+Universidad+de+Sevilla&z=15&output=embed'
+# Place name as Google Maps lists it, so the embed drops the pin and shows the ETSi's place card.
+MAP_EMBED_URL = ('https://www.google.com/maps?q=ETSI+(Escuela+T%C3%A9cnica+Superior+de+Ingenier%C3%ADa),+Camino+de+los+Descubrimientos,+Sevilla'
+                 '&z=16&output=embed')
 TRANSPORT = [
     ('🚌', 'Autobuses urbanos (TUSSAM):', 'Líneas C1, C2 y 02 (parada Camino de los Descubrimientos).'),
     ('🚲', 'Carril bici y Sevici:', 'Estaciones en la puerta principal de la Escuela.'),

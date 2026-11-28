@@ -159,18 +159,11 @@ class ContactMessage(models.Model):
         COMPANY = 'empresa', 'Empresa / Entidad'
         STUDENT = 'estudiante', 'Estudiante / Visitante'
 
-    class Interest(models.TextChoices):
-        STAND = 'stand', 'Stand corporativo en ESIEM'
-        STAND_TABLE = 'stand_mesa', 'Stand + participación en mesa redonda temática'
-        CHAIR = 'catedra', 'Información sobre Cátedra de Empresa / evento exclusivo en la ETSi'
-        OTHER = 'otra', 'Otra consulta institucional'
-
     kind = models.CharField('motivo', max_length=12, choices=Kind.choices, default=Kind.COMPANY)
     name = models.CharField('nombre y apellidos', max_length=150)
     email = models.EmailField('correo electrónico')
     company = models.CharField('empresa / entidad', max_length=200, blank=True)
     phone = models.CharField('teléfono', max_length=40, blank=True)
-    interest = models.CharField('modalidad de interés', max_length=12, choices=Interest.choices, blank=True)
     message = models.TextField('mensaje')
     created_at = models.DateTimeField('recibido', auto_now_add=True)
     handled = models.BooleanField('atendido', default=False)

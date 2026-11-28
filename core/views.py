@@ -83,10 +83,11 @@ def exhibitors(request):
                      ('coste', 'Coste'), ('contacto', 'Contacto')],
         'furniture': [('1', 'Repisa de melamina horizontal de 1 × 0,30 m'), ('1', 'Taburete'), ('2', 'Sillas'),
                       ('1', 'Mostrador vitrina de 1 m de ancho con puertas y cerradura')],
-        'gallery': [('img/expositores/stand02.jpg', 'Stand para empresas'),
+        # Photos cropped from ESIEM 2025/2026 pictures in recursos_graficos.
+        'gallery': [('img/expositores/stand-hall.jpg', 'Stands en el hall de la Escuela'),
                     ('img/expositores/stand-medidas.svg', 'Medidas del stand'),
-                    ('img/expositores/stand04.jpg', 'Vitrina mostrador'),
-                    ('img/expositores/stand05.jpg', 'Repisa inclinada')],
+                    ('img/expositores/mostrador-vitrina.jpg', 'Mostrador vitrina'),
+                    ('img/expositores/repisa-taburete.jpg', 'Repisa y taburete')],
     })
 
 
@@ -112,7 +113,7 @@ def past_editions(request):
         'figures': content.PAST_FIGURES,
         'editions': content.PAST_EDITIONS,
         'gallery': _gallery(),
-        'past_companies': content.PAST_COMPANIES,
+        'past_companies': sorted(content.PAST_COMPANIES, key=lambda company: company[0].casefold()),
         # Canal Sur report (compressed copy of recursos_graficos/vid); the block is hidden until the file exists.
         'tv_video': finders.find('video/canalsur.mp4') is not None,
     })

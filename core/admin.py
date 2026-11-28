@@ -14,8 +14,8 @@ class EventSettingsAdmin(admin.ModelAdmin):
 
 @admin.register(ContactMessage)
 class ContactMessageAdmin(admin.ModelAdmin):
-    list_display = ('created_at', 'name', 'kind', 'company', 'email', 'interest', 'handled')
-    list_filter = ('handled', 'kind', 'interest')
+    list_display = ('created_at', 'name', 'kind', 'company', 'email', 'handled')
+    list_filter = ('handled', 'kind')
     list_editable = ('handled',)
     search_fields = ('name', 'email', 'company', 'message')
-    readonly_fields = ('kind', 'name', 'email', 'company', 'phone', 'interest', 'message', 'created_at')
+    readonly_fields = ('kind', 'name', 'email', 'company', 'phone', 'message', 'created_at')

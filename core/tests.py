@@ -51,11 +51,11 @@ class ContactFormTests(TestCase):
     def test_company_message_is_stored(self):
         response = self.client.post(self.url, {
             'kind': 'empresa', 'name': 'Laura Martínez', 'email': 'laura@empresa.test', 'company': 'Empresa SA',
-            'interest': 'stand', 'message': 'Queremos un stand.', 'accept_privacy': 'on',
+            'message': 'Queremos un stand.', 'accept_privacy': 'on',
         })
         self.assertRedirects(response, f'{self.url}?enviado=1#formulario', fetch_redirect_response=False)
         message = ContactMessage.objects.get()
-        self.assertEqual((message.company, message.interest), ('Empresa SA', 'stand'))
+        self.assertEqual((message.company, message.kind), ('Empresa SA', 'empresa'))
         self.assertContains(self.client.get(f'{self.url}?enviado=1'), '¡Mensaje enviado correctamente!')
 
     def test_company_name_required_for_companies_only(self):
@@ -63,10 +63,10 @@ class ContactFormTests(TestCase):
         self.assertContains(self.client.post(self.url, data), 'Indica el nombre de la empresa o entidad.')
         self.assertFalse(ContactMessage.objects.exists())
 
-        data.update(kind='estudiante', company='Se ignora', interest='stand')
+        data.update(kind='estudiante', company='Se ignora', phone='600000000')
         self.client.post(self.url, data)
         message = ContactMessage.objects.get()
-        self.assertEqual((message.kind, message.company, message.interest), ('estudiante', '', ''))
+        self.assertEqual((message.kind, message.company, message.phone), ('estudiante', '', ''))
 
     def test_privacy_must_be_accepted(self):
         data = {'kind': 'estudiante', 'name': 'Laura', 'email': 'laura@empresa.test', 'message': 'Hola'}

@@ -1,6 +1,6 @@
 {% load static %}
 {% comment %}
-Horizontal photo gallery with arrow buttons (static/js/gallery.js). Params: gallery_id, kicker, title, subtitle (optional).
+Horizontal photo gallery with arrow buttons (static/js/gallery.js). Click a photo to enlarge it (includes/lightbox.html). Params: gallery_id, kicker, title, subtitle (optional).
 `gallery` (list of {src, title, caption}) comes from the view.
 {% endcomment %}
 <div>
@@ -18,9 +18,10 @@ Horizontal photo gallery with arrow buttons (static/js/gallery.js). Params: gall
   <div id="{{ gallery_id }}" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth snap-x pb-3">
     {% for photo in gallery %}
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <div class="h-52 overflow-hidden bg-slate-100">
+        <button type="button" data-lightbox="{% static photo.src %}" data-lightbox-group="{{ gallery_id }}" data-caption="{{ photo.title }}" aria-label="Ampliar foto: {{ photo.title }}"
+                class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
           <img src="{% static photo.src %}" alt="{{ photo.title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-        </div>
+        </button>
         <figcaption class="p-5">
           <p class="font-extrabold text-sm text-slate-800">{{ photo.title }}</p>
           <p class="text-xs text-slate-500 mt-1">{{ photo.caption }}</p>
@@ -29,3 +30,4 @@ Horizontal photo gallery with arrow buttons (static/js/gallery.js). Params: gall
     {% endfor %}
   </div>
 </div>
+{% include 'includes/lightbox.html' %}

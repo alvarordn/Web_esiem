@@ -11,7 +11,7 @@ class ContactForm(forms.ModelForm):
 
     class Meta:
         model = ContactMessage
-        fields = ['kind', 'name', 'email', 'company', 'phone', 'interest', 'message']
+        fields = ['kind', 'name', 'email', 'company', 'phone', 'message']
         widgets = {
             'kind': forms.RadioSelect,
             'name': forms.TextInput(attrs={'placeholder': 'Ej. Laura Martínez', 'autocomplete': 'name'}),
@@ -24,8 +24,6 @@ class ContactForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['interest'].choices = self.fields['interest'].choices[1:]  # no empty «---------»
-        self.fields['interest'].required = False
         self.fields['kind'].widget.attrs['class'] = 'peer sr-only'  # rendered as two option cards
         self.fields['accept_privacy'].widget.attrs['class'] = 'mt-1'
 
@@ -35,5 +33,5 @@ class ContactForm(forms.ModelForm):
             if not data.get('company', '').strip():
                 self.add_error('company', 'Indica el nombre de la empresa o entidad.')
         else:
-            data['company'] = data['phone'] = data['interest'] = ''
+            data['company'] = data['phone'] = ''
         return data

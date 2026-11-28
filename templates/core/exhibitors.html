@@ -24,7 +24,9 @@
     <h2 class="text-2xl sm:text-3xl text-slate-800">Stand</h2>
     <div class="mt-4 grid gap-6 md:grid-cols-[1fr_auto] md:items-start">
       <p class="text-lg text-slate-600">El stand será de <strong>3 × 2 m²</strong> e irá ubicado en la planta baja de la Escuela. Se trata de un <strong>stand modular blanco de 2,5 m de alto</strong>.</p>
-      <img src="{% static 'img/expositores/stand01.jpg' %}" width="230" height="169" alt="Stand modular blanco de ESIEM" class="rounded-xl shadow ring-1 ring-black/5 md:w-64">
+      <button type="button" data-lightbox="{% static 'img/expositores/stand-carrier.jpg' %}" data-caption="Stand modular de ESIEM 2026" class="block cursor-zoom-in">
+        <img src="{% static 'img/expositores/stand-carrier.jpg' %}" width="1000" height="741" alt="Stand modular blanco de una empresa en ESIEM 2026" class="rounded-xl shadow ring-1 ring-black/5 w-full md:w-80 h-auto">
+      </button>
     </div>
 
     <h3 class="text-xl font-extrabold text-slate-800 mt-8">Características técnicas</h3>
@@ -48,10 +50,10 @@
     <div class="mt-8 grid gap-4 grid-cols-2 lg:grid-cols-4">
       {% for file, caption in gallery %}
         <figure class="rounded-2xl border border-slate-200/80 bg-white p-3 shadow-sm flex flex-col">
-          <button type="button" data-lightbox="{% static file %}" data-caption="{{ caption }}"
+          <button type="button" data-lightbox="{% static file %}" data-lightbox-group="expositores" data-caption="{{ caption }}"
                   class="group relative block w-full cursor-zoom-in rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-azul"
                   aria-label="Ampliar imagen: {{ caption }}">
-            <img src="{% static file %}" alt="{{ caption }}" loading="lazy" class="rounded-lg w-full aspect-[4/3] object-contain bg-gray-50 transition-transform group-hover:scale-[1.03]">
+            <img src="{% static file %}" alt="{{ caption }}" loading="lazy" class="rounded-lg w-full aspect-[4/3] {% if file|slice:'-4:' == '.svg' %}object-contain{% else %}object-cover{% endif %} bg-gray-50 transition-transform group-hover:scale-[1.03]">
             <span aria-hidden="true" class="absolute right-2 bottom-2 rounded-full grad-red-navy text-white w-8 h-8 grid place-items-center text-lg leading-none opacity-80 group-hover:opacity-100">+</span>
           </button>
           <figcaption class="text-sm font-semibold text-center mt-2">{{ caption }}</figcaption>
