@@ -37,11 +37,11 @@
             <span class="text-2xl logo-esiem-bold text-slate-800 leading-none">ESIEM</span>
             <span class="grad-red-gold text-[10px] font-extrabold px-2 py-0.5 rounded-full">2027</span>
           </span>
-          <span class="hidden sm:block text-[10px] font-medium text-slate-500 mt-1">Encuentro Sobre Ingeniería y Empleo · ETSi</span>
+          <span class="hidden sm:block lg:hidden xl:block text-[10px] font-medium text-slate-500 mt-1">Encuentro Sobre Ingeniería y Empleo · ETSi</span>
         </span>
       </a>
 
-      <div class="hidden lg:flex items-center gap-7 text-xs">
+      <div class="hidden lg:flex items-center gap-4 xl:gap-7 text-xs whitespace-nowrap">
         
           <a href="../" class="nav-item">Inicio</a>
         
@@ -72,7 +72,7 @@
         
 
 
-        <a href="../contacto/" class="grad-red-navy text-white font-bold px-4 py-2 rounded-lg shadow-sm hover:opacity-95 transition-opacity">Contacto</a>
+        <a href="../contacto/" class="whitespace-nowrap grad-red-navy text-white font-bold px-4 py-2 rounded-lg shadow-sm hover:opacity-95 transition-opacity">Contacto</a>
         <button type="button" id="nav-toggle" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Menú" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"../></svg>
         </button>
@@ -104,7 +104,7 @@
           
             <a href="../etsi/" class="block py-1 pl-4 text-xs text-slate-500">Sobre la ETSi y Titulaciones</a>
           
-            <a href="../catedras/" class="block py-1 pl-4 text-xs text-slate-500">Cátedras de Empresa (21)</a>
+            <a href="../catedras/" class="block py-1 pl-4 text-xs text-slate-500">Cátedras de Empresa (20)</a>
           
         
       
@@ -193,7 +193,7 @@
                 <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-bold">+75 empresas</span>
               </div>
               <h3 class="text-xl text-slate-800">Récord de stands en el hall y consolidación de las mesas redondas temáticas</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">Participación masiva de alumnos de Grado y Máster con mesas redondas simultáneas en aulas como el Aula 008 sobre Energía Renovable, Sistemas Eléctricos Inteligentes y Automatización e Industria 4.0.</p>
+              <p class="text-sm text-slate-600 leading-relaxed">Participación masiva de alumnos de Grado y Máster con mesas redondas simultáneas sobre Energía Renovable, Sistemas Eléctricos Inteligentes y Automatización e Industria 4.0.</p>
             </div>
             
               <a href="https://www.esiem.es/ESIEM_CATALOGO.pdf" target="_blank" rel="noopener" class="btn btn-primary shrink-0">📄 Catálogo ESIEM 2026 (PDF)</a>
@@ -294,9 +294,10 @@
   <div id="galeria-anteriores" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth snap-x pb-3">
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <div class="h-52 overflow-hidden bg-slate-100">
+        <button type="button" data-lightbox="../static/img/galeria/esiem2026-stands01.jpg" data-lightbox-group="galeria-anteriores" data-caption="Hall principal de la ETSi" aria-label="Ampliar foto: Hall principal de la ETSi"
+                class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
           <img src="../static/img/galeria/esiem2026-stands01.jpg" alt="Hall principal de la ETSi" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-        </div>
+        </button>
         <figcaption class="p-5">
           <p class="font-extrabold text-sm text-slate-800">Hall principal de la ETSi</p>
           <p class="text-xs text-slate-500 mt-1">La zona de stands llena de estudiantes durante ESIEM 2026.</p>
@@ -304,9 +305,10 @@
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <div class="h-52 overflow-hidden bg-slate-100">
+        <button type="button" data-lightbox="../static/img/galeria/17.jpg" data-lightbox-group="galeria-anteriores" data-caption="Networking directo con reclutadores" aria-label="Ampliar foto: Networking directo con reclutadores"
+                class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
           <img src="../static/img/galeria/17.jpg" alt="Networking directo con reclutadores" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-        </div>
+        </button>
         <figcaption class="p-5">
           <p class="font-extrabold text-sm text-slate-800">Networking directo con reclutadores</p>
           <p class="text-xs text-slate-500 mt-1">Conversaciones cara a cara en el stand de Airbus.</p>
@@ -314,19 +316,21 @@
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <div class="h-52 overflow-hidden bg-slate-100">
-          <img src="../static/img/galeria/19.jpg" alt="Mesas redondas en el Aula 008" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-        </div>
+        <button type="button" data-lightbox="../static/img/galeria/19.jpg" data-lightbox-group="galeria-anteriores" data-caption="Mesas redondas" aria-label="Ampliar foto: Mesas redondas"
+                class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
+          <img src="../static/img/galeria/19.jpg" alt="Mesas redondas" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </button>
         <figcaption class="p-5">
-          <p class="font-extrabold text-sm text-slate-800">Mesas redondas en el Aula 008</p>
+          <p class="font-extrabold text-sm text-slate-800">Mesas redondas</p>
           <p class="text-xs text-slate-500 mt-1">Paneles temáticos con responsables técnicos de empresas líderes.</p>
         </figcaption>
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <div class="h-52 overflow-hidden bg-slate-100">
+        <button type="button" data-lightbox="../static/img/galeria/7.jpg" data-lightbox-group="galeria-anteriores" data-caption="Zona de stands corporativos" aria-label="Ampliar foto: Zona de stands corporativos"
+                class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
           <img src="../static/img/galeria/7.jpg" alt="Zona de stands corporativos" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-        </div>
+        </button>
         <figcaption class="p-5">
           <p class="font-extrabold text-sm text-slate-800">Zona de stands corporativos</p>
           <p class="text-xs text-slate-500 mt-1">Estudiantes conociendo programas de prácticas y primer empleo.</p>
@@ -334,9 +338,10 @@
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <div class="h-52 overflow-hidden bg-slate-100">
+        <button type="button" data-lightbox="../static/img/galeria/27.jpg" data-lightbox-group="galeria-anteriores" data-caption="Aulas llenas durante las ponencias" aria-label="Ampliar foto: Aulas llenas durante las ponencias"
+                class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
           <img src="../static/img/galeria/27.jpg" alt="Aulas llenas durante las ponencias" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-        </div>
+        </button>
         <figcaption class="p-5">
           <p class="font-extrabold text-sm text-slate-800">Aulas llenas durante las ponencias</p>
           <p class="text-xs text-slate-500 mt-1">Gran acogida de alumnos de grado y máster en las sesiones sectoriales.</p>
@@ -344,9 +349,10 @@
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <div class="h-52 overflow-hidden bg-slate-100">
+        <button type="button" data-lightbox="../static/img/galeria/22.jpg" data-lightbox-group="galeria-anteriores" data-caption="Presentaciones de empresa" aria-label="Ampliar foto: Presentaciones de empresa"
+                class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
           <img src="../static/img/galeria/22.jpg" alt="Presentaciones de empresa" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-        </div>
+        </button>
         <figcaption class="p-5">
           <p class="font-extrabold text-sm text-slate-800">Presentaciones de empresa</p>
           <p class="text-xs text-slate-500 mt-1">Exposición de proyectos tecnológicos e innovación industrial.</p>
@@ -354,9 +360,10 @@
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <div class="h-52 overflow-hidden bg-slate-100">
+        <button type="button" data-lightbox="../static/img/galeria/13.jpg" data-lightbox-group="galeria-anteriores" data-caption="Energía y transición" aria-label="Ampliar foto: Energía y transición"
+                class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
           <img src="../static/img/galeria/13.jpg" alt="Energía y transición" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-        </div>
+        </button>
         <figcaption class="p-5">
           <p class="font-extrabold text-sm text-slate-800">Energía y transición</p>
           <p class="text-xs text-slate-500 mt-1">El equipo de Cox atendiendo a estudiantes en su stand.</p>
@@ -364,9 +371,10 @@
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <div class="h-52 overflow-hidden bg-slate-100">
+        <button type="button" data-lightbox="../static/img/galeria/esiem2026-interaccion03.jpg" data-lightbox-group="galeria-anteriores" data-caption="Asesoramiento personalizado" aria-label="Ampliar foto: Asesoramiento personalizado"
+                class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
           <img src="../static/img/galeria/esiem2026-interaccion03.jpg" alt="Asesoramiento personalizado" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-        </div>
+        </button>
         <figcaption class="p-5">
           <p class="font-extrabold text-sm text-slate-800">Asesoramiento personalizado</p>
           <p class="text-xs text-slate-500 mt-1">Resolviendo dudas sobre procesos de selección.</p>
@@ -374,9 +382,10 @@
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <div class="h-52 overflow-hidden bg-slate-100">
+        <button type="button" data-lightbox="../static/img/galeria/18.jpg" data-lightbox-group="galeria-anteriores" data-caption="Industria y climatización" aria-label="Ampliar foto: Industria y climatización"
+                class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
           <img src="../static/img/galeria/18.jpg" alt="Industria y climatización" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-        </div>
+        </button>
         <figcaption class="p-5">
           <p class="font-extrabold text-sm text-slate-800">Industria y climatización</p>
           <p class="text-xs text-slate-500 mt-1">Estudiantes en el stand de Carrier.</p>
@@ -384,9 +393,10 @@
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <div class="h-52 overflow-hidden bg-slate-100">
+        <button type="button" data-lightbox="../static/img/galeria/12.jpg" data-lightbox-group="galeria-anteriores" data-caption="Talento para diseñar el futuro" aria-label="Ampliar foto: Talento para diseñar el futuro"
+                class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
           <img src="../static/img/galeria/12.jpg" alt="Talento para diseñar el futuro" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-        </div>
+        </button>
         <figcaption class="p-5">
           <p class="font-extrabold text-sm text-slate-800">Talento para diseñar el futuro</p>
           <p class="text-xs text-slate-500 mt-1">Entrega de currículums en el stand de Sener.</p>
@@ -394,9 +404,10 @@
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <div class="h-52 overflow-hidden bg-slate-100">
+        <button type="button" data-lightbox="../static/img/galeria/esiem2026-voluntarios03.jpg" data-lightbox-group="galeria-anteriores" data-caption="El equipo de ESIEM 2026" aria-label="Ampliar foto: El equipo de ESIEM 2026"
+                class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
           <img src="../static/img/galeria/esiem2026-voluntarios03.jpg" alt="El equipo de ESIEM 2026" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-        </div>
+        </button>
         <figcaption class="p-5">
           <p class="font-extrabold text-sm text-slate-800">El equipo de ESIEM 2026</p>
           <p class="text-xs text-slate-500 mt-1">Alumnos voluntarios que hacen posible la jornada.</p>
@@ -405,6 +416,24 @@
     
   </div>
 </div>
+
+
+<dialog id="lightbox" class="m-auto overflow-visible max-w-[min(92vw,960px)] w-full bg-transparent p-0 backdrop:bg-black/80" aria-label="Imagen ampliada">
+  <figure class="relative">
+    <img id="lightbox-img" src="" alt="" class="w-full max-h-[80vh] object-contain rounded-xl bg-white">
+    <figcaption class="mt-3 text-center text-white">
+      <span id="lightbox-caption" class="block text-xl font-extrabold"></span>
+      <span id="lightbox-counter" class="block text-xs font-semibold text-white/70 mt-1" hidden></span>
+    </figcaption>
+    <button type="button" data-lightbox-step="-1" hidden aria-label="Imagen anterior"
+            class="absolute top-1/2 -translate-y-1/2 left-2 xl:-left-16 w-11 h-11 rounded-full bg-white text-slate-700 font-bold text-lg shadow-lg flex items-center justify-center transition-transform hover:scale-105">←</button>
+    <button type="button" data-lightbox-step="1" hidden aria-label="Imagen siguiente"
+            class="absolute top-1/2 -translate-y-1/2 right-2 xl:-right-16 w-11 h-11 rounded-full grad-red-navy font-bold text-lg shadow-lg flex items-center justify-center transition-transform hover:scale-105">→</button>
+    <button type="button" data-lightbox-close class="absolute top-2 right-2 sm:-top-3 sm:-right-3 w-10 h-10 rounded-full bg-oro text-white text-2xl leading-none shadow-lg hover:bg-rojo" aria-label="Cerrar">×</button>
+  </figure>
+</dialog>
+<script src="../static/js/lightbox.js?v=1795860751" defer></script>
+
 
 
   
@@ -416,41 +445,131 @@
     </div>
     <ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
       
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">AIRBUS</li>
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          
+            <img src="../static/img/empresas/accenture.png" alt="Logo de Accenture" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">Accenture</span>
+          
+        </li>
       
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">Moeve</li>
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          
+            <img src="../static/img/empresas/acciona.png" alt="Logo de Acciona" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">Acciona</span>
+          
+        </li>
       
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">INDRA GROUP</li>
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          
+            <img src="../static/img/empresas/aertec.png" alt="Logo de Aertec" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">Aertec</span>
+          
+        </li>
       
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">HITACHI</li>
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          
+            <img src="../static/img/empresas/airbus.png" alt="Logo de Airbus" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">Airbus</span>
+          
+        </li>
       
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">Sener</li>
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          
+            <img src="../static/img/empresas/alten.png" alt="Logo de Alten" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">Alten</span>
+          
+        </li>
       
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">GHENOVA</li>
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          
+            <img src="../static/img/empresas/ayesa.png" alt="Logo de Ayesa" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">Ayesa</span>
+          
+        </li>
       
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">Ineco</li>
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          
+            <img src="../static/img/empresas/capgemini.png" alt="Logo de Capgemini" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">Capgemini</span>
+          
+        </li>
       
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">Carrier</li>
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          
+            <img src="../static/img/empresas/carrier.png" alt="Logo de Carrier" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">Carrier</span>
+          
+        </li>
       
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">ALTEN</li>
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          
+            <img src="../static/img/empresas/ct-ingenieros.png" alt="Logo de CT Ingenieros" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">CT Ingenieros</span>
+          
+        </li>
       
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">COX</li>
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          
+            <img src="../static/img/empresas/endesa.png" alt="Logo de Endesa" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">Endesa</span>
+          
+        </li>
       
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">Quest Global</li>
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          
+            <img src="../static/img/empresas/ghenova.png" alt="Logo de Ghenova" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">Ghenova</span>
+          
+        </li>
       
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">Schneider</li>
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          
+            <img src="../static/img/empresas/hitachi.png" alt="Logo de Hitachi" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">Hitachi</span>
+          
+        </li>
       
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">Endesa</li>
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          
+            <img src="../static/img/empresas/huawei.png" alt="Logo de Huawei" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">Huawei</span>
+          
+        </li>
       
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">EY</li>
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          
+            <img src="../static/img/empresas/indra.png" alt="Logo de Indra Group" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">Indra Group</span>
+          
+        </li>
       
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">PwC</li>
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          
+            <img src="../static/img/empresas/ineco.png" alt="Logo de Ineco" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">Ineco</span>
+          
+        </li>
       
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">CT INGENIEROS</li>
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          
+            <img src="../static/img/empresas/minsait.png" alt="Logo de Minsait" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">Minsait</span>
+          
+        </li>
       
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">EIFFAGE</li>
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          
+            <img src="../static/img/empresas/moeve.png" alt="Logo de Moeve" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">Moeve</span>
+          
+        </li>
       
-        <li class="h-20 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-center px-4 font-extrabold text-slate-700 tracking-wide text-sm text-center">ANALOG DEVICES</li>
+        <li class="h-32 rounded-2xl border border-slate-200/80 bg-white flex flex-col items-center justify-center gap-2 px-4 py-3 text-center">
+          
+            <img src="../static/img/empresas/schneider.png" alt="Logo de Schneider Electric" loading="lazy" class="max-h-14 max-w-full object-contain">
+            <span class="text-[11px] font-bold text-slate-500 tracking-wide">Schneider Electric</span>
+          
+        </li>
       
     </ul>
   </section>
@@ -524,7 +643,7 @@
           
             Email: <a href="mailto:esiem-etsi@us.es" class="underline font-semibold break-all">esiem-etsi@us.es</a><br>
           
-            Innovación: <a href="mailto:innovacion-etsi@us.es" class="underline font-semibold break-all">innovacion-etsi@us.es</a>
+            Dirección: <a href="mailto:direccion-esiem-etsi@us.es" class="underline font-semibold break-all">direccion-esiem-etsi@us.es</a>
           
         </p>
       </div>
