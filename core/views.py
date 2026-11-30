@@ -8,7 +8,7 @@ from django.urls import reverse
 from crm.models import Company, Sector
 
 from . import content
-from .forms import ContactForm
+from .forms import ContactForm, StudentVolunteerForm
 from .models import ContactMessage, EventSettings
 
 IMAGE_EXTENSIONS = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg')
@@ -139,6 +139,19 @@ def contact(request):
         'sent': request.GET.get('enviado') == '1',
         'people': content.CONTACT_PEOPLE,
     })
+
+
+def volunteers(request):
+    """«Alumnos colaboradores»: sign-up form stored as a StudentVolunteer (Django admin). Not in the header menu;
+    reached from the home student card and «Contacto». After sending, ?enviado=1 shows the confirmation."""
+    if request.method == 'POST' and not getattr(settings, 'STATIC_EXPORT', False):
+        form = StudentVolunteerForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect(f"{reverse('core:volunteers')}?enviado=1#formulario")
+    else:
+        form = StudentVolunteerForm()
+    return render(request, 'core/volunteers.html', {'form': form, 'sent': request.GET.get('enviado') == '1'})
 
 
 LEGAL_PAGES = {

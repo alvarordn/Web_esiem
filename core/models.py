@@ -175,3 +175,41 @@ class ContactMessage(models.Model):
 
     def __str__(self):
         return f'{self.name} · {self.get_kind_display()}'
+
+
+class StudentVolunteer(models.Model):
+    """Sign-up of a student who wants to help as «alumno colaborador» (public page /colaboradores/, reached
+    from the home student card and «Contacto», not from the header menu). Read in the Django admin."""
+
+    class Course(models.TextChoices):
+        FIRST = '1', '1.º de grado'
+        SECOND = '2', '2.º de grado'
+        THIRD = '3', '3.º de grado'
+        FOURTH = '4', '4.º de grado'
+        MASTER = 'master', 'Máster'
+
+    class Availability(models.TextChoices):
+        FULL = 'completa', 'Toda la jornada'
+        MORNING = 'manana', 'Solo mañana'
+        AFTERNOON = 'tarde', 'Solo tarde'
+
+    edition = models.PositiveIntegerField('edición', default=current_edition, db_index=True)
+    name = models.CharField('nombre y apellidos', max_length=150)
+    email = models.EmailField('correo electrónico')
+    phone = models.CharField('teléfono', max_length=40)
+    degree = models.CharField('titulación', max_length=200)
+    course = models.CharField('curso', max_length=8, choices=Course.choices)
+    availability = models.CharField('disponibilidad el día del evento', max_length=10, choices=Availability.choices,
+                                    default=Availability.FULL)
+    previous_editions = models.BooleanField('ha colaborado en ediciones anteriores', default=False)
+    comments = models.TextField('comentarios', blank=True)
+    created_at = models.DateTimeField('recibido', auto_now_add=True)
+    handled = models.BooleanField('contactado', default=False)
+
+    class Meta:
+        verbose_name = 'alumno colaborador'
+        verbose_name_plural = 'alumnos colaboradores'
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'{self.name} · {self.edition}'

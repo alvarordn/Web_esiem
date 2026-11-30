@@ -3,13 +3,13 @@ from django.urls import reverse
 
 from crm.models import Company
 
-from .models import ContactMessage
+from .models import ContactMessage, StudentVolunteer
 
 
 class PublicPagesTests(TestCase):
     def test_public_pages_render(self):
         for name in ('core:home', 'core:event', 'core:letter', 'core:directory', 'core:round_tables', 'core:exhibitors',
-                     'core:etsi', 'core:chairs', 'core:past_editions', 'core:organizers', 'core:contact',
+                     'core:etsi', 'core:chairs', 'core:past_editions', 'core:organizers', 'core:contact', 'core:volunteers',
                      'accounts:register', 'accounts:login'):
             with self.subTest(name=name):
                 self.assertEqual(self.client.get(reverse(name)).status_code, 200)
@@ -76,3 +76,30 @@ class ContactFormTests(TestCase):
     def test_reason_preselected_from_query_string(self):
         self.assertEqual(self.client.get(f'{self.url}?tipo=estudiante').context['form']['kind'].value(), 'estudiante')
         self.assertEqual(self.client.get(f'{self.url}?tipo=otro').context['form']['kind'].value(), 'empresa')
+
+
+class StudentVolunteerFormTests(TestCase):
+    url = reverse('core:volunteers')
+    data = {'name': 'Laura Martínez', 'email': 'Laura@alum.us.es', 'phone': '600000000', 'degree': 'GITI',
+            'course': '3', 'availability': 'manana', 'accept_privacy': 'on'}
+
+    def test_signup_is_stored_once_per_email(self):
+        response = self.client.post(self.url, self.data)
+        self.assertRedirects(response, f'{self.url}?enviado=1#formulario', fetch_redirect_response=False)
+        volunteer = StudentVolunteer.objects.get()
+        self.assertEqual((volunteer.email, volunteer.course), ('laura@alum.us.es', '3'))
+        self.assertContains(self.client.get(f'{self.url}?enviado=1'), '¡Inscripción recibida!')
+
+        self.assertContains(self.client.post(self.url, self.data), 'Ya hay una inscripción con este correo')
+        self.assertEqual(StudentVolunteer.objects.count(), 1)
+
+    def test_privacy_must_be_accepted(self):
+        data = {k: v for k, v in self.data.items() if k != 'accept_privacy'}
+        self.assertEqual(self.client.post(self.url, data).status_code, 200)
+        self.assertFalse(StudentVolunteer.objects.exists())
+
+    def test_linked_from_home_and_contact_not_from_menu(self):
+        home = self.client.get(reverse('core:home')).content.decode()
+        self.assertIn(f'href="{self.url}"', home)
+        self.assertContains(self.client.get(reverse('core:contact')), f'href="{self.url}"')
+        self.assertEqual(home.count(f'href="{self.url}"'), 1)

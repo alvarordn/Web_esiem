@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Alumnos colaboradores{% endblock %}
+
+{% block content %}
+{% include 'core/includes/page_hero.html' with image='img/galeria/esiem2026-voluntarios03.jpg' before='Alumnos ' highlight='colaboradores' subtitle='¿Eres alumno de la ETSi y quieres formar parte del equipo que hace posible ESIEM? Inscríbete y te contamos cómo.' pill=event.edition_name %}
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+  <div class="lg:col-span-5 space-y-6">
+    <div class="card p-7">
+      <span class="kicker">Únete al equipo</span>
+      <h2 class="text-2xl text-slate-800 mt-1">¿Qué hace un alumno colaborador?</h2>
+      <ul class="check-list mt-5">
+        <li><span><strong>Acompaña a las empresas</strong> en sus stands: montaje, recepción y apoyo durante la jornada.</span></li>
+        <li><span><strong>Orienta a los visitantes</strong> por el hall, las galerías y las aulas de las mesas redondas.</span></li>
+        <li><span><strong>Vive ESIEM desde dentro</strong> y conoce de primera mano a ingenieros y responsables de selección.</span></li>
+      </ul>
+    </div>
+    <div class="grad-red-navy rounded-3xl p-6 text-sm leading-relaxed">
+      <p class="font-extrabold mb-1">¿Y después?</p>
+      <p class="text-white/85">La organización revisa las inscripciones y se pondrá en contacto contigo antes del encuentro{% if event.event_date %} del {{ event.event_date|date:"j \d\e F" }}{% endif %} para asignarte tarea y horario.</p>
+    </div>
+  </div>
+
+  <div id="formulario" class="lg:col-span-7 card p-8 sm:p-10 scroll-mt-28">
+    {% if sent %}
+      <div class="py-10 text-center space-y-4 fade-in" role="status">
+        <span class="w-16 h-16 rounded-full grad-red-gold flex items-center justify-center mx-auto text-2xl font-bold" aria-hidden="true">✓</span>
+        <h2 class="text-2xl text-slate-800">¡Inscripción recibida!</h2>
+        <p class="text-sm text-slate-600 max-w-md mx-auto">Gracias por querer colaborar en <strong class="text-slate-800">{{ event.edition_name }}</strong>. El equipo de organización se pondrá en contacto contigo próximamente.</p>
+        <a href="{% url 'core:home' %}" class="inline-block mt-2 text-xs font-bold text-azul hover:text-rojo underline">Volver al inicio</a>
+      </div>
+    {% elif static_export %}
+      <div class="text-center py-6">
+        <h2 class="text-2xl text-slate-800">Escríbenos</h2>
+        <p class="text-sm text-slate-600 mt-2">Envía tu nombre, titulación, curso y disponibilidad a la organización y te responderemos a la mayor brevedad.</p>
+        <a href="mailto:{{ general_email }}?subject={{ 'Alumno colaborador '|urlencode }}{{ event.edition_name|urlencode }}" class="btn btn-primary mt-6">{{ general_email }}</a>
+      </div>
+    {% else %}
+      <form method="post" action="{% url 'core:volunteers' %}#formulario" class="space-y-5" novalidate>
+        {% csrf_token %}
+        <h2 class="text-2xl text-slate-800">Formulario de inscripción</h2>
+        {{ form.non_field_errors }}
+        <div class="grid sm:grid-cols-2 gap-5">
+          {% include 'includes/form_field.html' with field=form.name %}
+          {% include 'includes/form_field.html' with field=form.email %}
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          {% include 'includes/form_field.html' with field=form.phone %}
+          {% include 'includes/form_field.html' with field=form.course %}
+        </div>
+        {% include 'includes/form_field.html' with field=form.degree %}
+        {% include 'includes/form_field.html' with field=form.availability %}
+        {% include 'includes/form_field.html' with field=form.previous_editions %}
+        {% include 'includes/form_field.html' with field=form.comments %}
+        {% include 'includes/form_field.html' with field=form.accept_privacy %}
+        <p class="text-xs text-slate-500 -mt-2"><a class="text-azul font-semibold underline" href="{% url 'core:legal' 'privacidad' %}" target="_blank">Política de privacidad</a></p>
+        <button class="btn btn-primary w-full py-3.5">Enviar inscripción</button>
+      </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -27,6 +27,12 @@
       <p class="text-white/85">Escuela Técnica Superior de Ingeniería (ETSi)<br>{% for line in address_lines %}{{ line }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</p>
     </div>
 
+    <div class="card p-6 text-sm">
+      <p class="font-extrabold text-slate-800">¿Eres alumno y quieres colaborar?</p>
+      <p class="text-slate-600 mt-1">Únete al equipo de alumnos colaboradores de {{ event.edition_name }}.</p>
+      <a href="{% url 'core:volunteers' %}" class="inline-block mt-3 text-sm font-bold text-grad-red-navy hover:underline">Inscríbete como colaborador →</a>
+    </div>
+
     {% if not static_export %}
     <div class="card p-6 text-sm">
       <p class="font-extrabold text-slate-800">¿Tu empresa ya tiene la clave de invitación?</p>

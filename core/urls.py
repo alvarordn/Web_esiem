@@ -15,6 +15,7 @@ urlpatterns = [
     path('catedras/', views.chairs, name='chairs'),
     path('ediciones/', views.past_editions, name='past_editions'),
     path('organizadores/', views.organizers, name='organizers'),
+    path('colaboradores/', views.volunteers, name='volunteers'),
     path('contacto/', views.contact, name='contact'),
     path('legal/<slug:page>/', views.legal, name='legal'),
 ]

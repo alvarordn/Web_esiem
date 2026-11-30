@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import ContactMessage, EventSettings
+from .models import ContactMessage, EventSettings, StudentVolunteer
 
 
 @admin.register(EventSettings)
@@ -19,3 +19,13 @@ class ContactMessageAdmin(admin.ModelAdmin):
     list_editable = ('handled',)
     search_fields = ('name', 'email', 'company', 'message')
     readonly_fields = ('kind', 'name', 'email', 'company', 'phone', 'message', 'created_at')
+
+
+@admin.register(StudentVolunteer)
+class StudentVolunteerAdmin(admin.ModelAdmin):
+    list_display = ('created_at', 'name', 'email', 'phone', 'degree', 'course', 'availability', 'previous_editions',
+                    'handled')
+    list_filter = ('edition', 'handled', 'course', 'availability', 'previous_editions')
+    list_editable = ('handled',)
+    search_fields = ('name', 'email', 'degree', 'comments')
+    readonly_fields = ('edition', 'created_at')
