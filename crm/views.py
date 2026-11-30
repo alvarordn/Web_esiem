@@ -7,6 +7,9 @@ from django.core.exceptions import PermissionDenied
 from django.shortcuts import render
 from django.urls import reverse
 
+from core.content import GENERAL_EMAIL
+from core.models import EventSettings
+
 from .models import Company, CRMNote, Sector
 
 
@@ -36,6 +39,8 @@ def panel(request):
             'sectors': Sector.choices,
             'statuses': Company.Status.choices,
             'noteKinds': [c for c in CRMNote.Kind.choices if c[0] != CRMNote.Kind.SYSTEM],
+            'editionName': EventSettings.load().edition_name,
+            'generalEmail': GENERAL_EMAIL,
         },
     })
 

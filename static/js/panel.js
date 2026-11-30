@@ -8,9 +8,12 @@
   const isOrganizer = config.isOrganizer;
   const POLL_MS = 30000;
 
-  const TABS = isOrganizer
-    ? [['summary', 'Resumen & Bitácora'], ['attendees', 'Personas que asistirán al evento'], ['dossier', 'Dossier y Stand']]
-    : [['general', 'Datos generales'], ['attendees', 'Personas que asistirán al evento'], ['dossier', 'Dossier y Stand']];
+  // Same order as the status bar (crm.progress.SECTIONS); the first tab is the «Resumen» section.
+  const TABS = [
+    isOrganizer ? ['summary', 'Resumen & Bitácora'] : ['general', 'Datos generales'],
+    ['stand', 'Stand'], ['diffusion', 'Difusión'], ['dossier', 'Dossier'], ['attendees', 'Personas que asistirán al evento'],
+  ];
+  const tabOfSection = (key) => (key === 'general' ? TABS[0][0] : key);
 
   // Organizers switch between two top-level views: «Empresas» (default) and «Registro» (organization diary).
   // composerKind: email kind to preload once in the composer (set by the overview's Aceptar/Rechazar).
@@ -113,42 +116,59 @@
     });
   }
 
-  // «Confirmar» of a section (attendees / materials): the company confirms it as final and can't
-  // change it any more; organizers see when it was confirmed and can reopen it.
+  // «Confirmar» of a section (crm.progress.SECTIONS), shown at the top of its tab: the company confirms
+  // it as final once it is complete and can't change it any more; organizers see when it was
+  // confirmed and can reopen it.
   const SECTION_TEXTS = {
+    general: { what: 'los datos generales de la empresa', button: 'Confirmar datos generales' },
+    stand: { what: 'el material del stand', button: 'Confirmar stand' },
+    diffusion: { what: 'los datos de difusión', button: 'Confirmar difusión' },
+    dossier: { what: 'el material del catálogo (logotipo, dossier y anuncio)', button: 'Confirmar dossier' },
     attendees: { what: 'las personas que asistirán al evento', button: 'Confirmar personas asistentes' },
-    materials: { what: 'el dossier y el material del stand', button: 'Confirmar dossier y material' },
   };
+  const sectionProgress = (company, key) => (company.progress || []).find((p) => p.key === key) || { missing: [] };
+  const isLocked = (company, key) => !isOrganizer && Boolean(company[`${key}_confirmed_at`]);
+  const missingText = (missing) => missing.map(esc).join(', ');
 
   function sectionConfirmBar(section, company) {
     const confirmedAt = company[`${section}_confirmed_at`];
     const { what, button } = SECTION_TEXTS[section];
+    const { missing } = sectionProgress(company, section);
     if (confirmedAt) {
       return `
         <div class="rounded-lg border border-green-300 bg-green-50 p-4 flex flex-wrap items-center justify-between gap-3">
           <p class="text-sm text-green-800">✔ ${isOrganizer ? 'La empresa confirmó' : 'Confirmaste'} ${esc(what)} el ${esc(fmtDateTime(confirmedAt))}.
-            ${isOrganizer ? 'La empresa ya no puede modificarlos; la organización sí.' : 'Ya no se pueden modificar. Si necesitas algún cambio, contacta con la organización.'}</p>
+            ${isOrganizer ? 'La empresa ya no puede modificarlos; la organización sí.' : `Ya no se pueden modificar. Si necesitas algún cambio, escribe a <a class="underline" href="mailto:${esc(config.generalEmail)}">${esc(config.generalEmail)}</a>.`}</p>
           ${isOrganizer ? '<button type="button" class="btn btn-ghost btn-sm" data-section-action="reopen">Reabrir para la empresa</button>' : ''}
         </div>`;
     }
-    if (isOrganizer) return `<p class="text-sm text-gray-500">La empresa todavía no ha confirmado ${esc(what)}.</p>`;
+    if (isOrganizer) {
+      return `<div class="rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600">La empresa todavía no ha confirmado ${esc(what)}.
+        ${missing.length ? `Le falta: ${missingText(missing)}.` : 'Ya está completo.'}</div>`;
+    }
     return `
-      <div class="rounded-lg border border-gray-200 bg-gray-50 p-4 flex flex-wrap items-center justify-between gap-3">
-        <p class="text-sm text-gray-700">Cuando hayas revisado que todo es correcto, confírmalo. Después ya no podrás modificarlo.</p>
-        <button type="button" class="btn btn-primary btn-sm" data-section-action="confirm">${esc(button)}</button>
+      <div class="rounded-lg border border-amber-300 bg-amber-50 p-4 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-sm text-gray-700">${missing.length
+          ? `Para poder confirmar, completa: <strong>${missingText(missing)}</strong>.`
+          : 'Cuando hayas revisado que todo es correcto, confírmalo. Después ya no podrás modificarlo.'}</p>
+        <button type="button" class="btn btn-primary btn-sm" data-section-action="confirm" ${missing.length ? 'disabled' : ''}>${esc(button)}</button>
       </div>`;
   }
 
-  // Wires the bar's buttons; `done` re-renders the tab after a change.
-  function bindSectionConfirmBar(el, section, done) {
+  // Renders the bar of `section` into `el` and keeps it in sync with state.company (setCompany).
+  function mountConfirmBar(el, section) {
+    state.confirmBar = { el, section, confirmedAt: state.company[`${section}_confirmed_at`] };
+    el.innerHTML = sectionConfirmBar(section, state.company);
     el.addEventListener('click', async (e) => {
       const button = e.target.closest('[data-section-action]');
       if (!button) return;
       const { what } = SECTION_TEXTS[section];
       const reopen = button.dataset.sectionAction === 'reopen';
+      const empty = sectionProgress(state.company, section).optional_missing || [];
       const accepted = reopen
         ? await askConfirmation('Reabrir para la empresa', `<p>La empresa podrá volver a modificar ${esc(what)} y tendrá que confirmarlos de nuevo.</p>`)
         : await askConfirmation('Confirmar datos', `
+            ${empty.length ? `<p class="rounded-lg border border-amber-300 bg-amber-50 p-3 text-amber-900">No has indicado: <strong>${missingText(empty)}</strong>. Si la empresa no tiene, puedes confirmar igualmente.</p>` : ''}
             <p>Vas a confirmar que ${esc(what)} son correctos.</p>
             <p class="font-semibold text-rojo">Si pulsas «Aceptar», no podrás volver a modificarlos.</p>`);
       if (!accepted) return;
@@ -158,10 +178,97 @@
         : api(path, { method: 'POST', json: { section } })), reopen ? 'Sección reabierta.' : 'Datos confirmados.');
       if (updated) {
         state.company = updated;
-        renderHeader();
-        done();
+        showTab(state.tab); // the company's fields lock (or unlock) now
       }
     });
+  }
+
+  // Status bar above the company tabs: one step per section with its deadline, a number (pending),
+  // a gold tick (complete, not confirmed) or a green tick (confirmed), and what is still missing.
+  const fmtDay = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+  const todayIso = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+
+  // Dot of a section: number while incomplete, gold tick when complete, green tick once confirmed.
+  function stepDot(p, i, extraClass = '') {
+    const cls = p.confirmed_at ? 'is-confirmed' : (p.complete ? 'is-complete' : '');
+    return `<span class="step-dot ${cls} ${extraClass}" aria-hidden="true">${p.confirmed_at || p.complete ? '✓' : i + 1}</span>`;
+  }
+  const stepText = (p) => (p.confirmed_at
+    ? `confirmado el ${new Date(p.confirmed_at).toLocaleDateString('es-ES')}`
+    : (p.complete ? 'completo, falta confirmar' : `falta: ${p.missing.join(', ')}`));
+  const STEP_LEGEND = `
+    <p class="text-xs text-gray-600 flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span class="inline-flex items-center gap-1"><span class="step-dot !w-5 !h-5 !border text-[10px]">1</span> Pendiente</span>
+      <span class="inline-flex items-center gap-1"><span class="step-dot is-complete !w-5 !h-5 text-[10px]">✓</span> Completo, sin confirmar</span>
+      <span class="inline-flex items-center gap-1"><span class="step-dot is-confirmed !w-5 !h-5 text-[10px]">✓</span> Confirmado</span>
+    </p>`;
+
+  function renderStatusBar() {
+    const bar = $('#status-bar');
+    const c = state.company;
+    if (!c || !c.progress) { bar.hidden = true; return; }
+    bar.hidden = false;
+    const today = todayIso();
+    const steps = c.progress.map((p, i) => {
+      const confirmed = Boolean(p.confirmed_at);
+      const dot = confirmed ? 'is-confirmed' : (p.complete ? 'is-complete' : '');
+      const late = !confirmed && p.deadline < today;
+      const status = confirmed
+        ? `<span class="text-green-700 font-semibold">Confirmado el ${esc(new Date(p.confirmed_at).toLocaleDateString('es-ES'))}</span>`
+        : p.complete
+          ? '<span class="text-amber-700 font-semibold">Completo · falta confirmar</span>'
+          : `<span class="text-gray-600">Falta: ${missingText(p.missing)}</span>`;
+      const optional = !confirmed && (p.optional_missing || []).length
+        ? `<span class="block text-xs text-gray-500 mt-1">Sin indicar (opcional): ${missingText(p.optional_missing)}</span>` : '';
+      const current = tabOfSection(p.key) === state.tab;
+      return `
+        <li>
+          <button type="button" data-goto="${esc(tabOfSection(p.key))}" aria-current="${current ? 'step' : 'false'}"
+            class="w-full h-full text-left rounded-xl border-2 p-3 transition-colors ${current ? 'border-azul bg-blue-50/60' : 'border-gray-200 bg-white hover:border-azul/50'}">
+            <span class="flex items-center gap-3">
+              <span class="step-dot ${dot}" aria-hidden="true">${confirmed || p.complete ? '✓' : i + 1}</span>
+              <span>
+                <span class="block font-bold leading-tight text-slate-800">${esc(p.label)}</span>
+                <span class="block text-xs ${late ? 'text-rojo font-semibold' : 'text-gray-500'}">${late ? 'Plazo vencido: ' : 'Hasta el '}${esc(fmtDay(p.deadline))}</span>
+              </span>
+            </span>
+            <span class="block text-xs mt-2 leading-snug">${status}</span>${optional}
+          </button>
+        </li>`;
+    }).join('');
+    bar.innerHTML = `
+      <div class="card p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-2xl">Estado de la participación</h2>
+          ${STEP_LEGEND}
+        </div>
+        <ol class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">${steps}</ol>
+      </div>`;
+  }
+
+  $('#status-bar').addEventListener('click', (e) => {
+    const step = e.target.closest('[data-goto]');
+    if (step) showTab(step.dataset.goto);
+  });
+
+  // Every fresh copy of the company goes through here: header, status bar and the tab's confirm bar.
+  // If the other side confirmed / reopened the open section, the company's tab re-renders (lock).
+  function setCompany(company) {
+    state.company = company;
+    renderHeader();
+    renderStatusBar();
+    const bar = state.confirmBar;
+    if (!bar) return;
+    const confirmedAt = company[`${bar.section}_confirmed_at`];
+    if (!isOrganizer && Boolean(confirmedAt) !== Boolean(bar.confirmedAt)) {
+      showTab(state.tab);
+      return;
+    }
+    bar.confirmedAt = confirmedAt;
+    bar.el.innerHTML = sectionConfirmBar(bar.section, company);
   }
 
   // ---------- company selection & header ----------
@@ -176,8 +283,9 @@
     markView(view);
     state.company = null;
     state.refreshers = [];
+    state.confirmBar = null;
     $('#tabs').hidden = true;
-    $('#deadlines').hidden = true;
+    $('#status-bar').hidden = true;
     history.replaceState(null, '', view === 'empresas' ? location.pathname : `?vista=${view}`);
     const VIEWS = { empresas: renderOverview, registro: renderRegistro, contactos: renderContactos };
     (VIEWS[view] || renderOverview)().catch((err) => toast(err.message, true));
@@ -189,14 +297,12 @@
     markView('empresas');
     state.company = company;
     if (isOrganizer) history.replaceState(null, '', `?empresa=${id}`);
-    renderHeader();
     renderTabs();
     showTab(state.tab);
   }
 
   async function reloadCompany() {
-    state.company = await api(`companies/${state.company.id}/`);
-    renderHeader();
+    setCompany(await api(`companies/${state.company.id}/`));
   }
 
   function renderHeader() {
@@ -261,14 +367,17 @@
   function renderTabs() {
     const nav = $('#tabs');
     nav.hidden = false;
-    $('#deadlines').hidden = false; // «Fechas límite» box, above the company tabs
     nav.innerHTML = TABS.map(([key, label]) =>
       `<button type="button" class="tab" role="tab" data-tab="${key}" aria-selected="${key === state.tab}">${esc(label)}</button>`).join('');
   }
 
   function showTab(key) {
+    if (!TABS.some(([k]) => k === key)) key = TABS[0][0];
     state.tab = key;
     state.refreshers = [];
+    state.confirmBar = null;
+    renderHeader();
+    renderStatusBar();
     document.querySelectorAll('#tabs [data-tab]').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === key)));
     // Fresh element per render so listeners from the previous tab don't pile up.
     const panel = document.createElement('div');
@@ -281,23 +390,12 @@
 
   // ---------- organizer: overview + search + new company ----------
 
-  // Overview progress cell; states come from crm.serializers.file_state.
-  const PROGRESS = {
-    done: ['✓', 'Entregado', 'font-semibold text-green-700'],
-    pending: ['Por confirmar', 'Subido por la organización, la empresa aún no lo ha confirmado', 'text-xs font-semibold text-amber-700'],
-    missing: ['—', 'Sin entregar', 'text-gray-400'],
-  };
-  const progressCell = (state) => {
-    const [text, title, cls] = PROGRESS[state] || PROGRESS.missing;
-    return `<span class="${cls}" title="${esc(title)}">${esc(text)}<span class="sr-only"> (${esc(title)})</span></span>`;
-  };
-
   async function renderOverview() {
     const companies = await api('companies/');
     const counts = Object.fromEntries(config.statuses.map(([v]) => [v, 0]));
     companies.forEach((c) => { counts[c.status] += 1; });
     $('#tabs').hidden = true;
-    $('#deadlines').hidden = true;
+    $('#status-bar').hidden = true;
     $('#company-header').innerHTML = `
       <div class="grid grid-cols-3 gap-3">
         ${config.statuses.map(([v, l]) => `<div class="card p-4"><p class="text-sm text-gray-600">${esc(l)}${v === 'interested' && counts[v] ? ' · pendientes de respuesta' : ''}</p><p class="font-display text-4xl">${counts[v]}</p></div>`).join('')}
@@ -321,13 +419,22 @@
       const ok = await run(button, () => api(`companies/${button.dataset.deleteCompany}/`, { method: 'DELETE' }).then(() => true), `Empresa «${name}» borrada.`);
       if (ok) showView('empresas');
     });
+    const sectionLabels = (companies[0]?.progress || []).map((p) => p.label);
+    const sectionCell = (c, p, i) => {
+      const count = p.key === 'attendees' && c.attendee_count ? `<span class="block text-xs text-gray-500 mt-0.5">${c.attendee_count}/${esc(c.max_attendees)}</span>` : '';
+      return `<td class="text-center" title="${esc(`${p.label}: ${stepText(p)}`)}">${stepDot(p, i, '!w-7 !h-7 text-xs')}${count}
+        <span class="sr-only">${esc(stepText(p))}</span></td>`;
+    };
     panel.innerHTML = companies.length ? `
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <p class="text-sm text-gray-600">Secciones que debe completar y confirmar cada empresa (pasa el ratón por un círculo para ver qué le falta).</p>
+        ${STEP_LEGEND}
+      </div>
       <div class="card overflow-x-auto">
         <table class="data-table">
           <thead><tr>
             <th>Empresa</th><th>Sector</th><th>Estado</th>
-            <th class="text-center">Asistentes</th><th class="text-center">Logotipo</th>
-            <th class="text-center">Dossier</th><th class="text-center">Anuncio</th><th class="text-center">Platabanda</th>
+            ${sectionLabels.map((label) => `<th class="text-center">${esc(label)}</th>`).join('')}
             <th><span class="sr-only">Acciones</span></th>
           </tr></thead>
           <tbody>${companies.map((c) => `
@@ -335,13 +442,7 @@
               <td class="font-semibold text-azul">${esc(c.name)}</td>
               <td>${esc(labelOf(config.sectors, c.sector))}</td>
               <td><span class="badge badge-${esc(c.status)}">${esc(c.status_display)}</span></td>
-              <td class="text-center">${c.attendee_count
-                ? `<span class="font-semibold text-green-700" title="${c.attendee_count} de ${esc(c.max_attendees)} asistente(s) registrados">✓ ${c.attendee_count}/${esc(c.max_attendees)}</span>`
-                : progressCell('missing')}</td>
-              <td class="text-center">${progressCell(c.logo_state)}</td>
-              <td class="text-center">${progressCell(c.dossier_state)}</td>
-              <td class="text-center">${progressCell(c.advert_state)}</td>
-              <td class="text-center">${progressCell(c.banner_state)}</td>
+              ${(c.progress || []).map((p, i) => sectionCell(c, p, i)).join('')}
               <td class="text-right">
                 <button type="button" class="text-sm font-semibold text-rojo hover:underline disabled:opacity-50"
                   data-delete-company="${c.id}" data-name="${esc(c.name)}" aria-label="Borrar ${esc(c.name)}">Borrar</button>
@@ -619,33 +720,31 @@
   // selected ones (api/mailing/). The filter is a list of rules «<campo> es / no es <valor>»
   // combined with «todas» (Y) or «alguna» (O). Each rule tests the company `c` or the contact `p`.
   const FILE_OPTIONS = [['done', 'Subido'], ['missing', 'Falta'], ['pending', 'Subido por la organización, sin confirmar']];
-  const companyDone = (c) => Boolean(c.attendees_confirmed_at && c.materials_confirmed_at);
+  const SECTION_LABELS = { general: 'Resumen', stand: 'Stand', diffusion: 'Difusión', dossier: 'Dossier', attendees: 'Personas que asistirán' };
+  const companyDone = (c) => (c.progress || []).every((p) => p.confirmed_at);
   const companyNothing = (c) => !c.attendee_count && ['logo', 'dossier', 'advert', 'banner'].every((f) => c[`${f}_state`] === 'missing');
+  const sectionFilter = (key) => ({
+    label: `Sección «${SECTION_LABELS[key]}»`,
+    options: () => [['confirmed', 'Confirmada por la empresa'], ['unconfirmed', 'Sin confirmar'],
+      ['complete', 'Completa'], ['incomplete', 'Le falta algo']],
+    test: (c, p, v) => {
+      const s = sectionProgress(c, key);
+      return ({ confirmed: Boolean(s.confirmed_at), unconfirmed: !s.confirmed_at, complete: Boolean(s.complete), incomplete: !s.complete })[v];
+    },
+  });
   const FILTER_FIELDS = {
     status: { label: 'Estado de la empresa', options: () => config.statuses, test: (c, p, v) => c.status === v },
     sector: { label: 'Sector', options: () => config.sectors, test: (c, p, v) => c.sector === v },
     progress: {
       label: 'Progreso general',
-      options: () => [['nothing', 'No ha hecho nada (ni asistentes ni archivos)'], ['partial', 'A medias'], ['done', 'Todo confirmado (asistentes y material)']],
+      options: () => [['nothing', 'No ha hecho nada (ni asistentes ni archivos)'], ['partial', 'A medias'], ['done', 'Todo confirmado (las cinco secciones)']],
       test: (c, p, v) => ({ nothing: companyNothing(c), done: companyDone(c), partial: !companyNothing(c) && !companyDone(c) })[v],
     },
+    ...Object.fromEntries(Object.keys(SECTION_LABELS).map((key) => [`section_${key}`, sectionFilter(key)])),
     attendees: {
       label: 'Personas asistentes',
-      options: () => [['none', 'Ninguna registrada'], ['some', 'Alguna registrada'], ['full', 'Cupo completo'],
-        ['confirmed', 'Confirmadas por la empresa'], ['unconfirmed', 'Sin confirmar']],
-      test: (c, p, v) => ({
-        none: !c.attendee_count, some: c.attendee_count > 0, full: c.attendee_count >= c.max_attendees,
-        confirmed: Boolean(c.attendees_confirmed_at), unconfirmed: !c.attendees_confirmed_at,
-      })[v],
-    },
-    materials: {
-      label: 'Dossier y material del stand',
-      options: () => [['confirmed', 'Confirmado por la empresa'], ['unconfirmed', 'Sin confirmar'],
-        ['complete', 'Todos los archivos subidos'], ['incomplete', 'Falta algún archivo']],
-      test: (c, p, v) => {
-        const complete = ['logo', 'dossier', 'advert', 'banner'].every((f) => c[`${f}_state`] !== 'missing');
-        return ({ confirmed: Boolean(c.materials_confirmed_at), unconfirmed: !c.materials_confirmed_at, complete, incomplete: !complete })[v];
-      },
+      options: () => [['none', 'Ninguna registrada'], ['some', 'Alguna registrada'], ['full', 'Cupo completo']],
+      test: (c, p, v) => ({ none: !c.attendee_count, some: c.attendee_count > 0, full: c.attendee_count >= c.max_attendees })[v],
     },
     logo: { label: 'Logotipo', options: () => FILE_OPTIONS, test: (c, p, v) => c.logo_state === v },
     dossier: { label: 'Dossier', options: () => FILE_OPTIONS, test: (c, p, v) => c.dossier_state === v },
@@ -660,14 +759,23 @@
   const FILTER_PRESETS = [
     ['Todos los contactos', []],
     ['No han hecho nada', [ACCEPTED, { field: 'progress', negate: false, value: 'nothing' }]],
-    ['Asistentes sin confirmar', [ACCEPTED, { field: 'attendees', negate: false, value: 'unconfirmed' }]],
-    ['Material sin confirmar', [ACCEPTED, { field: 'materials', negate: false, value: 'unconfirmed' }]],
-    ['Les falta algún archivo', [ACCEPTED, { field: 'materials', negate: false, value: 'incomplete' }]],
+    ['Datos generales incompletos', [ACCEPTED, { field: 'section_general', negate: false, value: 'incomplete' }]],
+    ['Sin autorización de difusión', [ACCEPTED, { field: 'section_diffusion', negate: false, value: 'incomplete' }]],
+    ['Dossier sin confirmar', [ACCEPTED, { field: 'section_dossier', negate: false, value: 'unconfirmed' }]],
+    ['Stand sin confirmar', [ACCEPTED, { field: 'section_stand', negate: false, value: 'unconfirmed' }]],
+    ['Asistentes sin confirmar', [ACCEPTED, { field: 'section_attendees', negate: false, value: 'unconfirmed' }]],
     ['Falta el logotipo', [ACCEPTED, { field: 'logo', negate: false, value: 'missing' }]],
     ['Falta la platabanda', [ACCEPTED, { field: 'banner', negate: false, value: 'missing' }]],
     ['Pendientes de respuesta', [{ field: 'status', negate: false, value: 'interested' }]],
   ];
   const BULK_KINDS = [['summary', 'Seguimiento'], ['attendees', 'Solicitar lista de asistentes'], ['dossier', 'Solicitar materiales']];
+
+  // The five sections as small status-bar dots (number / gold tick / green tick).
+  const progressDots = (c) => `<span class="inline-flex gap-1">${(c.progress || []).map((p, i) => {
+    const cls = p.confirmed_at ? 'is-confirmed' : (p.complete ? 'is-complete' : '');
+    const text = p.confirmed_at ? 'confirmada' : (p.complete ? 'completa, sin confirmar' : `falta: ${p.missing.join(', ')}`);
+    return `<span class="step-dot ${cls} !w-6 !h-6 !border text-[11px]" title="${esc(`${p.label}: ${text}`)}">${p.confirmed_at || p.complete ? '✓' : i + 1}</span>`;
+  }).join('')}</span>`;
 
   async function renderContactos() {
     $('#company-header').innerHTML = '';
@@ -778,7 +886,7 @@
         <table class="data-table">
           <thead><tr>
             <th><input type="checkbox" data-check-all ${allChecked ? 'checked' : ''} aria-label="Seleccionar todos los contactos filtrados"></th>
-            <th>Empresa</th><th>Contacto</th><th>Email</th><th>Asistentes</th><th>Material</th>
+            <th>Empresa</th><th>Contacto</th><th>Email</th><th>Progreso</th><th>Asistentes</th><th>Material</th>
           </tr></thead>
           <tbody>${visible.map(({ c, p }) => `
             <tr>
@@ -787,8 +895,9 @@
                 <br><span class="badge badge-${esc(c.status)}">${esc(c.status_display)}</span></td>
               <td>${esc(p.name || '—')}${p.is_primary ? ' <span class="text-xs text-oro font-semibold">★ principal</span>' : ''}${p.position ? `<br><span class="text-xs text-gray-500">${esc(p.position)}</span>` : ''}</td>
               <td class="text-sm break-all">${esc(p.email)}</td>
-              <td class="text-sm whitespace-nowrap">${c.attendee_count}/${esc(c.max_attendees)}${c.attendees_confirmed_at ? '<br><span class="text-green-700">✔ confirmadas</span>' : ''}</td>
-              <td class="text-xs">${fileBadges(c)}${c.materials_confirmed_at ? '<br><span class="text-green-700 text-sm">✔ confirmado</span>' : ''}</td>
+              <td>${progressDots(c)}</td>
+              <td class="text-sm whitespace-nowrap">${c.attendee_count}/${esc(c.max_attendees)}</td>
+              <td class="text-xs">${fileBadges(c)}</td>
             </tr>`).join('')}</tbody>
         </table>` : '<p class="text-gray-500">Ningún contacto cumple el filtro.</p>';
       updateCounts();
@@ -1319,16 +1428,18 @@
   // Companies can fix everything they sent in the participation form (CompanyPortalSerializer),
   // including the designated contact; status, stand and public summary are the organizers'.
   function companyDataForm(c) {
+    const locked = isLocked(c, 'general');
     return `
-      <form id="company-form" class="card p-5 space-y-4">
+      <form id="company-form" class="card p-5">
+        <fieldset class="space-y-4" ${locked ? 'disabled' : ''}>
         <h2 class="text-2xl">Datos generales</h2>
-        ${isOrganizer ? '' : '<p class="text-sm text-gray-600">Revisa y, si hace falta, corrige los datos de tu empresa.</p>'}
+        ${isOrganizer || locked ? '' : '<p class="text-sm text-gray-600">Revisa y, si hace falta, corrige los datos de tu empresa.</p>'}
         <div class="grid gap-4 sm:grid-cols-2">
           ${field('Nombre', 'name', c.name, { required: true })}
           ${field('CIF', 'cif', c.cif, { required: !isOrganizer })}
           ${selectField('Sector', 'sector', config.sectors, c.sector)}
+          ${field('Año de fundación', 'founded_year', c.founded_year ?? '', { type: 'number', attrs: `min="1700" max="${new Date().getFullYear()}" placeholder="Ej. 1998"` })}
           ${isOrganizer ? selectField('Estado', 'status', config.statuses, c.status) : ''}
-          ${field('Sitio web', 'website', c.website, { type: 'url', attrs: 'placeholder="https://"' })}
           ${isOrganizer ? field('Stand asignado', 'stand_number', c.stand_number) : ''}
         </div>
         ${isOrganizer ? textareaField('Resumen público (directorio)', 'summary', c.summary, 3) : ''}
@@ -1342,6 +1453,12 @@
           ${field('Firmante del contrato', 'signer_name', c.signer_name)}
           ${field('Calidad en la que firma', 'signer_capacity', c.signer_capacity)}
         </div>
+        <h3 class="text-xl pt-2">Contacto de recursos humanos para estudiantes</h3>
+        <p class="text-sm text-gray-600">Persona o buzón al que pueden dirigirse los estudiantes interesados en la empresa (currículum, ofertas de empleo y prácticas).</p>
+        <div class="grid gap-4 sm:grid-cols-2">
+          ${field('Nombre o departamento', 'hr_contact_name', c.hr_contact_name, { attrs: 'placeholder="Ej. Departamento de Talento"' })}
+          ${field('Email', 'hr_contact_email', c.hr_contact_email, { type: 'email', attrs: 'placeholder="empleo@empresa.com"' })}
+        </div>
         ${isOrganizer ? '' : `
         <h3 class="text-xl pt-2">Persona de contacto</h3>
         <p class="text-sm text-gray-600">Recibe los correos de la organización.</p>
@@ -1350,22 +1467,26 @@
           ${field('Email', 'contact_email', c.contact_email, { type: 'email', required: true })}
           ${field('Teléfono', 'contact_phone', c.contact_phone)}
         </div>`}
-        <button class="btn btn-primary">Guardar cambios</button>
+        ${locked ? '' : '<button class="btn btn-primary">Guardar cambios</button>'}
+        </fieldset>
       </form>`;
   }
 
   function bindCompanyDataForm(root) {
     $('#company-form', root).addEventListener('submit', async (e) => {
       e.preventDefault();
-      const updated = await run($('button', e.target), () => api(`companies/${state.company.id}/`, { method: 'PATCH', json: formObject(e.target) }), 'Datos guardados.');
-      if (updated) { state.company = updated; renderHeader(); }
+      const data = formObject(e.target);
+      if ('founded_year' in data && data.founded_year === '') data.founded_year = null;
+      const updated = await run($('button', e.target), () => api(`companies/${state.company.id}/`, { method: 'PATCH', json: data }), 'Datos guardados.');
+      if (updated) setCompany(updated);
     });
   }
 
   // ---------- tab: Datos generales (company) ----------
 
   async function renderGeneral(root) {
-    root.innerHTML = `<div class="max-w-3xl">${companyDataForm(state.company)}</div>`;
+    root.innerHTML = `<div class="max-w-3xl space-y-6"><div data-confirm-bar></div>${companyDataForm(state.company)}</div>`;
+    mountConfirmBar($('[data-confirm-bar]', root), 'general');
     bindCompanyDataForm(root);
   }
 
@@ -1374,6 +1495,7 @@
   async function renderSummary(root) {
     const c = state.company;
     root.innerHTML = `
+      <div data-confirm-bar class="mb-6"></div>
       <div class="grid gap-6 lg:grid-cols-2">
         <div class="space-y-6">
           ${companyDataForm(c)}
@@ -1397,6 +1519,7 @@
         </div>
       </div>`;
 
+    mountConfirmBar($('[data-confirm-bar]', root), 'general');
     bindCompanyDataForm(root);
 
     const timeline = $('#timeline', root);
@@ -1526,6 +1649,7 @@
     const companyId = state.company.id;
     root.innerHTML = `
       <div class="space-y-6">
+          <div data-confirm-bar></div>
           <section class="card p-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <h2 class="text-2xl">Equipo que asistirá al evento</h2>
@@ -1533,7 +1657,6 @@
             </div>
             <p class="text-sm text-gray-600 mt-2" data-limit></p>
             <div class="overflow-x-auto mt-4" id="attendee-list"></div>
-            <div class="mt-4" data-confirm-bar></div>
           </section>
           <form class="card p-5 space-y-4" id="attendee-form" hidden>
             <h2 class="text-2xl" data-form-title>Nueva persona</h2>
@@ -1555,7 +1678,7 @@
     const newButton = $('[data-action="new"]', root);
     const confirmBar = $('[data-confirm-bar]', root);
     let attendees = [];
-    bindSectionConfirmBar(confirmBar, 'attendees', () => load(true));
+    mountConfirmBar(confirmBar, 'attendees');
 
     // Show «¿Tiene alergias?» only if they eat, and the text only if they have allergies.
     // Hidden controls are also disabled, so their `required` doesn't block the submit.
@@ -1583,7 +1706,7 @@
       // The limit can be changed in the DB at any time: read it fresh along with the list.
       const [company, rows] = await Promise.all([api(`companies/${companyId}/`), api(`attendees/?company=${companyId}`)]);
       attendees = rows;
-      state.company = company;
+      setCompany(company);
       // Confirmed by the company: read-only for it (organizers can still edit).
       const locked = !isOrganizer && Boolean(company.attendees_confirmed_at);
       const max = company.max_attendees;
@@ -1593,9 +1716,8 @@
       newButton.title = full ? 'Se ha alcanzado el máximo de personas' : '';
       $('[data-limit]', root).innerHTML = `Cada empresa puede registrar como máximo <strong>${esc(max)} personas</strong>.
         ${full && !locked ? '<span class="text-rojo font-semibold">Has alcanzado el máximo: para añadir otra persona, borra una de la lista.</span>' : ''}`;
-      confirmBar.innerHTML = attendees.length || company.attendees_confirmed_at ? sectionConfirmBar('attendees', company) : '';
       list.innerHTML = attendees.length ? `
-        <table class="data-table">
+        <table class="data-table ${locked ? 'locked-box rounded-lg' : ''}">
           <thead><tr><th>Nombre</th><th>DNI</th><th>Cargo</th><th>Contacto</th><th>Participación</th><th>Comida</th><th></th></tr></thead>
           <tbody>${attendees.map((a) => `
             <tr>
@@ -1655,24 +1777,24 @@
     state.refreshers.push(() => load());
   }
 
-  // ---------- tab: Dossier y Stand (both roles) ----------
+  // ---------- tabs: Stand and Dossier (both roles) ----------
 
   // [field, label, accepted extensions, short description, example links [[label, url], ...]]
   const STATIC = (path) => `/static/${path}`;
-  const MATERIAL_GROUPS = [
-    {
+  const MATERIAL_SECTIONS = {
+    dossier: {
       title: 'Material corporativo: catálogo',
       intro: 'Material para el catálogo de empresas participantes y la web del encuentro.',
       files: [
-        ['logo', 'Logotipo', '.png,.svg,.jpg,.jpeg,.webp',
-          'Logotipo de la empresa, preferiblemente con fondo transparente.'],
+        ['logo', 'Logotipo en alta calidad (PNG o SVG)', '',
+          'Logotipo de la empresa en alta calidad, en PNG o SVG, preferiblemente con fondo transparente.'],
         ['dossier', 'Dossier corporativo (PDF/DOC)', '.pdf,.doc,.docx',
           'Presentación de la empresa: actividad, perfiles que buscáis, ofertas de empleo y prácticas.'],
         ['advert', 'Anuncio', '.pdf,.png,.jpg,.jpeg,.webp,.svg',
           'Anuncio de la empresa para el catálogo del encuentro (PDF o imagen).'],
       ],
     },
-    {
+    stand: {
       title: 'Material corporativo: stand',
       intro: 'Stand modular blanco de 3 × 2 m y 2,5 m de alto, en la planta baja de la Escuela.',
       files: [
@@ -1682,18 +1804,18 @@
             ['Medidas del stand', STATIC('img/expositores/stand-medidas.svg')]]],
       ],
     },
-  ];
+  };
 
-  async function renderDossier(root) {
+  async function renderMaterials(root, section) {
     const [c, doc] = await Promise.all([api(`companies/${state.company.id}/`), api(`companies/${state.company.id}/documentation/`)]);
     state.company = c;
     // Confirmed by the company: read-only for it (organizers can still upload).
-    const locked = !isOrganizer && Boolean(c.materials_confirmed_at);
-    const hasFiles = MATERIAL_GROUPS.some((group) => group.files.some(([name]) => doc[name]));
+    const locked = isLocked(c, section);
+    const group = MATERIAL_SECTIONS[section];
 
     const fileRow = ([name, label, accept, help, examples = []]) => {
       const url = doc[name];
-      const preview = url && name === 'logo' ? `<div class="logo-tile border border-gray-200 rounded-lg mt-2 w-48"><img src="${esc(url)}" alt="Logotipo"></div>` : '';
+      const preview = url && name === 'logo' ? `<div class="logo-tile border border-gray-200 rounded-lg mt-2 w-48 bg-white"><img src="${esc(url)}" alt="Logotipo"></div>` : '';
       // Only files the organizers uploaded for the company carry a confirmation step.
       const fromOrganizer = url && doc[`${name}_by_organizer`];
       const confirmedAt = doc[`${name}_confirmed_at`];
@@ -1713,7 +1835,7 @@
         status = '<p class="text-sm mt-2 text-gray-500">Subido por la empresa</p>';
       }
       return `
-        <form class="border border-gray-200 rounded-lg p-4" data-file="${name}">
+        <form class="rounded-lg p-4 ${locked ? 'locked-box' : 'border border-gray-200'}" data-file="${name}">
           <p class="font-semibold">${esc(label)}</p>
           ${help ? `<p class="text-sm text-gray-600 mt-1">${esc(help)}</p>` : ''}
           ${examples.length ? `<p class="text-sm mt-1">${examples.map(([text, href]) => `<a class="text-azul hover:underline cursor-zoom-in" href="${esc(href)}" target="_blank" rel="noopener" data-lightbox="${esc(href)}" data-caption="${esc(text)}">🖼 ${esc(text)}</a>`).join(' · ')}</p>` : ''}
@@ -1722,7 +1844,7 @@
           ${status}
           ${locked ? '' : `<div class="flex flex-col sm:flex-row gap-2 mt-3 sm:items-center">
             <label class="file-picker flex-1">
-              <input type="file" name="${name}" accept="${accept}" required>
+              <input type="file" name="${name}" ${accept ? `accept="${accept}"` : ''} required>
               <span class="file-picker-btn">📎 Seleccionar archivo</span>
               <span class="file-picker-name">Ningún archivo seleccionado</span>
             </label>
@@ -1733,23 +1855,23 @@
 
     root.innerHTML = `
       <div class="max-w-3xl space-y-6">
+        <div data-confirm-bar></div>
         ${isOrganizer ? `
           <div class="flex flex-wrap items-center justify-between gap-3">
             <p class="text-sm text-gray-600">Descarga en un ZIP todos los archivos que ha subido ${esc(c.name)}.</p>
             <a class="btn btn-primary btn-sm" href="${esc(config.apiRoot)}companies/${c.id}/materials-zip/" download>⬇ Descargar todo (ZIP)</a>
           </div>` : ''}
-        ${MATERIAL_GROUPS.map((group) => `
-          <section class="card p-5 space-y-4">
-            <div>
-              <h2 class="text-2xl">${esc(group.title)}</h2>
-              <p class="text-sm text-gray-600 mt-1">${esc(group.intro)}</p>
-            </div>
-            ${group.files.map(fileRow).join('')}
-          </section>`).join('')}
-        <div data-confirm-bar>${hasFiles || c.materials_confirmed_at ? sectionConfirmBar('materials', c) : ''}</div>
+        <section class="card p-5 space-y-4">
+          <div>
+            <h2 class="text-2xl">${esc(group.title)}</h2>
+            <p class="text-sm text-gray-600 mt-1">${esc(group.intro)}</p>
+          </div>
+          ${group.files.map(fileRow).join('')}
+        </section>
       </div>`;
 
-    bindSectionConfirmBar($('[data-confirm-bar]', root), 'materials', () => showTab('dossier'));
+    mountConfirmBar($('[data-confirm-bar]', root), section);
+    renderStatusBar();
 
     root.querySelectorAll('[data-file]').forEach((form) => {
       const input = $('input[type=file]', form);
@@ -1763,7 +1885,7 @@
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const ok = await run($('button', form), () => api(`companies/${c.id}/documentation/`, { method: 'PATCH', form: new FormData(form) }), 'Archivo subido.');
-        if (ok) showTab('dossier');
+        if (ok) showTab(section);
       });
     });
 
@@ -1772,13 +1894,87 @@
         const name = box.dataset.confirm;
         const message = box.checked ? 'Archivo confirmado.' : 'Confirmación retirada.';
         const ok = await run(box, () => api(`companies/${c.id}/documentation/`, { method: 'PATCH', json: { [`${name}_confirmed`]: box.checked } }), message);
-        if (ok) showTab('dossier');
+        if (ok) showTab(section);
         else box.checked = !box.checked;
       });
     });
   }
 
-  const RENDERERS = { summary: renderSummary, general: renderGeneral, attendees: renderAttendees, dossier: renderDossier };
+  // ---------- tab: Difusión (both roles) ----------
+
+  const SOCIAL_FIELDS = [
+    ['linkedin', 'LinkedIn', 'https://www.linkedin.com/company/…'],
+    ['instagram', 'Instagram', 'https://www.instagram.com/…'],
+    ['twitter', 'X (Twitter)', 'https://x.com/…'],
+    ['facebook', 'Facebook', 'https://www.facebook.com/…'],
+    ['youtube', 'YouTube', 'https://www.youtube.com/@…'],
+  ];
+
+  async function renderDiffusion(root) {
+    const c = state.company;
+    const locked = isLocked(c, 'diffusion');
+    const checkbox = (name, checked, text) => `
+      <label class="flex items-start gap-2 font-semibold cursor-pointer">
+        <input type="checkbox" name="${name}" class="mt-1" ${checked ? 'checked' : ''}><span>${text}</span>
+      </label>`;
+    root.innerHTML = `
+      <div class="max-w-3xl space-y-6">
+        <div data-confirm-bar></div>
+        <form id="diffusion-form" class="card p-5">
+          <fieldset class="space-y-6" ${locked ? 'disabled' : ''}>
+          <section class="space-y-3">
+            <h2 class="text-2xl">Autorización de difusión</h2>
+            <div class="rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700 leading-relaxed">
+              La empresa autoriza a la organización de ${esc(config.editionName)} (Escuela Técnica Superior de Ingeniería,
+              Universidad de Sevilla) a difundir su participación en el encuentro: a publicar su nombre, logotipo, página web,
+              redes sociales y el material facilitado (dossier y anuncio) en la web, el catálogo y las redes sociales de ESIEM
+              y de la ETSi, y a mencionarla en las comunicaciones del evento.
+            </div>
+            ${checkbox('diffusion_authorized', c.diffusion_authorized, 'Autorizo, en nombre de la empresa, la difusión descrita')}
+            <div class="grid gap-4 sm:grid-cols-2">
+              ${field('Nombre y apellidos de quien firma', 'diffusion_authorized_name', c.diffusion_authorized_name)}
+              ${field('Cargo', 'diffusion_authorized_position', c.diffusion_authorized_position)}
+            </div>
+            ${c.diffusion_authorized_at ? `<p class="text-sm text-green-700">✔ Autorización firmada el ${esc(fmtDateTime(c.diffusion_authorized_at))}.</p>` : ''}
+          </section>
+          <section class="space-y-3">
+            <h2 class="text-2xl">Página web y redes sociales</h2>
+            <p class="text-sm text-gray-600">Las usaremos para enlazar y mencionar a la empresa en la difusión del encuentro. Rellena las que tengáis; si la empresa no tiene web o redes, puedes dejarlas vacías.</p>
+            ${field('Página web', 'website', c.website, { type: 'url', attrs: 'placeholder="https://"' })}
+            <div class="grid gap-4 sm:grid-cols-2">
+              ${SOCIAL_FIELDS.map(([name, label, placeholder]) => field(label, name, c[name], { type: 'url', attrs: `placeholder="${esc(placeholder)}"` })).join('')}
+              ${field('Otras redes', 'other_social', c.other_social, { attrs: 'placeholder="TikTok, canal de empleo…"' })}
+            </div>
+          </section>
+          <section class="space-y-3">
+            <h2 class="text-2xl">Pieza extra de difusión</h2>
+            <p class="text-sm text-gray-600">Si deseáis una pieza extra de difusión de vuestra empresa (por ejemplo, una publicación destacada o un vídeo en las redes de ESIEM), marcad la casilla y la organización se pondrá en contacto con vosotros para concretarla.</p>
+            ${checkbox('extra_diffusion', c.extra_diffusion, 'Sí, deseamos una pieza extra de difusión')}
+          </section>
+          ${locked ? '' : '<button class="btn btn-primary">Guardar cambios</button>'}
+          </fieldset>
+        </form>
+      </div>`;
+
+    mountConfirmBar($('[data-confirm-bar]', root), 'diffusion');
+    const form = $('#diffusion-form', root);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = formObject(form);
+      data.diffusion_authorized = form.elements.diffusion_authorized.checked;
+      data.extra_diffusion = form.elements.extra_diffusion.checked;
+      const updated = await run($('button', form), () => api(`companies/${c.id}/`, { method: 'PATCH', json: data }), 'Datos guardados.');
+      if (updated) {
+        state.company = updated;
+        showTab('diffusion');
+      }
+    });
+  }
+
+  const RENDERERS = {
+    summary: renderSummary, general: renderGeneral, stand: (root) => renderMaterials(root, 'stand'),
+    diffusion: renderDiffusion, dossier: (root) => renderMaterials(root, 'dossier'), attendees: renderAttendees,
+  };
 
   // ---------- boot ----------
 

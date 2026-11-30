@@ -14,6 +14,7 @@ from django.conf import settings
 from django.core.mail import EmailMessage
 from django.urls import reverse
 
+from core.content import GENERAL_EMAIL
 from core.models import EventSettings
 
 from .models import EmailHistory
@@ -61,6 +62,13 @@ def event_context(request=None):
         'nombre_evento': event.edition_name,
         'fecha_evento': event.event_date.strftime('%d/%m/%Y') if event.event_date else 'por confirmar',
         'lugar_evento': event.venue,
+        'email_organizacion': GENERAL_EMAIL,
+        # Deadlines of each section of the private area (EventSettings).
+        'fecha_limite_datos': event.general_deadline.strftime('%d/%m/%Y'),
+        'fecha_limite_stand': event.stand_deadline.strftime('%d/%m/%Y'),
+        'fecha_limite_difusion': event.diffusion_deadline.strftime('%d/%m/%Y'),
+        'fecha_limite_dossier': event.dossier_deadline.strftime('%d/%m/%Y'),
+        'fecha_limite_asistentes': event.attendees_deadline.strftime('%d/%m/%Y'),
     }
 
 
@@ -139,14 +147,15 @@ def describe_smtp_error(exc):
 
 
 def send_company_email(company, sender, recipients, subject, body, template=''):
-    """Send one message per recipient (so addresses aren't exposed to each other).
+    """Send one message per recipient (so addresses aren't exposed to each other). Replies go to the
+    organization's general mailbox, whoever's account sends it.
 
     Returns (history record or None, {address: error}). Only delivered addresses are logged.
     """
     sent, failed = [], {}
     for address in recipients:
         try:
-            EmailMessage(subject=subject, body=body, to=[address]).send()
+            EmailMessage(subject=subject, body=body, to=[address], reply_to=[GENERAL_EMAIL]).send()
         except (smtplib.SMTPException, OSError) as exc:
             failed[address] = describe_smtp_error(exc)
         else:
@@ -158,7 +167,7 @@ def send_company_email(company, sender, recipients, subject, body, template=''):
 def send_bcc_email(recipients, subject, body):
     """One message with everyone in Bcc (no «To»), so nobody sees who else got it.
     Raises the SMTP error, if any."""
-    EmailMessage(subject=subject, body=body, bcc=list(recipients)).send()
+    EmailMessage(subject=subject, body=body, bcc=list(recipients), reply_to=[GENERAL_EMAIL]).send()
 
 
 def log_email(company, sender, recipients, subject, body, template='', manual=False):

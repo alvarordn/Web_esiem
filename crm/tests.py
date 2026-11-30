@@ -39,11 +39,12 @@ def set_event_date(year, month, day):
 class DeadlineTests(TestCase):
     def test_tentative_deadlines_and_they_move_with_the_event(self):
         event = EventSettings.load()  # 11/03/2027
-        self.assertEqual((event.attendees_deadline, event.materials_deadline),
-                         (datetime.date(2027, 2, 11), datetime.date(2027, 2, 24)))
+        deadlines = lambda e: [getattr(e, name) for name in EventSettings.DEADLINE_FIELDS]  # noqa: E731
+        self.assertEqual(deadlines(event), [datetime.date(2027, 1, 11), datetime.date(2027, 2, 24), datetime.date(2027, 2, 11),
+                                            datetime.date(2027, 2, 24), datetime.date(2027, 2, 11)])
         event = set_event_date(2027, 3, 18)
-        self.assertEqual((event.attendees_deadline, event.materials_deadline),
-                         (datetime.date(2027, 2, 18), datetime.date(2027, 3, 3)))
+        self.assertEqual(deadlines(event), [datetime.date(2027, 1, 18), datetime.date(2027, 3, 3), datetime.date(2027, 2, 18),
+                                            datetime.date(2027, 3, 3), datetime.date(2027, 2, 18)])
 
     def test_deadline_typed_with_the_new_event_date_is_kept(self):
         event = EventSettings.load()
@@ -51,16 +52,21 @@ class DeadlineTests(TestCase):
         event.attendees_deadline = datetime.date(2027, 1, 31)
         event.save()
         event.refresh_from_db()
-        self.assertEqual((event.attendees_deadline, event.materials_deadline),
+        self.assertEqual((event.attendees_deadline, event.dossier_deadline),
                          (datetime.date(2027, 1, 31), datetime.date(2027, 3, 3)))
 
-    def test_panel_shows_the_deadlines(self):
+    def test_company_api_gives_the_status_bar(self):
         company = Company.objects.create(name='Acme', status=Company.Status.CONFIRMED)
-        self.client.force_login(User.objects.create_user('acme', password='x', is_company=True, company=company))
-        response = self.client.get(reverse('crm:panel'))
-        self.assertContains(response, 'Fechas límite')
-        self.assertContains(response, '11 de febrero de 2027')
-        self.assertContains(response, '24 de febrero de 2027')
+        client = APIClient()
+        client.force_authenticate(User.objects.create_user('acme', password='x', is_company=True, company=company))
+        progress = client.get(f'/api/companies/{company.id}/').json()['progress']
+        self.assertEqual([p['key'] for p in progress], ['general', 'stand', 'diffusion', 'dossier', 'attendees'])
+        self.assertEqual([p['deadline'] for p in progress],
+                         ['2027-01-11', '2027-02-24', '2027-02-11', '2027-02-24', '2027-02-11'])
+        self.assertEqual(progress[1]['missing'], ['platabanda'])
+        self.assertEqual(progress[2]['missing'], ['firmar la autorización de difusión'])
+        self.assertEqual(progress[2]['optional_missing'], ['página web', 'redes sociales'])
+        self.assertEqual(progress[4]['missing'], ['al menos una persona'])
 
 
 class EditionTests(TestCase):
@@ -260,18 +266,56 @@ class CompanyScopingTests(ApiTestCase):
         self.client.force_authenticate(self.company_user)
         self.assertEqual(self.client.delete(f'/api/attendees/{attendee.id}/').status_code, 204)
 
-    def test_confirmed_materials_are_locked_for_the_company(self):
-        CompanyDocumentation.objects.create(company=self.acme, logo='companies/x/l.png')
+    def test_confirmed_stand_is_locked_but_not_the_dossier(self):
+        doc = CompanyDocumentation.objects.create(company=self.acme, logo='companies/x/l.png')
         self.client.force_authenticate(self.company_user)
-        response = self.client.post(f'/api/companies/{self.acme.id}/confirm-section/', {'section': 'materials'}, format='json')
-        self.assertIsNotNone(response.json()['materials_confirmed_at'])
-        upload = SimpleUploadedFile('d.pdf', b'%PDF-1.4', content_type='application/pdf')
-        response = self.client.patch(f'/api/companies/{self.acme.id}/documentation/', {'dossier': upload}, format='multipart')
+        url = f'/api/companies/{self.acme.id}/confirm-section/'
+        response = self.client.post(url, {'section': 'stand'}, format='json')
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('platabanda', response.json()['detail'])
+        CompanyDocumentation.objects.filter(pk=doc.pk).update(banner='companies/x/b.pdf')
+        response = self.client.post(url, {'section': 'stand'}, format='json')
+        self.assertIsNotNone(response.json()['stand_confirmed_at'])
+        self.assertIsNone(response.json()['dossier_confirmed_at'])
+        pdf = lambda: SimpleUploadedFile('d.pdf', b'%PDF-1.4', content_type='application/pdf')  # noqa: E731
+        response = self.client.patch(f'/api/companies/{self.acme.id}/documentation/', {'banner': pdf()}, format='multipart')
         self.assertEqual(response.status_code, 403)
+        response = self.client.patch(f'/api/companies/{self.acme.id}/documentation/', {'dossier': pdf()}, format='multipart')
+        self.assertEqual(response.status_code, 200)
         # Companies can't set the dates through the normal company PATCH either.
-        self.client.patch(f'/api/companies/{self.acme.id}/', {'materials_confirmed_at': None}, format='json')
+        self.client.patch(f'/api/companies/{self.acme.id}/', {'stand_confirmed_at': None}, format='json')
         self.acme.refresh_from_db()
-        self.assertIsNotNone(self.acme.materials_confirmed_at)
+        self.assertIsNotNone(self.acme.stand_confirmed_at)
+
+    def test_general_and_diffusion_sections(self):
+        self.client.force_authenticate(self.company_user)
+        url = f'/api/companies/{self.acme.id}/'
+        # Signing the authorization needs who signs it; the date is set by the server.
+        response = self.client.patch(url, {'diffusion_authorized': True}, format='json')
+        self.assertEqual(response.status_code, 400)
+        # Website and social networks are optional: the signed authorization is enough to confirm.
+        response = self.client.patch(url, {
+            'diffusion_authorized': True, 'diffusion_authorized_name': 'Ana López', 'extra_diffusion': True}, format='json')
+        self.assertEqual(response.status_code, 200)
+        self.assertIsNotNone(response.json()['diffusion_authorized_at'])
+        self.assertTrue(CRMNote.objects.filter(company=self.acme, text__contains='pieza extra de difusión').exists())
+        response = self.client.post(f'{url}confirm-section/', {'section': 'diffusion'}, format='json')
+        self.assertIsNotNone(response.json()['diffusion_confirmed_at'])
+        self.assertEqual(self.client.patch(url, {'instagram': 'https://instagram.com/acme'}, format='json').status_code, 403)
+        # The general data is a different section: still editable, and confirmable once complete.
+        response = self.client.patch(url, {'founded_year': 1990, 'hr_contact_email': 'rrhh@acme.example'}, format='json')
+        self.assertEqual(response.status_code, 200)
+        response = self.client.post(f'{url}confirm-section/', {'section': 'general'}, format='json')
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('domicilio', response.json()['detail'])
+        self.assertEqual(self.client.patch(url, {'founded_year': 3000}, format='json').status_code, 400)
+
+    def test_logo_accepts_any_file(self):
+        self.client.force_authenticate(self.company_user)
+        url = f'/api/companies/{self.acme.id}/documentation/'
+        for name in ('l.jpg', 'l.png', 'l.ai'):
+            response = self.client.patch(url, {'logo': SimpleUploadedFile(name, b'x')}, format='multipart')
+            self.assertEqual(response.status_code, 200, name)
 
     def test_company_user_cannot_change_attendee_limit(self):
         self.client.force_authenticate(self.company_user)

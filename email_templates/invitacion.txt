@@ -11,9 +11,9 @@ Para confirmar vuestra participación, registraos en el portal del expositor:
   Enlace de registro: {enlace_registro}
   Clave de invitación: {clave_registro}
 
-Desde el portal podréis indicar las personas que asistirán al stand, subir vuestro dossier y logotipo y comunicarnos las necesidades logísticas.
+Desde el portal podréis completar los datos de la empresa, la autorización de difusión, el material del stand y del catálogo y las personas que asistirán al evento.
 
-Quedamos a vuestra disposición para cualquier consulta.
+Quedamos a vuestra disposición para cualquier consulta en {email_organizacion}.
 
 Un cordial saludo,
 Comité organizador de {nombre_evento}

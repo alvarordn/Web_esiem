@@ -3,8 +3,9 @@ from pathlib import Path
 from django.utils import timezone
 from rest_framework import serializers
 
-from core.models import current_edition
+from core.models import EventSettings, current_edition
 
+from . import progress as progress_mod
 from .models import (
     Company,
     CompanyContact,
@@ -41,25 +42,55 @@ class ContactSerializer(serializers.ModelSerializer):
         return contact
 
 
+CONFIRM_FIELDS = list(progress_mod.CONFIRM_FIELDS.values())
+
+
 class CompanySerializer(serializers.ModelSerializer):
     sector_display = serializers.CharField(source='get_sector_display', read_only=True)
     status_display = serializers.CharField(source='get_status_display', read_only=True)
     contacts = ContactSerializer(many=True, read_only=True)
     # Organizers only: the portal username/password given in the acceptance email, to resend them.
     portal_access = serializers.SerializerMethodField()
+    # Status bar of the private area (crm.progress): per section, deadline, what's missing, confirmation.
+    progress = serializers.SerializerMethodField()
 
     class Meta:
         model = Company
         fields = [
-            'id', 'name', 'cif', 'sector', 'sector_display', 'website', 'summary',
+            'id', 'name', 'cif', 'sector', 'sector_display', 'founded_year', 'website', 'summary',
             'status', 'status_display', 'stand_number', 'contacts', 'updated_at',
             'address', 'city', 'postal_code', 'phone', 'fax',
-            'signer_name', 'signer_capacity', 'max_attendees',
-            'attendees_confirmed_at', 'materials_confirmed_at', 'portal_access',
+            'signer_name', 'signer_capacity', 'hr_contact_name', 'hr_contact_email', 'max_attendees',
+            'diffusion_authorized', 'diffusion_authorized_name', 'diffusion_authorized_position',
+            'diffusion_authorized_at', *progress_mod.SOCIAL_FIELDS, 'extra_diffusion',
+            *CONFIRM_FIELDS, 'progress', 'portal_access',
         ]
         # The attendee limit is changed in the Django admin / the DB, not through the panel;
         # the confirmations through the `confirm-section` endpoint.
-        read_only_fields = ['max_attendees', 'attendees_confirmed_at', 'materials_confirmed_at']
+        read_only_fields = ['max_attendees', 'diffusion_authorized_at', *CONFIRM_FIELDS]
+
+    def validate_founded_year(self, value):
+        if value is not None and not 1700 <= value <= timezone.localdate().year:
+            raise serializers.ValidationError('Introduce un año válido.')
+        return value
+
+    def validate(self, attrs):
+        # Signing the authorization needs who signs it.
+        def value(name):
+            return attrs[name] if name in attrs else getattr(self.instance, name, None)
+
+        if value('diffusion_authorized') and not (value('diffusion_authorized_name') or '').strip():
+            raise serializers.ValidationError({'diffusion_authorized_name': 'Indica quién firma la autorización.'})
+        return attrs
+
+    def update(self, company, validated_data):
+        authorized = validated_data.get('diffusion_authorized')
+        if authorized is not None and authorized != company.diffusion_authorized:
+            company.diffusion_authorized_at = timezone.now() if authorized else None
+        return super().update(company, validated_data)
+
+    def get_progress(self, company):
+        return progress_mod.company_progress(company)
 
     def validate_name(self, value):
         # The DB constraint is case-insensitive and per edition; report it as a form error.
@@ -97,8 +128,8 @@ class CompanyPortalSerializer(CompanySerializer):
     class Meta(CompanySerializer.Meta):
         fields = [name for name in CompanySerializer.Meta.fields if name != 'portal_access'] + [
             'contact_name', 'contact_email', 'contact_phone']
-        read_only_fields = ['status', 'stand_number', 'summary', 'max_attendees',
-                            'attendees_confirmed_at', 'materials_confirmed_at']
+        read_only_fields = ['status', 'stand_number', 'summary', 'max_attendees', 'diffusion_authorized_at',
+                            *CONFIRM_FIELDS]
 
     def to_representation(self, company):
         data = super().to_representation(company)
@@ -167,13 +198,21 @@ class CompanyListSerializer(serializers.ModelSerializer):
     logo_state = serializers.SerializerMethodField()
     advert_state = serializers.SerializerMethodField()
     banner_state = serializers.SerializerMethodField()
+    # The five sections of the status bar (crm.progress), as columns of the CRM overview.
+    progress = serializers.SerializerMethodField()
 
     class Meta:
         model = Company
         fields = [
             'id', 'name', 'sector', 'status', 'status_display',
             'attendee_count', 'max_attendees', 'dossier_state', 'logo_state', 'advert_state', 'banner_state',
+            'progress',
         ]
+
+    def get_progress(self, company):
+        if not hasattr(self, '_event'):  # one serializer instance serves every row of the list
+            self._event = EventSettings.load()
+        return progress_mod.company_progress(company, self._event)
 
     def get_dossier_state(self, company):
         return file_state(company, 'dossier')
@@ -252,7 +291,7 @@ class AttendeeSerializer(serializers.ModelSerializer):
 
 ALLOWED_EXTENSIONS = {
     'dossier': {'.pdf', '.doc', '.docx'},
-    'logo': {'.png', '.svg', '.jpg', '.jpeg', '.webp'},
+    'logo': None,  # any format: the panel only asks for a high-quality PNG or SVG
     'advert': {'.pdf', '.png', '.jpg', '.jpeg', '.webp', '.svg'},
     'banner': {'.png', '.jpg', '.jpeg', '.webp', '.svg', '.pdf'},
 }
@@ -286,7 +325,7 @@ class DocumentationSerializer(serializers.ModelSerializer):
     def validate(self, attrs):
         for field_name, extensions in ALLOWED_EXTENSIONS.items():
             upload = attrs.get(field_name)
-            if upload and Path(upload.name).suffix.lower() not in extensions:
+            if upload and extensions and Path(upload.name).suffix.lower() not in extensions:
                 raise serializers.ValidationError(
                     {field_name: f'Formato no permitido. Usa: {", ".join(sorted(extensions))}.'}
                 )
@@ -333,8 +372,7 @@ class MailingCompanySerializer(CompanyListSerializer):
     contacts = ContactSerializer(many=True, read_only=True)
 
     class Meta(CompanyListSerializer.Meta):
-        fields = CompanyListSerializer.Meta.fields + [
-            'max_attendees', 'attendees_confirmed_at', 'materials_confirmed_at', 'contacts']
+        fields = CompanyListSerializer.Meta.fields + [*CONFIRM_FIELDS, 'contacts']
 
 
 # Emails the «Contactos» view sends to several companies at once. Acceptance / rejection decide a

@@ -4,13 +4,23 @@ Estimado/a {nombre_contacto}:
 
 Nos complace comunicaros que la solicitud de participación de {nombre_empresa} en {nombre_evento}, que se celebrará el {fecha_evento} en {lugar_evento}, ha sido aceptada. ¡Bienvenidos!
 
-Ya podéis acceder al portal del expositor, desde donde podréis revisar los datos de la empresa, indicar las personas que asistirán al evento y subir el material corporativo (logotipo, dossier, anuncio y platabanda del stand):
+Ya podéis acceder al portal del expositor:
 
   Acceso:      {enlace_acceso}
   Usuario:     {usuario}
   Contraseña:  {contraseña}
 
-Os recomendamos guardar este correo. Si tenéis cualquier duda, responded a este mensaje.
+En el portal encontraréis una barra de estado con las cinco secciones que debéis completar y confirmar, cada una con su fecha límite:
+
+  - Datos generales de la empresa (incluido un contacto de RR. HH. para los estudiantes): hasta el {fecha_limite_datos}.
+  - Stand (diseño de la platabanda): hasta el {fecha_limite_stand}.
+  - Difusión (autorización de difusión, página web y redes sociales): hasta el {fecha_limite_difusion}.
+  - Dossier (logotipo en alta calidad en PNG o SVG, dossier corporativo y anuncio para el catálogo): hasta el {fecha_limite_dossier}.
+  - Personas que asistirán al evento: hasta el {fecha_limite_asistentes}.
+
+Cuando una sección esté completa, pulsad «Confirmar»: a partir de ese momento ya no se podrá modificar.
+
+Os recomendamos guardar este correo. Para cualquier duda, escribidnos a {email_organizacion}.
 
 Un cordial saludo,
 Comité organizador de {nombre_evento}

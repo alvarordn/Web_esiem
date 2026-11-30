@@ -4,17 +4,19 @@ Estimado/a {nombre_contacto}:
 
 Estamos preparando los materiales y la distribución de stands de {nombre_evento}. Vuestro stand asignado es: {stand}.
 
-Os agradeceríamos que subierais al portal del expositor, en la pestaña «Dossier y Stand»:
+Os agradeceríamos que subierais al portal del expositor:
 
-  Para el catálogo:
-  - El logotipo de la empresa.
+  En la pestaña «Dossier» (hasta el {fecha_limite_dossier}):
+  - El logotipo de la empresa en alta calidad (PNG o SVG), preferiblemente con fondo transparente.
   - El dossier corporativo (PDF o DOC).
   - El anuncio de la empresa para el catálogo.
 
-  Para el stand:
+  En la pestaña «Stand» (hasta el {fecha_limite_stand}):
   - El diseño de la platabanda: el rótulo de la franja superior del frontal del stand (máximo 15 caracteres).
 
-Si necesitáis algo para el stand (enchufes, sillas, conexión Wi-Fi u otras) o tenéis cualquier duda logística, responded a este correo.
+Una vez subido todo, confirmad cada sección con su botón «Confirmar».
+
+Si necesitáis algo para el stand (enchufes, sillas, conexión Wi-Fi u otras) o tenéis cualquier duda logística, escribidnos a {email_organizacion}.
 
 Un cordial saludo,
 Comité organizador de {nombre_evento}

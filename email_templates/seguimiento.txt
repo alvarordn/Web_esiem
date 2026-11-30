@@ -6,7 +6,7 @@ Nos ponemos en contacto con vosotros en relación con la participación de {nomb
 
 [Escribe aquí el motivo de la consulta o el seguimiento.]
 
-Quedamos atentos a vuestra respuesta.
+Quedamos atentos a vuestra respuesta en {email_organizacion}.
 
 Un cordial saludo,
 Comité organizador de {nombre_evento}

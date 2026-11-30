@@ -17,7 +17,7 @@ from rest_framework.response import Response
 from core.models import EventSettings, current_edition
 
 from . import credentials as credentials_mod
-from . import emailing, materials
+from . import emailing, materials, progress
 from .models import (
     Company,
     CompanyContact,
@@ -57,19 +57,11 @@ EMAIL_KIND_LABELS = {
 FILE_LABELS = {'dossier': 'dossier', 'logo': 'logotipo', 'advert': 'anuncio', 'banner': 'diseño de la platabanda'}
 
 
-# Sections a company confirms as final from its private area: the Company field holding the date,
-# and how the Bitácora names them.
-CONFIRMABLE_SECTIONS = {
-    'attendees': ('attendees_confirmed_at', 'las personas que asistirán al evento'),
-    'materials': ('materials_confirmed_at', 'el dossier y el material del stand'),
-}
-
-
 def ensure_section_open(user, company, section):
     """Company users can't change a section they already confirmed (organizers always can)."""
-    field, label = CONFIRMABLE_SECTIONS[section]
+    field = progress.CONFIRM_FIELDS[section]
     if not user.is_organizer and Company.objects.filter(pk=company.pk, **{f'{field}__isnull': False}).exists():
-        raise PermissionDenied(f'Ya has confirmado {label}: no se pueden modificar. '
+        raise PermissionDenied(f'Ya has confirmado {progress.SECTION_NAMES[section]}: no se pueden modificar. '
                                'Si necesitas algún cambio, contacta con la organización.')
 
 
@@ -108,18 +100,26 @@ class CompanyViewSet(viewsets.ModelViewSet):
         if self.request.user.is_organizer:
             serializer.save()
             return
+        keys = list(serializer.validated_data)
+        groups = [('general', progress.GENERAL_FIELDS, 'sus datos generales'),
+                  ('diffusion', progress.DIFFUSION_FIELDS, 'sus datos de difusión')]
+        for section, fields, _ in groups:
+            if fields.intersection(keys):
+                ensure_section_open(self.request.user, company, section)
         # Let the organizers know in the Bitácora when a company edits its own data
         # (CompanyPortalSerializer: company fields plus the designated contact).
-        keys = list(serializer.validated_data)
         before = serializer.to_representation(company)
         serializer.save()
         after = serializer.to_representation(company)
-        changed = [serializer.field_label(key) for key in keys if before.get(key) != after.get(key)]
-        if changed:
-            CRMNote.objects.create(
-                company=company, author=self.request.user, kind=CRMNote.Kind.SYSTEM,
-                text=f'La empresa ha actualizado sus datos generales: {", ".join(changed)}.',
-            )
+        changed = [key for key in keys if before.get(key) != after.get(key)]
+        for _, fields, what in groups:
+            labels = [serializer.field_label(key) for key in changed if key in fields]
+            if labels:
+                CRMNote.objects.create(company=company, author=self.request.user, kind=CRMNote.Kind.SYSTEM,
+                                       text=f'La empresa ha actualizado {what}: {", ".join(labels)}.')
+        if 'extra_diffusion' in changed and company.extra_diffusion:
+            CRMNote.objects.create(company=company, author=self.request.user, kind=CRMNote.Kind.SYSTEM,
+                                   text='La empresa desea una pieza extra de difusión: la organización debe ponerse en contacto con ella.')
 
     def perform_destroy(self, instance):
         # Contacts, notes, attendees, emails and documentation cascade; the company's portal users
@@ -138,7 +138,9 @@ class CompanyViewSet(viewsets.ModelViewSet):
         company = self.get_object()
         doc, _ = CompanyDocumentation.objects.get_or_create(company=company)
         if request.method == 'PATCH':
-            ensure_section_open(request.user, company, 'materials')
+            for section in sorted({progress.DOCUMENTATION_SECTIONS[key] for key in request.data
+                                   if key in progress.DOCUMENTATION_SECTIONS}):
+                ensure_section_open(request.user, company, section)
             serializer = DocumentationSerializer(doc, data=request.data, partial=True, context={'request': request})
             serializer.is_valid(raise_exception=True)
             data = dict(serializer.validated_data)
@@ -158,13 +160,13 @@ class CompanyViewSet(viewsets.ModelViewSet):
 
     @action(detail=True, methods=['post', 'delete'], url_path='confirm-section')
     def confirm_section(self, request, pk=None):
-        """{section: attendees|materials}. POST: the company confirms that section as final and can no
-        longer change it. DELETE: organizers reopen it so the company can fix something."""
+        """{section: general|stand|diffusion|dossier|attendees} (crm.progress.SECTIONS). POST: the company
+        confirms a complete section as final and can no longer change it. DELETE: organizers reopen it."""
         company = self.get_object()
         section = request.data.get('section') or request.query_params.get('section')
-        if section not in CONFIRMABLE_SECTIONS:
-            return Response({'section': f'Usa uno de: {", ".join(CONFIRMABLE_SECTIONS)}.'}, status=status.HTTP_400_BAD_REQUEST)
-        field, label = CONFIRMABLE_SECTIONS[section]
+        if section not in progress.CONFIRM_FIELDS:
+            return Response({'section': f'Usa uno de: {", ".join(progress.SECTION_KEYS)}.'}, status=status.HTTP_400_BAD_REQUEST)
+        field, label = progress.CONFIRM_FIELDS[section], progress.SECTION_NAMES[section]
         user = request.user
         if request.method == 'DELETE':
             if not user.is_organizer:
@@ -177,10 +179,10 @@ class CompanyViewSet(viewsets.ModelViewSet):
         else:
             if user.is_organizer:
                 raise PermissionDenied('La confirmación la hace la propia empresa desde su área privada.')
-            empty = (not company.attendees.exists() if section == 'attendees'
-                     else not any(getattr(getattr(company, 'documentation', None), name, None) for name in FILE_LABELS))
-            if empty:
-                return Response({'detail': f'No hay nada que confirmar todavía en {label}.'}, status=status.HTTP_400_BAD_REQUEST)
+            missing = progress.missing_items(company, section)
+            if missing:
+                return Response({'detail': f'Antes de confirmar, completa: {", ".join(missing)}.'},
+                                status=status.HTTP_400_BAD_REQUEST)
             if not getattr(company, field):
                 setattr(company, field, timezone.now())
                 company.save(update_fields=[field, 'updated_at'])

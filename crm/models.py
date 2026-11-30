@@ -55,14 +55,42 @@ class Company(EditionModel):
         'máximo de asistentes', default=5,
         help_text='Personas que la empresa puede registrar en «Personas que asistirán al evento».',
     )
-    # Set when the company confirms a section as final: from then on it can't change it (the
-    # organizers still can, and can reopen it by clearing the date).
+    # Set when the company confirms a section of its private area as final (crm.progress.SECTIONS):
+    # from then on it can't change it (the organizers still can, and can reopen it by clearing the date).
+    general_confirmed_at = models.DateTimeField(
+        'datos generales confirmados el', null=True, blank=True,
+        help_text='Vacío = la empresa aún puede modificar sus datos generales.')
+    stand_confirmed_at = models.DateTimeField(
+        'stand confirmado el', null=True, blank=True,
+        help_text='Vacío = la empresa aún puede subir o cambiar la platabanda.')
+    diffusion_confirmed_at = models.DateTimeField(
+        'difusión confirmada el', null=True, blank=True,
+        help_text='Vacío = la empresa aún puede modificar la autorización, la web y las redes sociales.')
+    dossier_confirmed_at = models.DateTimeField(
+        'dossier confirmado el', null=True, blank=True,
+        help_text='Vacío = la empresa aún puede subir o cambiar el logotipo, el dossier y el anuncio.')
     attendees_confirmed_at = models.DateTimeField(
         'asistentes confirmados el', null=True, blank=True,
         help_text='Vacío = la empresa aún puede modificar sus personas asistentes.')
-    materials_confirmed_at = models.DateTimeField(
-        'material confirmado el', null=True, blank=True,
-        help_text='Vacío = la empresa aún puede subir o cambiar el dossier y el material del stand.')
+
+    founded_year = models.PositiveSmallIntegerField('año de fundación', null=True, blank=True)
+    # Contact for students interested in the company (CVs, job offers).
+    hr_contact_name = models.CharField('contacto de RR. HH. para estudiantes', max_length=200, blank=True)
+    hr_contact_email = models.EmailField('email de RR. HH. para estudiantes', blank=True)
+
+    # «Difusión» tab: authorization to publicize the company, its social networks and an optional
+    # extra publicity piece (the organizers get in touch). `website` above also belongs to it.
+    diffusion_authorized = models.BooleanField('autoriza la difusión', default=False)
+    diffusion_authorized_name = models.CharField('firmante de la autorización', max_length=200, blank=True)
+    diffusion_authorized_position = models.CharField('cargo del firmante de la autorización', max_length=150, blank=True)
+    diffusion_authorized_at = models.DateTimeField('autorización firmada el', null=True, blank=True)
+    linkedin = models.URLField('LinkedIn', blank=True)
+    instagram = models.URLField('Instagram', blank=True)
+    twitter = models.URLField('X (Twitter)', blank=True)
+    facebook = models.URLField('Facebook', blank=True)
+    youtube = models.URLField('YouTube', blank=True)
+    other_social = models.CharField('otras redes sociales', max_length=255, blank=True)
+    extra_diffusion = models.BooleanField('desea una pieza extra de difusión', default=False)
 
     # Participation form (contract / billing data), filled in on registration.
     address = models.CharField('domicilio', max_length=255, blank=True)

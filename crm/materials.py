@@ -1,4 +1,4 @@
-"""ZIP downloads of the corporate materials companies upload in «Dossier y Stand».
+"""ZIP downloads of the corporate materials companies upload in las pestañas «Dossier» y «Stand».
 
 Two groups, matching the panel: «catálogo» (logo, dossier, advert) and «stand» (banner = platabanda).
 Each ZIP has one folder per company plus a LEEME.txt listing what each company is still missing.

@@ -27,12 +27,28 @@ def month_before(day):
     return last_of_previous.replace(day=min(day.day, last_of_previous.day))
 
 
+def default_general_deadline():
+    return month_before(month_before(timezone.localtime(default_event_date()).date()))
+
+
 def default_attendees_deadline():
     return month_before(timezone.localtime(default_event_date()).date())
 
 
-def default_materials_deadline():
+def default_diffusion_deadline():
+    return month_before(timezone.localtime(default_event_date()).date())
+
+
+def default_stand_deadline():
     return timezone.localtime(default_event_date()).date() - datetime.timedelta(days=15)
+
+
+def default_dossier_deadline():
+    return timezone.localtime(default_event_date()).date() - datetime.timedelta(days=15)
+
+
+# Kept for migration 0008 (the field is now `dossier_deadline`).
+default_materials_deadline = default_dossier_deadline
 
 
 def current_edition():
@@ -70,17 +86,23 @@ class EventSettings(models.Model):
         help_text='Una actividad por línea con el formato «HH:MM | Actividad».',
     )
     participation_fee = models.CharField('coste de participación', max_length=120, default='1.500 € + IVA')
-    # Shown to companies and organizers in the private area («Fechas límite», above the tabs).
+    # One per section of the private area, shown in its status bar (Resumen, Stand, Difusión, Dossier,
+    # Personas). If the event date changes they move with it (unless edited in the same save).
+    general_deadline = models.DateField(
+        'fecha límite de datos generales', default=default_general_deadline,
+        help_text='Hasta cuándo deben las empresas completar y confirmar sus datos generales.')
+    stand_deadline = models.DateField(
+        'fecha límite del stand', default=default_stand_deadline,
+        help_text='Hasta cuándo pueden las empresas subir la platabanda del stand.')
+    diffusion_deadline = models.DateField(
+        'fecha límite de difusión', default=default_diffusion_deadline,
+        help_text='Hasta cuándo deben las empresas firmar la autorización de difusión e indicar su web y redes.')
+    dossier_deadline = models.DateField(
+        'fecha límite del dossier', default=default_dossier_deadline,
+        help_text='Hasta cuándo pueden las empresas subir el logotipo, el dossier y el anuncio del catálogo.')
     attendees_deadline = models.DateField(
         'fecha límite de personas asistentes', default=default_attendees_deadline,
-        help_text='Hasta cuándo pueden las empresas registrar las personas que asistirán al evento. '
-                  'Si se cambia la fecha del evento, se mueve con ella (salvo que la cambies a la vez).',
-    )
-    materials_deadline = models.DateField(
-        'fecha límite de dossier y material del stand', default=default_materials_deadline,
-        help_text='Hasta cuándo pueden las empresas subir el dossier, logotipo, anuncio y la platabanda. '
-                  'Si se cambia la fecha del evento, se mueve con ella (salvo que la cambies a la vez).',
-    )
+        help_text='Hasta cuándo pueden las empresas registrar las personas que asistirán al evento.')
 
     class Meta:
         verbose_name = 'configuración del evento'
@@ -89,7 +111,7 @@ class EventSettings(models.Model):
     def __str__(self):
         return self.edition_name
 
-    DEADLINE_FIELDS = ('attendees_deadline', 'materials_deadline')
+    DEADLINE_FIELDS = ('general_deadline', 'stand_deadline', 'diffusion_deadline', 'dossier_deadline', 'attendees_deadline')
 
     def save(self, *args, **kwargs):
         self.pk = 1

@@ -144,7 +144,7 @@ REST_FRAMEWORK = {
 
 
 # Email: SMTP when ESIEM_SMTP_HOST is set, console output otherwise.
-DEFAULT_FROM_EMAIL = os.environ.get('ESIEM_FROM_EMAIL', 'ESIEM <no-reply@esiem.es>')
+DEFAULT_FROM_EMAIL = os.environ.get('ESIEM_FROM_EMAIL', 'ESIEM <esiem-etsi@us.es>')
 # False hides "Enviar automáticamente" in the CRM: organizers send from their own Outlook and register it.
 EMAIL_AUTOMATIC_SENDING = env_bool('ESIEM_EMAIL_AUTOMATIC', True)
 
