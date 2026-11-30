@@ -313,6 +313,20 @@ a.card:hover { box-shadow: 0 4px 12px -2px rgba(15, 23, 42, .1); }
   border-color: var(--esiem-blue);
 }
 .field label { display: block; font-weight: 700; font-size: .8rem; color: #334155; margin-bottom: .3rem; }
+/* Section confirmed by the company (private area): its fields can no longer be changed. */
+.field input:disabled:not([type=checkbox]):not([type=radio]), .field select:disabled, .field textarea:disabled,
+.locked-box {
+  background: #E8EBF0; color: #64748B; border-color: #D5DAE1; border-style: dashed; cursor: not-allowed;
+}
+.locked-box { border-width: 1px; }
+.field input[type=checkbox]:disabled { cursor: not-allowed; }
+/* Status bar of the private area: one step per section. */
+.step-dot {
+  width: 2.25rem; height: 2.25rem; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 800; flex-shrink: 0; border: 2px solid #CBD5E1; color: #64748B; background: #fff;
+}
+.step-dot.is-complete { border-color: var(--esiem-gold); background: var(--esiem-gold); color: var(--esiem-blue); }
+.step-dot.is-confirmed { border-color: #15803D; background: #15803D; color: #fff; }
 /* RadioSelect: each option renders as <div><label><input> text</label></div> */
 .field div > div > label { display: flex; align-items: center; gap: .5rem; font-weight: 400; }
 .field .helptext, .field-help { display: block; font-size: .8rem; color: var(--muted); margin-top: .25rem; }
