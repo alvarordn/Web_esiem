@@ -24,7 +24,7 @@
       --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
   </style>
-  <link rel="stylesheet" href="../static/css/esiem.css?v=1796037114">
+  <link rel="stylesheet" href="../static/css/esiem.css?v=1796121319">
   
 </head>
 <body class="min-h-screen flex flex-col bg-fondo text-slate-800 antialiased">
@@ -47,7 +47,7 @@
         
           <a href="../esiem/" class="nav-item">ESIEM 2027</a>
         
-          <a href="../etsi/" class="nav-item">La Escuela (ETSi)</a>
+          <a href="../etsi/" class="nav-item">La Escuela</a>
         
           <a href="../ediciones/" class="nav-item active" aria-current="page">Ediciones Anteriores</a>
         
@@ -71,8 +71,13 @@
         </div>
         
 
+  <button type="button" data-private-area aria-label="Área privada" class="inline-flex items-center gap-1.5 whitespace-nowrap border-2 border-azul text-azul font-bold px-3 sm:px-3.5 py-1.5 rounded-lg hover:bg-azul hover:text-white transition-colors">
+    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"../></svg>
+    <span class="hidden min-[400px]:inline">Área privada</span>
+  </button>
 
-        <a href="../contacto/" class="whitespace-nowrap grad-red-navy text-white font-bold px-4 py-2 rounded-lg shadow-sm hover:opacity-95 transition-opacity">Contacto</a>
+
+        <a href="../contacto/" class="hidden sm:inline-block whitespace-nowrap grad-red-navy text-white font-bold px-4 py-2 rounded-lg shadow-sm hover:opacity-95 transition-opacity">Contacto</a>
         <button type="button" id="nav-toggle" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Menú" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"../></svg>
         </button>
@@ -95,14 +100,14 @@
           
             <a href="../mesas-redondas/" class="block py-1 pl-4 text-xs text-slate-500">Mesas redondas</a>
           
-            <a href="../expositores/" class="block py-1 pl-4 text-xs text-slate-500">Expositores</a>
-          
         
       
-        <a href="../etsi/" class="block py-1.5 ">La Escuela (ETSi)</a>
+        <a href="../etsi/" class="block py-1.5 ">La Escuela</a>
         
           
-            <a href="../etsi/" class="block py-1 pl-4 text-xs text-slate-500">Sobre la ETSi y Titulaciones</a>
+            <a href="../etsi/" class="block py-1 pl-4 text-xs text-slate-500">Sobre la ETSi</a>
+          
+            <a href="../oferta-academica/" class="block py-1 pl-4 text-xs text-slate-500">Oferta Académica</a>
           
             <a href="../catedras/" class="block py-1 pl-4 text-xs text-slate-500">Cátedras de Empresa (20)</a>
           
@@ -114,6 +119,7 @@
         <a href="../organizadores/" class="block py-1.5 ">Organizadores</a>
         
       
+      <a href="../contacto/" class="block py-1.5 ">Contacto</a>
       <div class="pt-3 mt-2 border-t border-slate-100 flex items-center justify-between">
         <span class="text-xs text-slate-500 font-medium">Síguenos en redes</span>
         <span class="flex items-center gap-2">
@@ -143,30 +149,30 @@
   <div class="absolute inset-0 bg-gradient-to-r from-azul/90 via-[#3a2160]/75 to-rojo/60"></div>
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
     <div class="max-w-3xl">
-      <p class="inline-block px-4 py-1.5 rounded-full border-2 border-white/80 text-xs sm:text-sm font-bold">Histórico ESIEM · Desde 2003</p>
-      <h1 class="mt-5 text-4xl sm:text-6xl logo-esiem-bold leading-[1.05]">Ediciones <span class="text-grad-gold-red pr-2">Anteriores</span></h1>
+      <p class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span>Más de 20 años de historia · Desde 2003</p>
+      <h1 class="mt-6 text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08]">Ediciones anteriores</h1>
       <p class="mt-4 text-base sm:text-lg text-white/90 leading-relaxed">Más de veinte años consolidando el encuentro de referencia entre los estudiantes de la Escuela Técnica Superior de Ingeniería de Sevilla y el tejido industrial nacional e internacional.</p>
     </div>
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-10">
       
         <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5">
-          <p class="text-3xl sm:text-4xl font-extrabold tracking-tight"><span class="text-grad-gold-red">23</span></p>
-          <p class="text-xs sm:text-sm text-white/85 mt-1">Ediciones celebradas con éxito</p>
+          <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">23</p>
+          <p class="text-xs sm:text-sm text-white/85 mt-1">Ediciones anuales</p>
         </div>
       
         <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5">
           <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">+75</p>
-          <p class="text-xs sm:text-sm text-white/85 mt-1">Empresas en la última edición (2026)</p>
+          <p class="text-xs sm:text-sm text-white/85 mt-1">Empresas en ESIEM 2026</p>
         </div>
       
         <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5">
           <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">+4.000</p>
-          <p class="text-xs sm:text-sm text-white/85 mt-1">Estudiantes asistentes por jornada</p>
+          <p class="text-xs sm:text-sm text-white/85 mt-1">Asistentes por jornada</p>
         </div>
       
         <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5">
-          <p class="text-3xl sm:text-4xl font-extrabold tracking-tight"><span class="text-grad-gold-red">+150</span></p>
-          <p class="text-xs sm:text-sm text-white/85 mt-1">Entidades distintas que han participado</p>
+          <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">+150</p>
+          <p class="text-xs sm:text-sm text-white/85 mt-1">Entidades a lo largo de su trayectoria</p>
         </div>
       
     </div>
@@ -284,7 +290,7 @@
     <div>
       <span class="kicker">Fotografías reales</span>
       <h2 class="text-2xl sm:text-3xl text-slate-800 mt-1">Galería de ediciones anteriores</h2>
-      <p class="text-sm text-slate-500 mt-1">Desliza horizontalmente para recorrer los stands, aulas y momentos de networking.</p>
+      <p class="text-sm text-slate-500 mt-1">Desliza horizontalmente para recorrer los stands, las aulas y los momentos de networking.</p>
     </div>
     <div class="flex items-center gap-2 shrink-0">
       <button type="button" data-gallery-scroll="galeria-anteriores" data-step="-1" aria-label="Desplazar a la izquierda" class="w-11 h-11 rounded-full bg-white border border-slate-200 hover:border-slate-300 shadow-sm flex items-center justify-center text-slate-700 font-bold transition-transform hover:scale-105">←</button>
@@ -294,47 +300,35 @@
   <div id="galeria-anteriores" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth snap-x pb-3">
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <button type="button" data-lightbox="../static/img/galeria/esiem2026-stands01.jpg" data-lightbox-group="galeria-anteriores" data-caption="Hall principal de la ETSi" aria-label="Ampliar foto: Hall principal de la ETSi"
+        <button type="button" data-lightbox="../static/img/galeria/esiem2026-stands01.jpg" data-lightbox-group="galeria-anteriores" data-caption="El hall de la ETSi lleno de stands" aria-label="Ampliar foto: El hall de la ETSi lleno de stands"
                 class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
-          <img src="../static/img/galeria/esiem2026-stands01.jpg" alt="Hall principal de la ETSi" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <img src="../static/img/galeria/esiem2026-stands01.jpg" alt="El hall de la ETSi lleno de stands" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
         </button>
-        <figcaption class="p-5">
-          <p class="font-extrabold text-sm text-slate-800">Hall principal de la ETSi</p>
-          <p class="text-xs text-slate-500 mt-1">La zona de stands llena de estudiantes durante ESIEM 2026.</p>
-        </figcaption>
+        <figcaption class="px-5 py-4 font-extrabold text-sm text-slate-800">El hall de la ETSi lleno de stands</figcaption>
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <button type="button" data-lightbox="../static/img/galeria/17.jpg" data-lightbox-group="galeria-anteriores" data-caption="Networking directo con reclutadores" aria-label="Ampliar foto: Networking directo con reclutadores"
+        <button type="button" data-lightbox="../static/img/galeria/17.jpg" data-lightbox-group="galeria-anteriores" data-caption="Conversaciones en el stand de Airbus" aria-label="Ampliar foto: Conversaciones en el stand de Airbus"
                 class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
-          <img src="../static/img/galeria/17.jpg" alt="Networking directo con reclutadores" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <img src="../static/img/galeria/17.jpg" alt="Conversaciones en el stand de Airbus" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
         </button>
-        <figcaption class="p-5">
-          <p class="font-extrabold text-sm text-slate-800">Networking directo con reclutadores</p>
-          <p class="text-xs text-slate-500 mt-1">Conversaciones cara a cara en el stand de Airbus.</p>
-        </figcaption>
+        <figcaption class="px-5 py-4 font-extrabold text-sm text-slate-800">Conversaciones en el stand de Airbus</figcaption>
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <button type="button" data-lightbox="../static/img/galeria/19.jpg" data-lightbox-group="galeria-anteriores" data-caption="Mesas redondas" aria-label="Ampliar foto: Mesas redondas"
+        <button type="button" data-lightbox="../static/img/galeria/19.jpg" data-lightbox-group="galeria-anteriores" data-caption="Mesas redondas temáticas" aria-label="Ampliar foto: Mesas redondas temáticas"
                 class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
-          <img src="../static/img/galeria/19.jpg" alt="Mesas redondas" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <img src="../static/img/galeria/19.jpg" alt="Mesas redondas temáticas" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
         </button>
-        <figcaption class="p-5">
-          <p class="font-extrabold text-sm text-slate-800">Mesas redondas</p>
-          <p class="text-xs text-slate-500 mt-1">Paneles temáticos con responsables técnicos de empresas líderes.</p>
-        </figcaption>
+        <figcaption class="px-5 py-4 font-extrabold text-sm text-slate-800">Mesas redondas temáticas</figcaption>
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <button type="button" data-lightbox="../static/img/galeria/7.jpg" data-lightbox-group="galeria-anteriores" data-caption="Zona de stands corporativos" aria-label="Ampliar foto: Zona de stands corporativos"
+        <button type="button" data-lightbox="../static/img/galeria/7.jpg" data-lightbox-group="galeria-anteriores" data-caption="Estudiantes recorriendo la zona de stands" aria-label="Ampliar foto: Estudiantes recorriendo la zona de stands"
                 class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
-          <img src="../static/img/galeria/7.jpg" alt="Zona de stands corporativos" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <img src="../static/img/galeria/7.jpg" alt="Estudiantes recorriendo la zona de stands" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
         </button>
-        <figcaption class="p-5">
-          <p class="font-extrabold text-sm text-slate-800">Zona de stands corporativos</p>
-          <p class="text-xs text-slate-500 mt-1">Estudiantes conociendo programas de prácticas y primer empleo.</p>
-        </figcaption>
+        <figcaption class="px-5 py-4 font-extrabold text-sm text-slate-800">Estudiantes recorriendo la zona de stands</figcaption>
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
@@ -342,10 +336,7 @@
                 class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
           <img src="../static/img/galeria/27.jpg" alt="Aulas llenas durante las ponencias" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
         </button>
-        <figcaption class="p-5">
-          <p class="font-extrabold text-sm text-slate-800">Aulas llenas durante las ponencias</p>
-          <p class="text-xs text-slate-500 mt-1">Gran acogida de alumnos de grado y máster en las sesiones sectoriales.</p>
-        </figcaption>
+        <figcaption class="px-5 py-4 font-extrabold text-sm text-slate-800">Aulas llenas durante las ponencias</figcaption>
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
@@ -353,65 +344,63 @@
                 class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
           <img src="../static/img/galeria/22.jpg" alt="Presentaciones de empresa" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
         </button>
-        <figcaption class="p-5">
-          <p class="font-extrabold text-sm text-slate-800">Presentaciones de empresa</p>
-          <p class="text-xs text-slate-500 mt-1">Exposición de proyectos tecnológicos e innovación industrial.</p>
-        </figcaption>
+        <figcaption class="px-5 py-4 font-extrabold text-sm text-slate-800">Presentaciones de empresa</figcaption>
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <button type="button" data-lightbox="../static/img/galeria/13.jpg" data-lightbox-group="galeria-anteriores" data-caption="Energía y transición" aria-label="Ampliar foto: Energía y transición"
+        <button type="button" data-lightbox="../static/img/galeria/13.jpg" data-lightbox-group="galeria-anteriores" data-caption="El equipo de Cox con los estudiantes" aria-label="Ampliar foto: El equipo de Cox con los estudiantes"
                 class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
-          <img src="../static/img/galeria/13.jpg" alt="Energía y transición" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <img src="../static/img/galeria/13.jpg" alt="El equipo de Cox con los estudiantes" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
         </button>
-        <figcaption class="p-5">
-          <p class="font-extrabold text-sm text-slate-800">Energía y transición</p>
-          <p class="text-xs text-slate-500 mt-1">El equipo de Cox atendiendo a estudiantes en su stand.</p>
-        </figcaption>
+        <figcaption class="px-5 py-4 font-extrabold text-sm text-slate-800">El equipo de Cox con los estudiantes</figcaption>
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <button type="button" data-lightbox="../static/img/galeria/esiem2026-interaccion03.jpg" data-lightbox-group="galeria-anteriores" data-caption="Asesoramiento personalizado" aria-label="Ampliar foto: Asesoramiento personalizado"
+        <button type="button" data-lightbox="../static/img/galeria/esiem2026-interaccion03.jpg" data-lightbox-group="galeria-anteriores" data-caption="Dudas resueltas cara a cara" aria-label="Ampliar foto: Dudas resueltas cara a cara"
                 class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
-          <img src="../static/img/galeria/esiem2026-interaccion03.jpg" alt="Asesoramiento personalizado" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <img src="../static/img/galeria/esiem2026-interaccion03.jpg" alt="Dudas resueltas cara a cara" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
         </button>
-        <figcaption class="p-5">
-          <p class="font-extrabold text-sm text-slate-800">Asesoramiento personalizado</p>
-          <p class="text-xs text-slate-500 mt-1">Resolviendo dudas sobre procesos de selección.</p>
-        </figcaption>
+        <figcaption class="px-5 py-4 font-extrabold text-sm text-slate-800">Dudas resueltas cara a cara</figcaption>
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <button type="button" data-lightbox="../static/img/galeria/18.jpg" data-lightbox-group="galeria-anteriores" data-caption="Industria y climatización" aria-label="Ampliar foto: Industria y climatización"
+        <button type="button" data-lightbox="../static/img/galeria/18.jpg" data-lightbox-group="galeria-anteriores" data-caption="De visita en el stand de Carrier" aria-label="Ampliar foto: De visita en el stand de Carrier"
                 class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
-          <img src="../static/img/galeria/18.jpg" alt="Industria y climatización" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <img src="../static/img/galeria/18.jpg" alt="De visita en el stand de Carrier" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
         </button>
-        <figcaption class="p-5">
-          <p class="font-extrabold text-sm text-slate-800">Industria y climatización</p>
-          <p class="text-xs text-slate-500 mt-1">Estudiantes en el stand de Carrier.</p>
-        </figcaption>
+        <figcaption class="px-5 py-4 font-extrabold text-sm text-slate-800">De visita en el stand de Carrier</figcaption>
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <button type="button" data-lightbox="../static/img/galeria/12.jpg" data-lightbox-group="galeria-anteriores" data-caption="Talento para diseñar el futuro" aria-label="Ampliar foto: Talento para diseñar el futuro"
+        <button type="button" data-lightbox="../static/img/galeria/12.jpg" data-lightbox-group="galeria-anteriores" data-caption="Proyectos de ingeniería en el stand de Sener" aria-label="Ampliar foto: Proyectos de ingeniería en el stand de Sener"
                 class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
-          <img src="../static/img/galeria/12.jpg" alt="Talento para diseñar el futuro" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <img src="../static/img/galeria/12.jpg" alt="Proyectos de ingeniería en el stand de Sener" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
         </button>
-        <figcaption class="p-5">
-          <p class="font-extrabold text-sm text-slate-800">Talento para diseñar el futuro</p>
-          <p class="text-xs text-slate-500 mt-1">Entrega de currículums en el stand de Sener.</p>
-        </figcaption>
+        <figcaption class="px-5 py-4 font-extrabold text-sm text-slate-800">Proyectos de ingeniería en el stand de Sener</figcaption>
       </figure>
     
       <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
-        <button type="button" data-lightbox="../static/img/galeria/esiem2026-voluntarios03.jpg" data-lightbox-group="galeria-anteriores" data-caption="El equipo de ESIEM 2026" aria-label="Ampliar foto: El equipo de ESIEM 2026"
+        <button type="button" data-lightbox="../static/img/galeria/esiem2026-interaccion04.jpg" data-lightbox-group="galeria-anteriores" data-caption="Primer contacto con la empresa" aria-label="Ampliar foto: Primer contacto con la empresa"
                 class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
-          <img src="../static/img/galeria/esiem2026-voluntarios03.jpg" alt="El equipo de ESIEM 2026" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <img src="../static/img/galeria/esiem2026-interaccion04.jpg" alt="Primer contacto con la empresa" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
         </button>
-        <figcaption class="p-5">
-          <p class="font-extrabold text-sm text-slate-800">El equipo de ESIEM 2026</p>
-          <p class="text-xs text-slate-500 mt-1">Alumnos voluntarios que hacen posible la jornada.</p>
-        </figcaption>
+        <figcaption class="px-5 py-4 font-extrabold text-sm text-slate-800">Primer contacto con la empresa</figcaption>
+      </figure>
+    
+      <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
+        <button type="button" data-lightbox="../static/img/galeria/15.jpg" data-lightbox-group="galeria-anteriores" data-caption="Networking entre stands" aria-label="Ampliar foto: Networking entre stands"
+                class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
+          <img src="../static/img/galeria/15.jpg" alt="Networking entre stands" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </button>
+        <figcaption class="px-5 py-4 font-extrabold text-sm text-slate-800">Networking entre stands</figcaption>
+      </figure>
+    
+      <figure class="snap-start min-w-[280px] sm:min-w-[350px] max-w-[350px] bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm shrink-0 group">
+        <button type="button" data-lightbox="../static/img/galeria/esiem2026-voluntarios03.jpg" data-lightbox-group="galeria-anteriores" data-caption="El equipo de alumnos colaboradores" aria-label="Ampliar foto: El equipo de alumnos colaboradores"
+                class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
+          <img src="../static/img/galeria/esiem2026-voluntarios03.jpg" alt="El equipo de alumnos colaboradores" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </button>
+        <figcaption class="px-5 py-4 font-extrabold text-sm text-slate-800">El equipo de alumnos colaboradores</figcaption>
       </figure>
     
   </div>
@@ -576,7 +565,6 @@
 
   
   <section class="grad-red-navy rounded-3xl p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl relative overflow-hidden">
-    <div class="wave-lines absolute inset-0 pointer-events-none"></div>
     <div class="relative">
       <h2 class="text-2xl sm:text-3xl">¿Quieres formar parte de <span class="text-grad-gold-red">ESIEM 2027</span>?</h2>
       <p class="text-white/85 mt-2 max-w-2xl">Reserva el espacio de tu empresa para el próximo 11 de marzo de 2027 o consulta todas las novedades de la XXIV edición.</p>
@@ -590,69 +578,78 @@
 </main>
 
   
+  
   <footer class="grad-red-navy text-white mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 text-xs">
-      <div class="space-y-4">
-        <div class="flex items-center gap-3">
-          <img src="../static/img/esiem-logo.png" alt="" class="w-9 h-9 object-contain">
-          <span class="text-2xl logo-esiem-bold tracking-tight">ESIEM 2027</span>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-start lg:justify-between gap-8 text-xs">
+        <div class="space-y-4 shrink-0">
+          <div>
+            <span class="text-2xl logo-esiem-bold tracking-tight block">ESIEM</span>
+            <p class="text-white/80 mt-1">Encuentro Sobre Ingeniería y Empleo</p>
+            <p class="text-white/80">ETSi, Universidad de Sevilla</p>
+          </div>
+          <div class="pt-2">
+            <p class="font-bold text-white mb-2.5">Síguenos</p>
+            <div class="space-y-2 text-white/90">
+              
+                <a href="https://www.linkedin.com/company/esiem/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 hover:text-white group">
+                  <span aria-hidden="true" class="block w-4 h-4 shrink-0 bg-white/90 group-hover:bg-oro transition-colors"
+                        style="-webkit-mask: url('../static/img/redes/linkedin.svg') center / contain no-repeat; mask: url('../static/img/redes/linkedin.svg') center / contain no-repeat;"></span>
+                  <span class="group-hover:underline">LinkedIn</span>
+                </a>
+              
+                <a href="https://www.instagram.com/esiem_etsi/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 hover:text-white group">
+                  <span aria-hidden="true" class="block w-4 h-4 shrink-0 bg-white/90 group-hover:bg-oro transition-colors"
+                        style="-webkit-mask: url('../static/img/redes/instagram.svg') center / contain no-repeat; mask: url('../static/img/redes/instagram.svg') center / contain no-repeat;"></span>
+                  <span class="group-hover:underline">Instagram</span>
+                </a>
+              
+            </div>
+          </div>
         </div>
-        <p class="text-white/80 leading-relaxed">Encuentro Sobre Ingeniería y Empleo de la Escuela Técnica Superior de Ingeniería de Sevilla. XXIV Edición · 11 de marzo de 2027.</p>
-        <div class="flex items-center gap-2 pt-1">
-          
-            <a href="https://www.linkedin.com/company/esiem/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors group">
-              <span aria-hidden="true" class="block w-4 h-4 bg-white group-hover:bg-oro transition-colors"
-                    style="-webkit-mask: url('../static/img/redes/linkedin.svg') center / contain no-repeat; mask: url('../static/img/redes/linkedin.svg') center / contain no-repeat;"></span>
-            </a>
-          
-            <a href="https://www.instagram.com/esiem_etsi/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors group">
-              <span aria-hidden="true" class="block w-4 h-4 bg-white group-hover:bg-oro transition-colors"
-                    style="-webkit-mask: url('../static/img/redes/instagram.svg') center / contain no-repeat; mask: url('../static/img/redes/instagram.svg') center / contain no-repeat;"></span>
-            </a>
-          
+
+        <div class="space-y-2.5 shrink-0">
+          <h4 class="font-bold text-white text-sm">El encuentro</h4>
+          <ul class="space-y-1.5 text-white/85">
+            <li><a href="../esiem/" class="hover:text-white hover:underline">ESIEM 2027</a></li>
+            <li><a href="../empresas/" class="hover:text-white hover:underline">Empresas participantes</a></li>
+            <li><a href="../mesas-redondas/" class="hover:text-white hover:underline">Mesas redondas</a></li>
+            <li><a href="../catedras/" class="hover:text-white hover:underline">Cátedras de empresa</a></li>
+            <li><a href="../ediciones/" class="hover:text-white hover:underline">Ediciones anteriores</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-2.5 shrink-0">
+          <h4 class="font-bold text-white text-sm">Organizadores</h4>
+          <ul class="space-y-1.5 text-white/85">
+            
+              <li><a href="https://www.etsi.us.es" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">ETSi · Universidad de Sevilla</a></li>
+            
+              <li><a href="https://sevilla.euroavia.eu" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">EUROAVIA Sevilla</a></li>
+            
+              <li><a href="https://www.estiemlgseville.org" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">ESTIEM Local Group Seville</a></li>
+            
+              <li><a href="https://vantusteam.com" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">VANTUS AeroTeam</a></li>
+            
+          </ul>
+        </div>
+
+        <div class="space-y-2.5 shrink-0">
+          <h4 class="font-bold text-white text-sm">Ubicación y contacto</h4>
+          <p class="text-white/85 leading-relaxed">Camino de los Descubrimientos, s/n<br>Isla de la Cartuja · 41092 Sevilla</p>
+          <p class="text-white/85 pt-1 leading-relaxed">
+            
+              Email: <a href="mailto:esiem-etsi@us.es" class="underline font-semibold break-all">esiem-etsi@us.es</a><br>
+            
+              Dirección: <a href="mailto:direccion-esiem-etsi@us.es" class="underline font-semibold break-all">direccion-esiem-etsi@us.es</a>
+            
+          </p>
         </div>
       </div>
 
-      <div>
-        <h4 class="font-bold text-white text-sm mb-3">Navegación</h4>
-        <ul class="space-y-1.5 text-white/85">
-          <li><a href="../" class="hover:text-white hover:underline">Inicio</a></li><li><a href="../esiem/" class="hover:text-white hover:underline">ESIEM 2027</a></li><li><a href="../etsi/" class="hover:text-white hover:underline">La Escuela (ETSi)</a></li><li><a href="../ediciones/" class="hover:text-white hover:underline">Ediciones Anteriores</a></li><li><a href="../organizadores/" class="hover:text-white hover:underline">Organizadores</a></li>
-          <li><a href="../contacto/" class="hover:text-white hover:underline">Contacto</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="font-bold text-white text-sm mb-3">Organizadores</h4>
-        <ul class="space-y-1.5 text-white/85">
-          
-            <li><a href="https://www.etsi.us.es" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">ETSi · Universidad de Sevilla</a></li>
-          
-            <li><a href="https://sevilla.euroavia.eu" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">EUROAVIA Sevilla</a></li>
-          
-            <li><a href="https://www.estiemlgseville.org" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">ESTIEM Local Group Seville</a></li>
-          
-            <li><a href="https://vantusteam.com" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">VANTUS AeroTeam</a></li>
-          
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="font-bold text-white text-sm mb-3">Ubicación y contacto</h4>
-        <p class="text-white/85 leading-relaxed">Camino de los Descubrimientos, s/n<br>Isla de la Cartuja · 41092 Sevilla<br></p>
-        <p class="text-white/85 pt-3 leading-relaxed">
-          
-            Email: <a href="mailto:esiem-etsi@us.es" class="underline font-semibold break-all">esiem-etsi@us.es</a><br>
-          
-            Dirección: <a href="mailto:direccion-esiem-etsi@us.es" class="underline font-semibold break-all">direccion-esiem-etsi@us.es</a>
-          
-        </p>
-      </div>
-    </div>
-
-    <div class="border-t border-white/20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row gap-3 items-center justify-between text-[11px] text-white/80">
-        <p>© 2027 ESIEM · Encuentro Sobre Ingeniería y Empleo · Escuela Técnica Superior de Ingeniería (Universidad de Sevilla).</p>
-        <p class="flex flex-wrap gap-x-4 gap-y-1">
+      <div class="border-t border-white/20 mt-10 pt-6 flex flex-col md:flex-row gap-3 items-center justify-between text-[11px] text-white/80">
+        <p class="text-center md:text-left">© 2027 ESIEM · Encuentro Sobre Ingeniería y Empleo · Escuela Técnica Superior de Ingeniería (Universidad de Sevilla).</p>
+        <p class="flex flex-wrap justify-center gap-x-4 gap-y-1">
           <a href="../legal/aviso-legal/" class="hover:text-white hover:underline">Aviso legal</a>
           <a href="../legal/privacidad/" class="hover:text-white hover:underline">Privacidad</a>
           <a href="../legal/cookies/" class="hover:text-white hover:underline">Cookies</a>
@@ -661,6 +658,19 @@
       </div>
     </div>
   </footer>
+  
+
+  
+  
+  <dialog id="private-area-dialog" class="modal">
+    <div class="bg-white rounded-3xl max-w-md mx-auto p-7 sm:p-8 shadow-2xl relative text-left">
+      <form method="dialog"><button class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold" aria-label="Cerrar">✕</button></form>
+      <span class="grad-red-navy text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Portal del expositor · ESIEM 2027</span>
+      <h2 class="text-2xl font-extrabold text-slate-800 mt-3">Área privada</h2>
+      <p class="text-sm text-slate-600 mt-2 leading-relaxed">Acceso para las empresas expositoras (datos de participación, stand, difusión, catálogo y asistentes) y para el equipo organizador, con el usuario y la contraseña que se envían al aceptar la participación.</p>
+      <p class="text-xs text-slate-500 mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200">Esta es una vista previa estática de la web: el acceso estará disponible en la versión publicada.</p>
+    </div>
+  </dialog>
   
 
   <div id="cookie-banner" class="fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-200 shadow-lg" hidden>
@@ -677,6 +687,10 @@
       toggle.addEventListener('click', function () {
         var open = menu.classList.toggle('hidden') === false;
         toggle.setAttribute('aria-expanded', String(open));
+      });
+      var privateArea = document.getElementById('private-area-dialog');
+      document.querySelectorAll('[data-private-area]').forEach(function (button) {
+        button.addEventListener('click', function () { privateArea.showModal(); });
       });
       var banner = document.getElementById('cookie-banner');
       var seen = false;
