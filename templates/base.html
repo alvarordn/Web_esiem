@@ -57,7 +57,7 @@
           {% endfor %}
         </div>
         {% include 'includes/header_account.html' %}
-        <a href="{% url 'core:contact' %}" class="whitespace-nowrap grad-red-navy text-white font-bold px-4 py-2 rounded-lg shadow-sm hover:opacity-95 transition-opacity{% if contact_active %} ring-2 ring-oro ring-offset-2{% endif %}"{% if contact_active %} aria-current="page"{% endif %}>Contacto</a>
+        <a href="{% url 'core:contact' %}" class="hidden sm:inline-block whitespace-nowrap grad-red-navy text-white font-bold px-4 py-2 rounded-lg shadow-sm hover:opacity-95 transition-opacity{% if contact_active %} ring-2 ring-oro ring-offset-2{% endif %}"{% if contact_active %} aria-current="page"{% endif %}>Contacto</a>
         <button type="button" id="nav-toggle" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Menú" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
@@ -73,6 +73,7 @@
           {% endfor %}
         {% endif %}
       {% endfor %}
+      <a href="{% url 'core:contact' %}" class="block py-1.5 {% if contact_active %}text-rojo font-bold{% endif %}">Contacto</a>
       <div class="pt-3 mt-2 border-t border-slate-100 flex items-center justify-between">
         <span class="text-xs text-slate-500 font-medium">Síguenos en redes</span>
         <span class="flex items-center gap-2">
@@ -106,56 +107,64 @@
   <main class="flex-1">{% block content %}{% endblock %}</main>
 
   {% block footer %}
+  {# Footer of the aesthetic mockup; the legal links sit at the bottom with the copyright. #}
   <footer class="grad-red-navy text-white mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 text-xs">
-      <div class="space-y-4">
-        <div class="flex items-center gap-3">
-          <img src="{% static 'img/esiem-logo.png' %}" alt="" class="w-9 h-9 object-contain">
-          <span class="text-2xl logo-esiem-bold tracking-tight">{{ event.edition_name }}</span>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-start lg:justify-between gap-8 text-xs">
+        <div class="space-y-4 shrink-0">
+          <div>
+            <span class="text-2xl logo-esiem-bold tracking-tight block">ESIEM</span>
+            <p class="text-white/80 mt-1">Encuentro Sobre Ingeniería y Empleo</p>
+            <p class="text-white/80">ETSi, Universidad de Sevilla</p>
+          </div>
+          <div class="pt-2">
+            <p class="font-bold text-white mb-2.5">Síguenos</p>
+            <div class="space-y-2 text-white/90">
+              {% for social in social_links %}
+                <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 hover:text-white group">
+                  <span aria-hidden="true" class="block w-4 h-4 shrink-0 bg-white/90 group-hover:bg-oro transition-colors"
+                        style="-webkit-mask: url('{% static social.icon %}') center / contain no-repeat; mask: url('{% static social.icon %}') center / contain no-repeat;"></span>
+                  <span class="group-hover:underline">{{ social.name }}</span>
+                </a>
+              {% endfor %}
+            </div>
+          </div>
         </div>
-        <p class="text-white/80 leading-relaxed">Encuentro Sobre Ingeniería y Empleo de la Escuela Técnica Superior de Ingeniería de Sevilla. {{ event.edition_roman }} Edición{% if event.event_date %} · {{ event.event_date|date:"j \d\e F \d\e Y" }}{% endif %}.</p>
-        <div class="flex items-center gap-2 pt-1">
-          {% for social in social_links %}
-            <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social.name }}" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors group">
-              <span aria-hidden="true" class="block w-4 h-4 bg-white group-hover:bg-oro transition-colors"
-                    style="-webkit-mask: url('{% static social.icon %}') center / contain no-repeat; mask: url('{% static social.icon %}') center / contain no-repeat;"></span>
-            </a>
-          {% endfor %}
+
+        <div class="space-y-2.5 shrink-0">
+          <h4 class="font-bold text-white text-sm">El encuentro</h4>
+          <ul class="space-y-1.5 text-white/85">
+            <li><a href="{% url 'core:event' %}" class="hover:text-white hover:underline">{{ event.edition_name }}</a></li>
+            <li><a href="{% url 'core:directory' %}" class="hover:text-white hover:underline">Empresas participantes</a></li>
+            <li><a href="{% url 'core:round_tables' %}" class="hover:text-white hover:underline">Mesas redondas</a></li>
+            <li><a href="{% url 'core:chairs' %}" class="hover:text-white hover:underline">Cátedras de empresa</a></li>
+            <li><a href="{% url 'core:past_editions' %}" class="hover:text-white hover:underline">Ediciones anteriores</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-2.5 shrink-0">
+          <h4 class="font-bold text-white text-sm">Organizadores</h4>
+          <ul class="space-y-1.5 text-white/85">
+            {% for org in footer_organizers %}
+              <li><a href="{{ org.url }}" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">{{ org.name }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="space-y-2.5 shrink-0">
+          <h4 class="font-bold text-white text-sm">Ubicación y contacto</h4>
+          <p class="text-white/85 leading-relaxed">{% for line in address_lines %}{{ line }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</p>
+          <p class="text-white/85 pt-1 leading-relaxed">
+            {% for c in contact_emails %}
+              {{ c.label }}: <a href="mailto:{{ c.email }}" class="underline font-semibold break-all">{{ c.email }}</a>{% if not forloop.last %}<br>{% endif %}
+            {% endfor %}
+          </p>
         </div>
       </div>
 
-      <div>
-        <h4 class="font-bold text-white text-sm mb-3">Navegación</h4>
-        <ul class="space-y-1.5 text-white/85">
-          {% for group in nav_groups %}<li><a href="{{ group.url }}" class="hover:text-white hover:underline">{{ group.label }}</a></li>{% endfor %}
-          <li><a href="{% url 'core:contact' %}" class="hover:text-white hover:underline">Contacto</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="font-bold text-white text-sm mb-3">Organizadores</h4>
-        <ul class="space-y-1.5 text-white/85">
-          {% for org in footer_organizers %}
-            <li><a href="{{ org.url }}" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">{{ org.name }}</a></li>
-          {% endfor %}
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="font-bold text-white text-sm mb-3">Ubicación y contacto</h4>
-        <p class="text-white/85 leading-relaxed">{% for line in address_lines %}{{ line }}<br>{% endfor %}</p>
-        <p class="text-white/85 pt-3 leading-relaxed">
-          {% for c in contact_emails %}
-            {{ c.label }}: <a href="mailto:{{ c.email }}" class="underline font-semibold break-all">{{ c.email }}</a>{% if not forloop.last %}<br>{% endif %}
-          {% endfor %}
-        </p>
-      </div>
-    </div>
-
-    <div class="border-t border-white/20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row gap-3 items-center justify-between text-[11px] text-white/80">
-        <p>© {{ event.year }} ESIEM · Encuentro Sobre Ingeniería y Empleo · Escuela Técnica Superior de Ingeniería (Universidad de Sevilla).</p>
-        <p class="flex flex-wrap gap-x-4 gap-y-1">
+      <div class="border-t border-white/20 mt-10 pt-6 flex flex-col md:flex-row gap-3 items-center justify-between text-[11px] text-white/80">
+        <p class="text-center md:text-left">© {{ event.year }} ESIEM · Encuentro Sobre Ingeniería y Empleo · Escuela Técnica Superior de Ingeniería (Universidad de Sevilla).</p>
+        <p class="flex flex-wrap justify-center gap-x-4 gap-y-1">
           <a href="{% url 'core:legal' 'aviso-legal' %}" class="hover:text-white hover:underline">Aviso legal</a>
           <a href="{% url 'core:legal' 'privacidad' %}" class="hover:text-white hover:underline">Privacidad</a>
           <a href="{% url 'core:legal' 'cookies' %}" class="hover:text-white hover:underline">Cookies</a>
@@ -165,6 +174,19 @@
     </div>
   </footer>
   {% endblock %}
+
+  {% if static_export %}
+  {# Static preview: no server behind the «Área privada» button, so it explains what the private area is. #}
+  <dialog id="private-area-dialog" class="modal">
+    <div class="bg-white rounded-3xl max-w-md mx-auto p-7 sm:p-8 shadow-2xl relative text-left">
+      <form method="dialog"><button class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold" aria-label="Cerrar">✕</button></form>
+      <span class="grad-red-navy text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Portal del expositor · {{ event.edition_name }}</span>
+      <h2 class="text-2xl font-extrabold text-slate-800 mt-3">Área privada</h2>
+      <p class="text-sm text-slate-600 mt-2 leading-relaxed">Acceso para las empresas expositoras (datos de participación, stand, difusión, catálogo y asistentes) y para el equipo organizador, con el usuario y la contraseña que se envían al aceptar la participación.</p>
+      <p class="text-xs text-slate-500 mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200">Esta es una vista previa estática de la web: el acceso estará disponible en la versión publicada.</p>
+    </div>
+  </dialog>
+  {% endif %}
 
   <div id="cookie-banner" class="fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-200 shadow-lg" hidden>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row gap-3 sm:items-center justify-between text-sm text-slate-600">
@@ -180,6 +202,10 @@
       toggle.addEventListener('click', function () {
         var open = menu.classList.toggle('hidden') === false;
         toggle.setAttribute('aria-expanded', String(open));
+      });
+      var privateArea = document.getElementById('private-area-dialog');
+      document.querySelectorAll('[data-private-area]').forEach(function (button) {
+        button.addEventListener('click', function () { privateArea.showModal(); });
       });
       var banner = document.getElementById('cookie-banner');
       var seen = false;

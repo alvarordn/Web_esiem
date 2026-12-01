@@ -1,11 +1,30 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}La Escuela (ETSi){% endblock %}
+{% block title %}Sobre la ETSi{% endblock %}
 
 {% block content %}
-{% include 'core/includes/page_hero.html' with image='img/fig_etsi.jpg' before='La Escuela ' highlight='(ETSi)' subtitle='Más de 50 años formando ingenieros de referencia en docencia, investigación y transferencia tecnológica al servicio de la industria.' pill='Universidad de Sevilla' %}
+{% include 'core/includes/page_hero.html' with image='img/fig_etsi.jpg' before='Escuela Técnica Superior de Ingeniería de Sevilla' subtitle='Más de 50 años formando ingenieros de referencia en docencia, investigación y transferencia tecnológica al servicio de la industria.' pill='Universidad de Sevilla' %}
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+  {# Introduction + building photo #}
+  <section class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <div class="lg:col-span-6 space-y-4">
+      <span class="kicker">La Escuela</span>
+      <h2 class="section-title">Sobre la ETSi</h2>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">La <strong class="text-slate-800">Escuela Técnica Superior de Ingeniería</strong> es el centro de la Universidad de Sevilla dedicado al estudio, la docencia y la investigación en el ámbito de la ingeniería. Desde su sede en la Isla de la Cartuja forma a casi 6.000 estudiantes en ingeniería aeroespacial, civil, industrial, química, de telecomunicación, de la energía, de organización y de robótica.</p>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Su estrecha relación con la industria, a través de cátedras de empresa, prácticas y proyectos de investigación, la convierte en el lugar natural para que estudiantes y empresas se encuentren en ESIEM.</p>
+    </div>
+    <div class="lg:col-span-6">
+      {% if building_photo %}
+        <img src="{% static building_photo %}" alt="Edificio de la Escuela Técnica Superior de Ingeniería de Sevilla" class="w-full aspect-[16/10] object-cover rounded-3xl shadow-xl shadow-slate-300/60">
+      {% else %}
+        <div class="card w-full aspect-[16/10] flex items-center justify-center p-10">
+          <img src="{% static 'img/etsi.jpg' %}" alt="Escuela Técnica Superior de Ingeniería de Sevilla" class="max-h-32 w-auto object-contain">
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
   {# Figures #}
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
     {% for value, label in figures %}
@@ -14,63 +33,6 @@
         <p class="text-xs font-medium text-slate-500 mt-1">{{ label }}</p>
       </div>
     {% endfor %}
-  </div>
-
-  {# Academic offer #}
-  <div>
-    <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
-      <div>
-        <span class="kicker">Estudios y titulaciones</span>
-        <h2 class="section-title mt-1">Oferta académica</h2>
-      </div>
-      <a href="{{ studies_url }}" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-grad-red-navy hover:underline">Planes de estudio en etsi.us.es ↗</a>
-    </div>
-    <div class="grid lg:grid-cols-3 gap-8 items-start">
-      <article class="card p-7">
-        <span class="grad-red-navy text-xs font-bold px-2.5 py-1 rounded-lg">{{ pars|length }} Programas PARS</span>
-        <h3 class="text-xl text-slate-800 mt-4 mb-1">Ingenierías Superiores (Grado + Máster)</h3>
-        <a href="{{ pars_url }}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-grad-red-navy hover:underline">¿Qué es un PARS? ↗</a>
-        <ul class="mt-4 space-y-4 text-sm">
-          {% for p in pars %}
-            <li>
-              <p class="font-bold text-slate-800">{{ p.area }}</p>
-              <p class="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs">
-                <a href="{{ p.degree.1 }}" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-rojo hover:underline" title="{{ p.degree.0 }}">Grado ↗</a>
-                <a href="{{ p.master.1 }}" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-rojo hover:underline" title="{{ p.master.0 }}">Máster habilitante ↗</a>
-              </p>
-            </li>
-          {% endfor %}
-        </ul>
-      </article>
-
-      <article class="card p-7">
-        <span class="grad-red-gold text-xs font-bold px-2.5 py-1 rounded-lg">Andalucía Tech</span>
-        <h3 class="text-xl text-slate-800 mt-4 mb-3">Titulaciones de Grado Especializadas</h3>
-        <ul class="space-y-2.5 text-sm">
-          {% for name, url in degrees %}
-            <li class="flex gap-2.5"><span aria-hidden="true" class="mt-2 w-1.5 h-1.5 rounded-full grad-gold-red shrink-0"></span><a href="{{ url }}" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-rojo hover:underline">{{ name }}</a></li>
-          {% endfor %}
-        </ul>
-        <p class="text-xs text-slate-500 mt-5 pt-4 border-t border-slate-100">Impartidas dentro del Campus de Excelencia Internacional Andalucía Tech.</p>
-      </article>
-
-      <article class="card p-7">
-        <span class="bg-rojo/10 text-rojo text-xs font-bold px-2.5 py-1 rounded-lg">Posgrado</span>
-        <h3 class="text-xl text-slate-800 mt-4 mb-3">Másteres Universitarios</h3>
-        <ul class="space-y-2 text-sm">
-          {% for name, url in masters %}
-            <li class="flex gap-2.5"><span aria-hidden="true" class="mt-2 w-1.5 h-1.5 rounded-full grad-gold-red shrink-0"></span><a href="{{ url }}" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-rojo hover:underline">{{ name|cut:"Máster Universitario en " }}</a></li>
-          {% endfor %}
-        </ul>
-        <details class="mt-5 pt-4 border-t border-slate-100 text-sm group">
-          <summary class="cursor-pointer text-xs font-bold text-slate-700 hover:text-rojo">Dobles másteres y doctorado</summary>
-          <ul class="mt-3 space-y-2">
-            {% for name, url in double_masters %}<li><a href="{{ url }}" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-rojo hover:underline">{{ name }}</a></li>{% endfor %}
-            {% for name, url in doctorates %}<li><a href="{{ url }}" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-rojo hover:underline">{{ name }}</a></li>{% endfor %}
-          </ul>
-        </details>
-      </article>
-    </div>
   </div>
 
   <div class="card p-8 flex flex-col sm:flex-row items-center justify-between gap-6">

@@ -9,7 +9,7 @@ from .models import ContactMessage, StudentVolunteer
 class PublicPagesTests(TestCase):
     def test_public_pages_render(self):
         for name in ('core:home', 'core:event', 'core:letter', 'core:directory', 'core:round_tables', 'core:exhibitors',
-                     'core:etsi', 'core:chairs', 'core:past_editions', 'core:organizers', 'core:contact', 'core:volunteers',
+                     'core:etsi', 'core:studies', 'core:chairs', 'core:past_editions', 'core:organizers', 'core:contact', 'core:volunteers',
                      'accounts:register', 'accounts:login'):
             with self.subTest(name=name):
                 self.assertEqual(self.client.get(reverse(name)).status_code, 200)
@@ -17,13 +17,29 @@ class PublicPagesTests(TestCase):
 
     def test_header_sections_and_tabs(self):
         response = self.client.get(reverse('core:letter'))
-        for label in ('La Escuela (ETSi)', 'Ediciones Anteriores', 'Organizadores', 'Contacto'):
+        for label in ('>La Escuela<', 'Ediciones Anteriores', 'Organizadores', 'Contacto'):
             self.assertContains(response, label)
-        # Sub-tabs of the edition section, with the current page marked.
+        self.assertNotContains(response, 'La Escuela (ETSi)')
+        # Sub-tabs of the edition section, with the current page marked; exhibitors info hangs from «Contacto».
         self.assertContains(response, 'Mesas redondas')
-        self.assertContains(response, f'href="{reverse("core:exhibitors")}" class="subnav-item"')
-        self.assertContains(response, f'href="{reverse("accounts:login")}" class="hidden sm:inline-flex')
+        self.assertNotContains(response, f'href="{reverse("core:exhibitors")}" class="subnav-item"')
+        self.assertContains(response, f'href="{reverse("accounts:login")}" aria-label="Área privada"')
         self.assertContains(response, f'href="{reverse("core:letter")}" class="subnav-item active"')
+        response = self.client.get(reverse('core:studies'))
+        for label in ('Sobre la ETSi', 'Oferta Académica', 'Cátedras de Empresa'):
+            self.assertContains(response, label)
+        self.assertContains(response, 'Escuela Técnica Superior de Ingeniería de Sevilla</h1>')
+
+    def test_event_page_notice_and_programme_descriptions(self):
+        from .models import EventSettings
+        event = EventSettings.load()
+        event.programme = '09:30 | Apertura | Recepción de empresas\n10:45 | Mesa redonda A'
+        event.save()
+        response = self.client.get(reverse('core:event'))
+        self.assertContains(response, 'quedará suspendida la docencia ordinaria para los cursos de 3º y 4º')
+        self.assertContains(response, 'Recepción de empresas')
+        self.assertContains(response, 'Temáticas y empresas participantes por confirmar.')
+        self.assertEqual(event.programme_items, [('09:30', 'Apertura'), ('10:45', 'Mesa redonda A')])
 
     def test_event_page_shows_programme(self):
         response = self.client.get(reverse('core:event'))

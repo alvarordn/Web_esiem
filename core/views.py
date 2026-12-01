@@ -1,3 +1,7 @@
+import datetime
+from urllib.parse import quote, urlencode
+from zoneinfo import ZoneInfo
+
 from django.conf import settings
 from django.contrib.staticfiles import finders
 from django.http import Http404
@@ -34,12 +38,63 @@ def _public_companies():
     return result
 
 
-def _gallery():
-    return [{'src': path, 'title': title, 'caption': caption} for path, title, caption in content.GALLERY]
+def _gallery(photos=content.GALLERY):
+    return [{'src': path, 'title': title} for path, title in photos]
+
+
+def _programme(event):
+    """Programme lines for the «Información» timeline (look of the structure mockup). A line may add a description
+    after a second «|»; round tables without one say they're still to be confirmed. `kind` colours the dot."""
+    items = []
+    lines = [line for line in event.programme.splitlines() if line.strip()]
+    for index, line in enumerate(lines):
+        parts = [part.strip() for part in line.split('|')]
+        time, title, text = (parts + ['', ''])[:3] if len(parts) > 1 else ('', parts[0], '')
+        lower = title.lower()
+        if 'mesa redonda' in lower:
+            kind = 'table'
+        elif any(word in lower for word in ('comida', 'almuerzo', 'pausa', 'café')):
+            kind = 'break'
+        else:
+            kind = 'main'
+        pending = kind == 'table' and not text
+        items.append({'time': time, 'title': title, 'kind': kind, 'pending': pending,
+                      'text': 'Temáticas y empresas participantes por confirmar.' if pending else text})
+    return items
+
+
+def _calendar_links(event):
+    """Google Calendar URL and .ics data URI for the event day (programme times, 09:30–18:00 without them)."""
+    if not event.event_date:
+        return None
+    tz = ZoneInfo(settings.TIME_ZONE)
+    first, last = event.schedule or ('09:30', '18:00')
+
+    def utc(hhmm):
+        hour, minute = (int(part) for part in hhmm.split(':'))
+        local = datetime.datetime.combine(event.event_day, datetime.time(hour, minute), tz)
+        return local.astimezone(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+
+    start, end = utc(first), utc(last)
+    title = f'{event.edition_name} · Encuentro Sobre Ingeniería y Empleo'
+    details = 'Encuentro Sobre Ingeniería y Empleo en la ETSi (Universidad de Sevilla).'
+    location = 'Escuela Técnica Superior de Ingeniería, ' + ', '.join(content.ADDRESS_LINES)
+    google = 'https://calendar.google.com/calendar/render?' + urlencode({
+        'action': 'TEMPLATE', 'text': title, 'dates': f'{start}/{end}', 'details': details, 'location': location,
+    })
+    ics = '\r\n'.join([
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ESIEM//ES', 'BEGIN:VEVENT',
+        f'UID:esiem-{event.year}@esiem', f'DTSTAMP:{start}', f'DTSTART:{start}', f'DTEND:{end}',
+        f'SUMMARY:{title}', f'DESCRIPTION:{details}', 'LOCATION:' + location.replace(',', '\\,'),
+        'END:VEVENT', 'END:VCALENDAR',
+    ])
+    return {'google': google, 'ics': 'data:text/calendar;charset=utf-8,' + quote(ics),
+            'ics_name': f'esiem-{event.year}.ics'}
 
 
 def home(request):
     return render(request, 'core/home.html', {
+        'calendar': _calendar_links(EventSettings.load()),
         'home_figures': content.HOME_FIGURES,
         'organizers': content.ORGANIZERS,
         'carousel': content.HOME_CAROUSEL,
@@ -50,6 +105,7 @@ def home(request):
 def event_info(request):
     return render(request, 'core/event.html', {
         'gallery': _gallery(),
+        'programme': _programme(EventSettings.load()),
         'documents': content.EVENT_DOCUMENTS,
         'organizers': content.ORGANIZERS,
         'map_url': content.MAP_EMBED_URL,
@@ -73,7 +129,9 @@ def directory(request):
 def round_tables(request):
     event = EventSettings.load()
     times = [time for time, activity in event.programme_items if time and 'mesa redonda' in activity.lower()]
-    return render(request, 'core/round_tables.html', {'table_times': times})
+    return render(request, 'core/round_tables.html', {
+        'table_times': times, 'gallery': _gallery(content.ROUND_TABLE_GALLERY),
+    })
 
 
 def exhibitors(request):
@@ -92,13 +150,22 @@ def exhibitors(request):
 
 
 def etsi(request):
+    # Photo of the building: shown once static/img/web/etsi-edificio.jpg exists (the ETSi logo until then).
+    photo = 'img/web/etsi-edificio.jpg'
     return render(request, 'core/etsi.html', {
-        'figures': content.ETSI_FIGURES,
+        'figures': content.ETSI_FIGURES, 'building_photo': photo if finders.find(photo) else '',
+    })
+
+
+def studies(request):
+    """«Oferta académica» of the ETSi (its own tab under «La Escuela»)."""
+    return render(request, 'core/studies.html', {
         'pars': content.ETSI_PARS,
         'pars_url': content.ETSI_PARS_URL,
         'studies_url': content.ETSI_STUDIES_URL,
         'degrees': content.ETSI_DEGREES,
-        'masters': content.ETSI_MASTERS,
+        # Másteres outside the PARS (the habilitating ones are listed with their programme).
+        'masters': [m for m in content.ETSI_MASTERS if m[0] not in {p['master'][0] for p in content.ETSI_PARS}],
         'double_masters': content.ETSI_DOUBLE_MASTERS,
         'doctorates': content.ETSI_DOCTORATES,
     })

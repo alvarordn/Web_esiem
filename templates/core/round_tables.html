@@ -27,17 +27,19 @@
         {% for time in table_times %}<span class="grad-red-navy text-xs font-bold px-3 py-1.5 rounded-full">Bloque {{ forloop.counter }} · {{ time }} h</span>{% endfor %}
       </div>
     {% endif %}
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a href="{% url 'core:contact' %}?tipo=empresa" class="btn btn-primary">Soy empresa y quiero participar en una mesa</a>
+    <div class="mt-8 flex flex-wrap justify-center sm:justify-between gap-3">
       <a href="{% url 'core:event' %}" class="btn btn-ghost">Ver el horario de la jornada →</a>
+      <a href="{% url 'core:contact' %}?tipo=empresa" class="btn btn-accent">Soy empresa y quiero participar en una mesa →</a>
     </div>
   </div>
 
-  <figure class="mt-12 relative rounded-3xl overflow-hidden shadow-sm">
-    <img src="{% static 'img/galeria/20.jpg' %}" alt="Mesa redonda de una edición anterior de ESIEM" loading="lazy" class="w-full h-64 sm:h-80 object-cover">
-    <figcaption class="absolute inset-0 bg-gradient-to-t from-azul/90 via-azul/30 to-transparent flex items-end p-6 sm:p-8">
-      <p class="text-white font-extrabold text-lg sm:text-2xl max-w-xl">Así fueron las mesas redondas de <span class="text-grad-gold-red">ESIEM 2026</span></p>
-    </figcaption>
-  </figure>
+  {# Photos of the previous round tables (to be swapped for a highlights video when it's ready). #}
+  <div class="mt-14">
+    {% include 'core/includes/gallery.html' with gallery_id='galeria-mesas' kicker='Edición anterior' title='Así se vivieron las mesas redondas de ESIEM 2026' %}
+  </div>
 </section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/gallery.js' %}" defer></script>
 {% endblock %}

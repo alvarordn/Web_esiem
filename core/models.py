@@ -83,7 +83,7 @@ class EventSettings(models.Model):
         'programa de la jornada',
         default=DEFAULT_PROGRAMME,
         blank=True,
-        help_text='Una actividad por línea con el formato «HH:MM | Actividad».',
+        help_text='Una actividad por línea con el formato «HH:MM | Actividad», opcionalmente «| Descripción».',
     )
     participation_fee = models.CharField('coste de participación', max_length=120, default='1.500 € + IVA')
     # One per section of the private area, shown in its status bar (Resumen, Stand, Difusión, Dossier,
@@ -169,8 +169,8 @@ class EventSettings(models.Model):
         for line in self.programme.splitlines():
             if not line.strip():
                 continue
-            time, sep, activity = line.partition('|')
-            items.append((time.strip(), activity.strip()) if sep else ('', line.strip()))
+            parts = line.split('|')  # «HH:MM | Actividad» with an optional «| Descripción» (not part of the item)
+            items.append((parts[0].strip(), parts[1].strip()) if len(parts) > 1 else ('', line.strip()))
         return items
 
 

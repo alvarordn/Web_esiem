@@ -28,6 +28,12 @@
     </div>
 
     <div class="card p-6 text-sm">
+      <p class="font-extrabold text-slate-800">¿Tu empresa quiere participar en {{ event.edition_name }}?</p>
+      <p class="text-slate-600 mt-1">Consulta qué incluye la participación: stand, presentaciones, catering y coste.</p>
+      <a href="{% url 'core:exhibitors' %}" class="inline-block mt-3 text-sm font-bold text-grad-red-navy hover:underline">Información para expositores →</a>
+    </div>
+
+    <div class="card p-6 text-sm">
       <p class="font-extrabold text-slate-800">¿Eres alumno y quieres colaborar?</p>
       <p class="text-slate-600 mt-1">Únete al equipo de alumnos colaboradores de {{ event.edition_name }}.</p>
       <a href="{% url 'core:volunteers' %}" class="inline-block mt-3 text-sm font-bold text-grad-red-navy hover:underline">Inscríbete como colaborador →</a>

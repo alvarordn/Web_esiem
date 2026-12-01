@@ -13,29 +13,45 @@
       <span class="kicker">Estructura de la jornada</span>
       <h2 class="section-title mt-1">¿Qué va a haber en {{ event.edition_name }}?</h2>
       <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
-        Durante toda la jornada{% if event.event_date %} del <strong class="text-slate-800">{{ event.event_date|date:"j \d\e F \d\e Y" }}</strong>{% endif %}, la actividad docente ordinaria se suspende parcialmente para que los alumnos recorran los dos grandes espacios del encuentro en la Escuela.
+        La jornada{% if event.event_date %} del <strong class="text-slate-800">{{ event.event_date|date:"j \d\e F \d\e Y" }}</strong>{% endif %} se reparte entre los dos grandes espacios del encuentro en la Escuela.
       </p>
     </div>
+
+    {# Notice: no ordinary classes for 3rd and 4th year during the day #}
+    <aside class="mb-10 rounded-3xl border border-oro/50 bg-oro/10 p-6 sm:p-7 flex items-start gap-4" role="note">
+      <span class="shrink-0 grid place-items-center w-11 h-11 rounded-full grad-red-gold text-white" aria-hidden="true">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422A12.083 12.083 0 0118.825 17.4 11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.825-2.655 12.083 12.083 0 01.665-6.822L12 14z"/></svg>
+      </span>
+      <div>
+        <p class="font-extrabold text-slate-800">Suspensión de la docencia para 3º y 4º</p>
+        <p class="text-sm sm:text-base text-slate-700 mt-1 leading-relaxed">Durante toda la jornada del encuentro quedará suspendida la docencia ordinaria para los cursos de 3º y 4º de la Escuela con el fin de que el alumnado pueda participar y aprovechar al máximo las actividades y oportunidades del evento.</p>
+      </div>
+    </aside>
     <div class="grid md:grid-cols-2 gap-8">
-      <article class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
-        <div class="h-64 overflow-hidden relative">
+      <article class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+        <div class="h-64 overflow-hidden relative shrink-0">
           <img src="{% static 'img/galeria/esiem2026-stands01.jpg' %}" alt="Zona de stands de empresas en el hall de la ETSi" loading="lazy" class="w-full h-full object-cover">
           <span class="grad-red-navy absolute bottom-4 left-6 text-xs font-bold px-4 py-1.5 rounded-full shadow-md">Espacio 01 · Planta baja y hall principal</span>
         </div>
-        <div class="p-7 sm:p-8">
+        <div class="p-7 sm:p-8 flex-1 flex flex-col">
           <h3 class="text-xl text-slate-800">Zona de Stands Corporativos</h3>
-          <p class="text-slate-600 text-sm mt-2.5 leading-relaxed">Más de 70 empresas e instituciones instalan sus stands a lo largo del hall y galerías principales de la Escuela. Un espacio abierto para conversar directamente con ingenieros, antiguos alumnos y equipos de selección, resolver dudas sobre procesos y entregar tu currículum.</p>
+          <p class="text-slate-600 text-sm mt-2.5 leading-relaxed">Más de 70 empresas e instituciones instalan sus stands a lo largo del hall y galerías principales de la Escuela. Un espacio abierto para conversar directamente con ingenieros, antiguos alumnos y equipos de selección y resolver dudas sobre sus procesos.</p>
+          <a href="{% url 'core:directory' %}" class="mt-5 self-start grad-red-gold inline-flex items-center gap-2 text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm hover:brightness-105">
+            <span>Conoce las empresas confirmadas</span><span aria-hidden="true">→</span>
+          </a>
         </div>
       </article>
-      <article class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
-        <div class="h-64 overflow-hidden relative">
+      <article class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+        <div class="h-64 overflow-hidden relative shrink-0">
           <img src="{% static 'img/galeria/19.jpg' %}" alt="Mesa redonda temática en un aula de la ETSi" loading="lazy" class="w-full h-full object-cover">
           <span class="grad-red-gold absolute bottom-4 left-6 text-xs font-bold px-4 py-1.5 rounded-full shadow-md">Espacio 02 · Aulas de ponencias</span>
         </div>
-        <div class="p-7 sm:p-8">
+        <div class="p-7 sm:p-8 flex-1 flex flex-col">
           <h3 class="text-xl text-slate-800">Mesas Redondas y Encuentros Temáticos</h3>
           <p class="text-slate-600 text-sm mt-2.5 leading-relaxed">Sesiones simultáneas agrupadas por áreas tecnológicas y sectores industriales. Representantes de varias empresas debaten sobre proyectos reales, perfiles más demandados y consejos prácticos para dar el salto de la universidad al mundo profesional.</p>
-          <a href="{% url 'core:round_tables' %}" class="inline-block mt-4 text-sm font-bold text-grad-red-navy hover:underline">Ver mesas redondas →</a>
+          <a href="{% url 'core:round_tables' %}" class="mt-5 self-start grad-red-navy inline-flex items-center gap-2 text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm hover:opacity-95">
+            <span>Ver mesas redondas</span><span aria-hidden="true">→</span>
+          </a>
         </div>
       </article>
     </div>
@@ -44,19 +60,23 @@
   {# Programme + documents #}
   <section class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
     <div class="lg:col-span-7 card p-7 sm:p-9">
-      <span class="kicker">La jornada</span>
-      <h3 class="text-2xl text-slate-800 mt-1">Horario previsto de la jornada</h3>
-      {% if event.programme_items %}
-        <ol class="timeline mt-6">
-          {% for time, activity in event.programme_items %}
-            <li class="timeline-item">
-              {% if time %}<p class="text-sm font-extrabold text-grad-red-navy inline-block">{{ time }} h</p>{% endif %}
-              <p class="font-bold text-slate-800">{{ activity }}</p>
+      <h3 class="text-xl font-extrabold text-slate-800 mb-6 flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-oro" aria-hidden="true"></span>
+        Horario previsto de la jornada
+      </h3>
+      {% if programme %}
+        <ol class="relative border-l-2 border-slate-200 ml-3 space-y-7">
+          {% for item in programme %}
+            <li class="pl-6 relative">
+              <span aria-hidden="true" class="w-3.5 h-3.5 rounded-full border-4 border-white shadow absolute -left-[9px] top-1 {% if item.kind == 'table' %}bg-oro{% elif item.kind == 'break' %}bg-slate-400{% else %}bg-azul{% endif %}"></span>
+              {% if item.time %}<span class="text-xs font-bold {% if item.kind == 'break' %}text-slate-500{% else %}text-rojo{% endif %}">{{ item.time }} h</span>{% endif %}
+              <h4 class="font-bold text-slate-900">{{ item.title }}</h4>
+              {% if item.text %}<p class="text-sm mt-1 {% if item.pending %}text-slate-500 italic{% else %}text-slate-600{% endif %}">{{ item.text }}</p>{% endif %}
             </li>
           {% endfor %}
         </ol>
       {% else %}
-        <p class="text-slate-600 mt-3">El programa se publicará próximamente.</p>
+        <p class="text-slate-600">El programa se publicará próximamente.</p>
       {% endif %}
     </div>
 
@@ -82,11 +102,10 @@
       </div>
 
       <div class="grad-red-navy rounded-3xl p-7 shadow-sm">
-        <p class="font-extrabold text-lg">¿Eres una empresa y quieres participar?</p>
-        <p class="text-sm text-white/85 mt-1.5 leading-relaxed">Consulta las condiciones de stand y difusión o ponte en contacto con el equipo organizador desde nuestra página de contacto.</p>
-        <div class="mt-5 flex flex-wrap gap-3">
-          <a href="{% url 'core:contact' %}?tipo=empresa" class="grad-red-gold text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm hover:brightness-105">Ir a solicitud para empresas →</a>
-          <a href="{% url 'core:exhibitors' %}" class="bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-bold px-4 py-2.5 rounded-xl">Información para expositores</a>
+        <p class="font-extrabold text-lg">Participa como empresa expositora</p>
+        <p class="text-sm text-white/85 mt-1.5 leading-relaxed">Consulta las <a href="{% url 'core:exhibitors' %}" class="font-bold text-white underline underline-offset-2">condiciones de stand y difusión</a> o solicita participar desde nuestra página de contacto.</p>
+        <div class="mt-5 flex justify-end">
+          <a href="{% url 'core:contact' %}?tipo=empresa" class="grad-red-gold text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm hover:brightness-105">Solicitar participación →</a>
         </div>
         {% if not static_export %}
           <p class="text-xs text-white/75 mt-4">¿Ya tienes la clave de invitación? <a href="{% url 'accounts:register' %}" class="font-bold text-white underline">Formulario de participación</a></p>
@@ -97,6 +116,29 @@
 
   {# Gallery #}
   {% include 'core/includes/gallery.html' with gallery_id='galeria-edicion' kicker='Así se vive la jornada' title='Ambiente de ediciones anteriores' %}
+
+  {# Social networks #}
+  <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+    <div class="max-w-xl">
+      <span class="kicker">Nuestra Comunidad</span>
+      <h2 class="text-2xl sm:text-3xl text-slate-800 mt-1 leading-snug">Sigue todas las novedades en nuestras Redes Sociales</h2>
+      <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">Entidades que se suman a {{ event.edition_name }}, noticias, horarios, consejos y los mejores momentos vividos en la Escuela a través de nuestros canales oficiales.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-4 shrink-0">
+      {% for social in social_links %}
+        <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 p-5 rounded-2xl border border-slate-200/80 bg-fondo hover:bg-white hover:shadow-md transition-all">
+          <span class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform" style="background: {{ social.brand }}">
+            <span aria-hidden="true" class="block w-6 h-6 bg-white"
+                  style="-webkit-mask: url('{% static social.icon %}') center / contain no-repeat; mask: url('{% static social.icon %}') center / contain no-repeat;"></span>
+          </span>
+          <span>
+            <span class="block font-extrabold text-sm text-slate-800 group-hover:text-rojo transition-colors">{{ social.title }}</span>
+            <span class="block text-xs text-slate-500 mt-0.5">{{ social.tagline }}</span>
+          </span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
 
   {# Location #}
   <section class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm grid lg:grid-cols-12">
@@ -120,7 +162,7 @@
     {% include 'core/includes/organizer_logos.html' %}
     <div class="mt-8">
       <a href="{% url 'core:organizers' %}" class="grad-red-navy font-bold text-xs sm:text-sm px-7 py-3 rounded-full shadow-md hover:opacity-95 inline-flex items-center gap-2">
-        <span>Conocer más sobre los organizadores</span><span aria-hidden="true">→</span>
+        <span>Conoce más sobre los organizadores</span><span aria-hidden="true">→</span>
       </a>
     </div>
   </section>

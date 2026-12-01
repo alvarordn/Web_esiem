@@ -2,15 +2,15 @@
 {% comment %}
 Banner at the top of the inner pages (photo with the navy → red overlay of the mockup), followed by the
 sub-tabs of the section. Params: image (static path; optional), before / highlight / after (title; `highlight`
-in the gold → red gradient), subtitle, pill (optional rounded label).
+in the gold → red gradient), subtitle, pill (optional badge above the title, same style as the home hero).
 {% endcomment %}
 <section class="relative overflow-hidden bg-azul-oscuro">
   {% if image %}<img src="{% static image %}" alt="" class="absolute inset-0 w-full h-full object-cover" aria-hidden="true">{% endif %}
   <div class="absolute inset-0 bg-gradient-to-r from-azul/90 via-[#3a2160]/70 to-rojo/60"></div>
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-white">
-    <h1 class="text-4xl sm:text-6xl logo-esiem-bold leading-[1.05] max-w-4xl">{{ before }}{% if highlight %}<span class="text-grad-gold-red pr-2">{{ highlight }}</span>{% endif %}{{ after }}</h1>
+    {% if pill %}<p class="hero-badge mb-6"><span class="hero-badge-dot" aria-hidden="true"></span>{{ pill }}</p>{% endif %}
+    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] max-w-4xl">{{ before }}{% if highlight %}<span class="text-grad-gold-red pr-2">{{ highlight }}</span>{% endif %}{{ after }}</h1>
     {% if subtitle %}<p class="mt-4 text-base sm:text-xl text-white/95 font-medium max-w-3xl">{{ subtitle }}</p>{% endif %}
-    {% if pill %}<p class="inline-block mt-6 px-4 py-1.5 rounded-full border-2 border-white/80 text-xs sm:text-sm font-bold">{{ pill }}</p>{% endif %}
   </div>
 </section>
 {% include 'core/includes/subnav.html' %}

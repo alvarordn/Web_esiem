@@ -1,0 +1,23 @@
+{% load static %}
+{# «Sigue todas las novedades en nuestras Redes Sociales» card (aesthetic mockup), on «Inicio» and «Información». #}
+<div class="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 shadow-sm flex flex-col justify-start">
+  <div>
+    <span class="kicker">Nuestra Comunidad</span>
+    <h3 class="text-2xl font-extrabold text-slate-800 mt-1.5 leading-snug">Sigue todas las novedades en nuestras Redes Sociales</h3>
+    <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">Entidades que se suman, noticias, horarios, consejos y los mejores momentos vividos en la Escuela a través de nuestros canales oficiales.</p>
+  </div>
+  <div class="mt-6 pt-5 border-t border-slate-100 space-y-3">
+    {% for social in social_links %}
+      <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 p-2.5 -mx-2.5 rounded-2xl hover:bg-slate-50 transition-colors group">
+        <span class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-sm" style="background: {{ social.brand }}">
+          <span aria-hidden="true" class="block w-6 h-6 bg-white"
+                style="-webkit-mask: url('{% static social.icon %}') center / contain no-repeat; mask: url('{% static social.icon %}') center / contain no-repeat;"></span>
+        </span>
+        <span class="min-w-0">
+          <span class="block text-xs font-extrabold text-slate-800 group-hover:text-rojo transition-colors truncate">{{ social.title }}</span>
+          <span class="block text-[11px] text-slate-500">{{ social.tagline }}</span>
+        </span>
+      </a>
+    {% endfor %}
+  </div>
+</div>

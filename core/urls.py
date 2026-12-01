@@ -12,6 +12,7 @@ urlpatterns = [
     path('mesas-redondas/', views.round_tables, name='round_tables'),
     path('expositores/', views.exhibitors, name='exhibitors'),
     path('etsi/', views.etsi, name='etsi'),
+    path('oferta-academica/', views.studies, name='studies'),
     path('catedras/', views.chairs, name='chairs'),
     path('ediciones/', views.past_editions, name='past_editions'),
     path('organizadores/', views.organizers, name='organizers'),

@@ -444,4 +444,15 @@ a.card:hover { box-shadow: 0 4px 12px -2px rgba(15, 23, 42, .1); }
 /* Dialogs (company card in «Empresas confirmadas») */
 dialog.modal { padding: 0; border: 0; background: transparent; max-width: min(56rem, calc(100vw - 2rem)); width: 100%; margin: auto; }
 dialog.modal::backdrop { background: rgb(2 6 23 / .7); backdrop-filter: blur(4px); }
+
+/* Rounded label on the page banners: thin border and glass background, as on the home hero */
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .625rem;
+  padding: .375rem 1rem; border-radius: 9999px;
+  background: rgb(255 255 255 / .15); border: 1px solid rgb(255 255 255 / .25);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  color: #fff; font-size: .75rem; font-weight: 500;
+}
+@media (min-width: 640px) { .hero-badge { font-size: .875rem; } }
+.hero-badge-dot { width: .5rem; height: .5rem; border-radius: 9999px; background: var(--esiem-gold); flex-shrink: 0; }
 }

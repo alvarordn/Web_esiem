@@ -1,7 +1,7 @@
 {% load static %}
 {% comment %}
 Horizontal photo gallery with arrow buttons (static/js/gallery.js). Click a photo to enlarge it (includes/lightbox.html). Params: gallery_id, kicker, title, subtitle (optional).
-`gallery` (list of {src, title, caption}) comes from the view.
+`gallery` (list of {src, title}) comes from the view.
 {% endcomment %}
 <div>
   <div class="flex items-end justify-between gap-4 mb-6">
@@ -22,10 +22,7 @@ Horizontal photo gallery with arrow buttons (static/js/gallery.js). Click a phot
                 class="block w-full h-52 overflow-hidden bg-slate-100 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-oro">
           <img src="{% static photo.src %}" alt="{{ photo.title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
         </button>
-        <figcaption class="p-5">
-          <p class="font-extrabold text-sm text-slate-800">{{ photo.title }}</p>
-          <p class="text-xs text-slate-500 mt-1">{{ photo.caption }}</p>
-        </figcaption>
+        <figcaption class="px-5 py-4 font-extrabold text-sm text-slate-800">{{ photo.title }}</figcaption>
       </figure>
     {% endfor %}
   </div>

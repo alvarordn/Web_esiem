@@ -42,7 +42,7 @@ class Command(BaseCommand):
             views._public_companies = lambda: []
 
         paths = [reverse(f'core:{name}') for name in
-                 ('home', 'event', 'letter', 'directory', 'round_tables', 'exhibitors', 'etsi', 'chairs', 'past_editions',
+                 ('home', 'event', 'letter', 'directory', 'round_tables', 'exhibitors', 'etsi', 'studies', 'chairs', 'past_editions',
                   'organizers', 'contact', 'volunteers')]
         paths += [reverse('core:legal', args=[slug]) for slug in views.LEGAL_PAGES]
 

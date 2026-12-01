@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Alumnos colaboradores{% endblock %}
+{% block title %}Colabora en ESIEM{% endblock %}
 
 {% block content %}
-{% include 'core/includes/page_hero.html' with image='img/galeria/esiem2026-voluntarios03.jpg' before='Alumnos ' highlight='colaboradores' subtitle='¿Eres alumno de la ETSi y quieres formar parte del equipo que hace posible ESIEM? Inscríbete y te contamos cómo.' pill=event.edition_name %}
+{% include 'core/includes/page_hero.html' with image='img/galeria/esiem2026-voluntarios03.jpg' before='Colabora en ' highlight='ESIEM' subtitle='¿Eres alumno de la ETSi y quieres formar parte del equipo que hace posible ESIEM? Inscríbete como alumno colaborador y obtén créditos ECTS.' pill=event.edition_name %}
 
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
   <div class="lg:col-span-5 space-y-6">
@@ -15,10 +15,16 @@
         <li><span><strong>Orienta a los visitantes</strong> por el hall, las galerías y las aulas de las mesas redondas.</span></li>
         <li><span><strong>Vive ESIEM desde dentro</strong> y conoce de primera mano a ingenieros y responsables de selección.</span></li>
       </ul>
+      <p class="text-xs text-slate-500 mt-5 pt-4 border-t border-slate-100">Tras inscribirte, la organización se pondrá en contacto contigo antes del encuentro{% if event.event_date %} del {{ event.event_date|date:"j \d\e F" }}{% endif %} para asignarte tarea y horario.</p>
     </div>
-    <div class="grad-red-navy rounded-3xl p-6 text-sm leading-relaxed">
-      <p class="font-extrabold mb-1">¿Y después?</p>
-      <p class="text-white/85">La organización revisa las inscripciones y se pondrá en contacto contigo antes del encuentro{% if event.event_date %} del {{ event.event_date|date:"j \d\e F" }}{% endif %} para asignarte tarea y horario.</p>
+    <div class="grad-red-navy rounded-3xl p-6 text-sm leading-relaxed flex items-start gap-4">
+      <span class="shrink-0 grid place-items-center w-11 h-11 rounded-full grad-red-gold text-white" aria-hidden="true">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422A12.083 12.083 0 0118.825 17.4 11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.825-2.655 12.083 12.083 0 01.665-6.822L12 14z"/></svg>
+      </span>
+      <div>
+        <p class="font-extrabold text-base mb-1">Recompensa: créditos ECTS</p>
+        <p class="text-white/85">Tu colaboración en {{ event.edition_name }} se reconoce con <strong class="text-white">créditos ECTS</strong>, además de la experiencia de trabajar con las empresas y desarrollar tus <em>soft skills</em>.</p>
+      </div>
     </div>
   </div>
 

@@ -9,7 +9,7 @@
       <p class="mt-3 text-xl sm:text-2xl font-bold">{% if event.event_date %}{{ event.event_date|date:"l j \d\e F \d\e Y"|capfirst }}{% else %}Fecha por confirmar{% endif %}</p>
       <p class="mt-1 text-base sm:text-xl text-white/95">En la Escuela Técnica Superior de Ingeniería de Sevilla</p>
       {% if event.schedule %}<p class="mt-1 text-base sm:text-xl text-white/95">De {{ event.schedule.0 }} a {{ event.schedule.1 }} h</p>{% endif %}
-      <p class="inline-block mt-5 px-4 py-1.5 rounded-full border-2 border-white/80 text-xs sm:text-sm font-bold">{{ event.edition_roman }} Edición Encuentro Sobre Ingeniería y Empleo</p>
+      <p class="hero-badge mt-5"><span class="hero-badge-dot" aria-hidden="true"></span>{{ event.edition_roman }} Edición Encuentro Sobre Ingeniería y Empleo</p>
     </div>
     {% if event.event_date %}
     <div>

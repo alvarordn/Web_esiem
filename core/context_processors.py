@@ -20,10 +20,10 @@ def event(request):
             ('core:letter', 'Carta del Director'),
             ('core:directory', 'Empresas confirmadas'),
             ('core:round_tables', 'Mesas redondas'),
-            ('core:exhibitors', 'Expositores'),
         ], ['accounts:register']),
-        ('escuela', 'La Escuela (ETSi)', [
-            ('core:etsi', 'Sobre la ETSi y Titulaciones'),
+        ('escuela', 'La Escuela', [
+            ('core:etsi', 'Sobre la ETSi'),
+            ('core:studies', 'Oferta Académica'),
             ('core:chairs', f'Cátedras de Empresa ({len(CHAIRS)})'),
         ], []),
         ('anteriores', 'Ediciones Anteriores', [('core:past_editions', 'Ediciones Anteriores')], []),
@@ -44,7 +44,8 @@ def event(request):
         'nav_groups': nav_groups, 'nav_group': next((g for g in nav_groups if g['active']), None),
         'social_links': SOCIAL_LINKS, 'contact_emails': CONTACT_EMAILS, 'general_email': GENERAL_EMAIL,
         'footer_organizers': ORGANIZERS, 'address_lines': ADDRESS_LINES,
-        'contact_active': request.path == reverse('core:contact'),
+        # «Información para expositores» isn't in the menu: it hangs from «Contacto» (companies wanting to take part).
+        'contact_active': request.path in (reverse('core:contact'), reverse('core:exhibitors')),
         # Cache-busting for the stylesheet: browsers would otherwise keep an outdated esiem.css.
         'css_version': _static_version('css/esiem.css'),
     }

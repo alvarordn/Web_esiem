@@ -126,12 +126,12 @@ ETSI_FIGURES = [
     ('~900 / año', 'Nuevos egresados de Grado y Máster'),
 ]
 
-# Figures bar floating under the home hero: (prefix, number, label).
+# Figures bar floating under the home hero (copy of the aesthetic mockup): (prefix, number, bold label, rest).
 HOME_FIGURES = [
-    ('+', '20 años', 'De trayectoria conectando universidad y empresa'),
-    ('+', '70', 'Empresas y entidades referentes en cada edición'),
-    ('+', '4.000', 'Estudiantes convocados de grado y máster'),
-    ('', '100% Enfoque', 'Suspensión parcial de clases para facilitar asistencia'),
+    ('+', '20 años', 'De trayectoria', 'conectando alumnos y empresas'),
+    ('+', '60', 'Empresas y entidades', 'referentes en cada edición'),
+    ('+', '4.000', 'Estudiantes', 'convocados de Grado y Máster'),
+    ('+', '15', 'Titulaciones de Grado y Máster', 'en 8 especialidades'),
 ]
 
 # Photos of past editions in the home carousel (static paths); the second one starts centred.
@@ -142,27 +142,42 @@ HOME_CAROUSEL = [
     ('img/web/carrusel-4.jpg', 'Punto de información de ESIEM'),
 ]
 
-# Horizontal photo gallery («Información» of the edition and «Ediciones anteriores»): (path, title, caption).
+# Horizontal photo gallery («Información» of the edition and «Ediciones anteriores»): (path, title).
 GALLERY = [
-    ('img/galeria/esiem2026-stands01.jpg', 'Hall principal de la ETSi', 'La zona de stands llena de estudiantes durante ESIEM 2026.'),
-    ('img/galeria/17.jpg', 'Networking directo con reclutadores', 'Conversaciones cara a cara en el stand de Airbus.'),
-    ('img/galeria/19.jpg', 'Mesas redondas', 'Paneles temáticos con responsables técnicos de empresas líderes.'),
-    ('img/galeria/7.jpg', 'Zona de stands corporativos', 'Estudiantes conociendo programas de prácticas y primer empleo.'),
-    ('img/galeria/27.jpg', 'Aulas llenas durante las ponencias', 'Gran acogida de alumnos de grado y máster en las sesiones sectoriales.'),
-    ('img/galeria/22.jpg', 'Presentaciones de empresa', 'Exposición de proyectos tecnológicos e innovación industrial.'),
-    ('img/galeria/13.jpg', 'Energía y transición', 'El equipo de Cox atendiendo a estudiantes en su stand.'),
-    ('img/galeria/esiem2026-interaccion03.jpg', 'Asesoramiento personalizado', 'Resolviendo dudas sobre procesos de selección.'),
-    ('img/galeria/18.jpg', 'Industria y climatización', 'Estudiantes en el stand de Carrier.'),
-    ('img/galeria/12.jpg', 'Talento para diseñar el futuro', 'Entrega de currículums en el stand de Sener.'),
-    ('img/galeria/esiem2026-voluntarios03.jpg', 'El equipo de ESIEM 2026', 'Alumnos voluntarios que hacen posible la jornada.'),
+    ('img/galeria/esiem2026-stands01.jpg', 'El hall de la ETSi lleno de stands'),
+    ('img/galeria/17.jpg', 'Conversaciones en el stand de Airbus'),
+    ('img/galeria/19.jpg', 'Mesas redondas temáticas'),
+    ('img/galeria/7.jpg', 'Estudiantes recorriendo la zona de stands'),
+    ('img/galeria/27.jpg', 'Aulas llenas durante las ponencias'),
+    ('img/galeria/22.jpg', 'Presentaciones de empresa'),
+    ('img/galeria/13.jpg', 'El equipo de Cox con los estudiantes'),
+    ('img/galeria/esiem2026-interaccion03.jpg', 'Dudas resueltas cara a cara'),
+    ('img/galeria/18.jpg', 'De visita en el stand de Carrier'),
+    ('img/galeria/12.jpg', 'Proyectos de ingeniería en el stand de Sener'),
+    ('img/galeria/esiem2026-interaccion04.jpg', 'Primer contacto con la empresa'),
+    ('img/galeria/15.jpg', 'Networking entre stands'),
+    ('img/galeria/esiem2026-voluntarios03.jpg', 'El equipo de alumnos colaboradores'),
 ]
 
-# «Ediciones anteriores»: cumulative figures (value, label, highlighted), timeline and companies wall.
+# «Mesas redondas»: photos of the ESIEM 2026 round tables (path, title).
+ROUND_TABLE_GALLERY = [
+    ('img/galeria/19.jpg', 'Mesa redonda en el aula 008'),
+    ('img/galeria/20.jpg', 'Ponentes de empresas líderes'),
+    ('img/galeria/esiem2026-mesaredonda01.jpg', 'Debate con los estudiantes'),
+    ('img/galeria/22.jpg', 'Presentación de Ghenova'),
+    ('img/galeria/23.jpg', 'Retos tecnológicos del sector'),
+    ('img/galeria/24.jpg', 'Ponencia ante los estudiantes'),
+    ('img/galeria/25.jpg', 'Aulas llenas de alumnos'),
+    ('img/galeria/26.jpg', 'Turno de preguntas'),
+    ('img/galeria/28.jpg', 'Perfiles más demandados'),
+]
+
+# «Ediciones anteriores»: cumulative figures (value, label), timeline and companies wall.
 PAST_FIGURES = [
-    ('23', 'Ediciones celebradas con éxito', True),
-    ('+75', 'Empresas en la última edición (2026)', False),
-    ('+4.000', 'Estudiantes asistentes por jornada', False),
-    ('+150', 'Entidades distintas que han participado', True),
+    ('23', 'Ediciones anuales'),
+    ('+75', 'Empresas en ESIEM 2026'),
+    ('+4.000', 'Asistentes por jornada'),
+    ('+150', 'Entidades a lo largo de su trayectoria'),
 ]
 
 PAST_EDITIONS = [
