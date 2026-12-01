@@ -36,7 +36,7 @@ class PublicPagesTests(TestCase):
         event.programme = '09:30 | Apertura | Recepción de empresas\n10:45 | Mesa redonda A'
         event.save()
         response = self.client.get(reverse('core:event'))
-        self.assertContains(response, 'quedará suspendida la docencia ordinaria para los cursos de 3º y 4º')
+        self.assertContains(response, 'quedará suspendida la docencia ordinaria para los cursos de 3º y 4º de Grado y para los estudiantes de Máster')
         self.assertContains(response, 'Recepción de empresas')
         self.assertContains(response, 'Temáticas y empresas participantes por confirmar.')
         self.assertEqual(event.programme_items, [('09:30', 'Apertura'), ('10:45', 'Mesa redonda A')])

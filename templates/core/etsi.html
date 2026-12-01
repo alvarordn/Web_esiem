@@ -3,7 +3,7 @@
 {% block title %}Sobre la ETSi{% endblock %}
 
 {% block content %}
-{% include 'core/includes/page_hero.html' with image='img/fig_etsi.jpg' before='Escuela Técnica Superior de Ingeniería de Sevilla' subtitle='Más de 50 años formando ingenieros de referencia en docencia, investigación y transferencia tecnológica al servicio de la industria.' pill='Universidad de Sevilla' %}
+{% include 'core/includes/page_hero.html' with image='img/etsi/vista-aerea.jpg' before='Escuela Técnica Superior de Ingeniería de Sevilla' subtitle='Más de 50 años formando ingenieros de referencia en docencia, investigación y transferencia tecnológica al servicio de la industria.' pill='Universidad de Sevilla' %}
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
   {# Introduction + building photo #}
@@ -15,13 +15,13 @@
       <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Su estrecha relación con la industria, a través de cátedras de empresa, prácticas y proyectos de investigación, la convierte en el lugar natural para que estudiantes y empresas se encuentren en ESIEM.</p>
     </div>
     <div class="lg:col-span-6">
-      {% if building_photo %}
-        <img src="{% static building_photo %}" alt="Edificio de la Escuela Técnica Superior de Ingeniería de Sevilla" class="w-full aspect-[16/10] object-cover rounded-3xl shadow-xl shadow-slate-300/60">
-      {% else %}
-        <div class="card w-full aspect-[16/10] flex items-center justify-center p-10">
-          <img src="{% static 'img/etsi.jpg' %}" alt="Escuela Técnica Superior de Ingeniería de Sevilla" class="max-h-32 w-auto object-contain">
-        </div>
-      {% endif %}
+      <button type="button" data-lightbox="{% static 'img/etsi/fachada.jpg' %}" data-lightbox-group="etsi" data-caption="Fachada de la Escuela Técnica Superior de Ingeniería de Sevilla" aria-label="Ampliar foto de la fachada de la ETSi"
+              class="relative block w-full cursor-zoom-in rounded-3xl overflow-hidden shadow-xl shadow-slate-300/60 group">
+        <img src="{% static 'img/etsi/fachada.jpg' %}" alt="Fachada de la Escuela Técnica Superior de Ingeniería de Sevilla" width="1286" height="712" class="w-full aspect-[16/10] object-cover transition-transform duration-500 group-hover:scale-105">
+        <span class="grad-red-navy absolute bottom-4 left-5 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-md">Isla de la Cartuja · Sevilla</span>
+      </button>
+      {# Hidden trigger so the lightbox can also show the aerial view of the banner. #}
+      <span hidden data-lightbox="{% static 'img/etsi/vista-aerea.jpg' %}" data-lightbox-group="etsi" data-caption="Vista aérea de la Escuela Técnica Superior de Ingeniería de Sevilla"></span>
     </div>
   </section>
 
@@ -35,6 +35,23 @@
     {% endfor %}
   </div>
 
+  {# Location (same block as «Dónde nos vemos» on the edition page) #}
+  <section class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm grid lg:grid-cols-12">
+    <div class="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-center">
+      <span class="kicker">Dónde estamos</span>
+      <h2 class="text-2xl sm:text-3xl text-slate-800 mt-1">Visita la <span class="text-grad-gold-red">ETSi</span></h2>
+      <p class="font-semibold text-slate-700 mt-1">Escuela Técnica Superior de Ingeniería de Sevilla</p>
+      <p class="text-sm text-slate-600 mt-4 leading-relaxed">La Escuela se encuentra en el Campus de la Cartuja, junto al Parque Científico y Tecnológico Cartuja, uno de los principales polos de innovación y empresas tecnológicas de Andalucía.</p>
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">{% for line in address_lines %}{{ line }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</p>
+      <div class="mt-6 pt-6 border-t border-slate-100 space-y-2 text-xs text-slate-500">
+        {% for icon, label, text in transport %}<p><span aria-hidden="true">{{ icon }}</span> <strong class="text-slate-700">{{ label }}</strong> {{ text }}</p>{% endfor %}
+      </div>
+    </div>
+    <div class="lg:col-span-7 min-h-[300px] bg-slate-100">
+      <iframe title="Mapa de ubicación de la Escuela Técnica Superior de Ingeniería de Sevilla" src="{{ map_url }}" class="w-full h-full min-h-[300px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+
   <div class="card p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
     <div>
       <h3 class="text-lg text-slate-800">Más información institucional de la Escuela</h3>
@@ -43,4 +60,8 @@
     <a href="https://www.etsi.us.es" target="_blank" rel="noopener noreferrer" class="btn btn-primary shrink-0">Visitar www.etsi.us.es ↗</a>
   </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+{% include 'includes/lightbox.html' %}
 {% endblock %}

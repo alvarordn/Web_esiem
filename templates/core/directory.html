@@ -10,14 +10,14 @@
     <div>
       <span class="kicker">Catálogo interactivo</span>
       <h2 class="section-title mt-1">Empresas confirmadas</h2>
-      <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">Filtra por sector o busca por nombre y haz clic sobre cualquier entidad para ver su ficha y sus canales de empleo.</p>
+      <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">Filtra por sector o por la especialidad que buscan, o busca por nombre, y haz clic sobre cualquier entidad para ver su ficha y sus canales de empleo.</p>
     </div>
     <p class="card px-4 py-2 text-sm font-semibold text-slate-700 shrink-0 !rounded-xl" aria-live="polite">
       Mostrando <span id="result-count" class="text-grad-gold-red font-extrabold">{{ companies|length }}</span> empresas
     </p>
   </div>
 
-  <div class="card p-5 mb-8 grid sm:grid-cols-3 gap-4">
+  <div class="card p-5 mb-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
     <div class="sm:col-span-2 field">
       <label for="company-search">Buscar empresa o sector</label>
       <input id="company-search" type="search" class="input" placeholder="Ej. Airbus, Moeve, Indra, energía, aeronáutica…" autocomplete="off">
@@ -29,13 +29,20 @@
         {% for value, label in sectors %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
       </select>
     </div>
+    <div class="field">
+      <label for="specialty-filter">Especialidad de interés</label>
+      <select id="specialty-filter">
+        <option value="">Todas las especialidades</option>
+        {% for value, label in specialties %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+      </select>
+    </div>
   </div>
 
   <div id="company-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
   <div id="no-results" class="card p-10 text-center" hidden>
     {% if companies %}
       <p class="font-bold text-slate-800">No hay empresas que coincidan con esos filtros.</p>
-      <p class="text-xs text-slate-500 mt-1">Prueba a seleccionar otro sector o limpiar el buscador.</p>
+      <p class="text-xs text-slate-500 mt-1">Prueba a seleccionar otro sector u otra especialidad, o a limpiar el buscador.</p>
     {% else %}
       <p class="font-bold text-slate-800">Todavía no hay empresas confirmadas para esta edición.</p>
       <p class="text-xs text-slate-500 mt-1">¡Vuelve pronto! Las publicaremos aquí y en nuestras redes a medida que se confirmen.</p>
@@ -70,6 +77,10 @@
         <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-3">Sobre la empresa y proyectos</h4>
         <p id="cm-desc" class="text-sm text-slate-700 leading-relaxed"></p>
       </div>
+      <div id="cm-specialties-box" class="rounded-2xl p-6 border border-slate-200/60" hidden>
+        <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-3">Especialidades que busca</h4>
+        <ul id="cm-specialties" class="flex flex-wrap gap-2"></ul>
+      </div>
       <div id="cm-ad-box" class="rounded-2xl p-5 border border-oro/50 bg-gradient-to-r from-oro/20 via-amber-50 to-oro/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4" hidden>
         <div class="min-w-0">
           <span class="grad-red-gold text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded">Convocatoria destacada</span>
@@ -85,5 +96,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{% static 'js/directory.js' %}" defer></script>
+{% load esiem_static %}<script src="{% static_v 'js/directory.js' %}" defer></script>
 {% endblock %}

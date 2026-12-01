@@ -10,7 +10,7 @@ from django.urls import reverse
 from core.content import GENERAL_EMAIL
 from core.models import EventSettings
 
-from .models import Company, CRMNote, Sector
+from .models import Company, CRMNote, Sector, Specialty
 
 
 def _static_version(path):
@@ -37,6 +37,7 @@ def panel(request):
             'automaticEmail': settings.EMAIL_AUTOMATIC_SENDING,
             'companyId': int(initial_company) if str(initial_company or '').isdigit() else None,
             'sectors': Sector.choices,
+            'specialties': Specialty.choices,
             'statuses': Company.Status.choices,
             'noteKinds': [c for c in CRMNote.Kind.choices if c[0] != CRMNote.Kind.SYSTEM],
             'editionName': EventSettings.load().edition_name,

@@ -22,8 +22,8 @@ SECTION_NAMES = {key: name for key, _, _, _, name in SECTIONS}
 # Company fields each section owns: a company can't change them once it confirmed the section.
 # (contact_* are the designated contact, written through CompanyPortalSerializer.)
 GENERAL_FIELDS = {
-    'name', 'cif', 'sector', 'founded_year', 'address', 'city', 'postal_code', 'phone', 'fax',
-    'signer_name', 'signer_capacity', 'hr_contact_name', 'hr_contact_email',
+    'name', 'cif', 'sector', 'sector_other', 'specialties', 'founded_year', 'address', 'city', 'postal_code',
+    'phone', 'fax', 'signer_name', 'signer_capacity', 'hr_contact_name', 'hr_contact_email',
     'contact_name', 'contact_email', 'contact_phone',
 }
 SOCIAL_FIELDS = ['linkedin', 'instagram', 'twitter', 'facebook', 'youtube', 'other_social']
@@ -63,6 +63,10 @@ def missing_items(company, key):
     """What the company still has to fill in for a section (empty list = complete)."""
     if key == 'general':
         missing = [label for name, label in GENERAL_REQUIRED if not getattr(company, name)]
+        if company.sector == 'otros' and not company.sector_other.strip():
+            missing.insert(0, 'sector de la empresa')
+        if not company.specialties:
+            missing.append('especialidades de interés')
         contact = company.primary_contact
         if not contact or not contact.name or not contact.email:
             missing.append('persona de contacto')

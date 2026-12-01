@@ -315,7 +315,7 @@
             <h2 class="text-3xl">${esc(c.name)}</h2>
             <span class="badge badge-${esc(c.status)}">${esc(c.status_display)}</span>
           </div>
-          <p class="text-gray-600 mt-1">${esc(c.sector_display)}${c.cif ? ` · CIF ${esc(c.cif)}` : ''}${c.website ? ` · <a class="text-azul hover:underline" href="${esc(c.website)}" target="_blank" rel="noopener noreferrer">${esc(c.website)}</a>` : ''}</p>
+          <p class="text-gray-600 mt-1">${esc(c.sector === 'otros' && c.sector_other ? `${c.sector_display}: ${c.sector_other}` : c.sector_display)}${c.cif ? ` · CIF ${esc(c.cif)}` : ''}${c.website ? ` · <a class="text-azul hover:underline" href="${esc(c.website)}" target="_blank" rel="noopener noreferrer">${esc(c.website)}</a>` : ''}</p>
           ${primary ? `<p class="text-sm text-gray-600 mt-1">Contacto principal: ${esc(primary.name || '')} &lt;${esc(primary.email)}&gt;${primary.phone ? ` · ${esc(primary.phone)}` : ''}</p>` : ''}
           ${isOrganizer ? headerAccess(c) : ''}
         </div>
@@ -1439,9 +1439,20 @@
           ${field('CIF', 'cif', c.cif, { required: !isOrganizer })}
           ${selectField('Sector', 'sector', config.sectors, c.sector)}
           ${field('Año de fundación', 'founded_year', c.founded_year ?? '', { type: 'number', attrs: `min="1700" max="${new Date().getFullYear()}" placeholder="Ej. 1998"` })}
+          <div class="sm:col-span-2" data-sector-other ${c.sector === 'otros' ? '' : 'hidden'}>
+            ${field('¿Qué sector?', 'sector_other', c.sector_other, { attrs: `maxlength="120" placeholder="Ej. Automoción, Naval, Biotecnología…" ${c.sector === 'otros' ? 'required' : ''}` })}
+          </div>
           ${isOrganizer ? selectField('Estado', 'status', config.statuses, c.status) : ''}
           ${isOrganizer ? field('Stand asignado', 'stand_number', c.stand_number) : ''}
         </div>
+        <fieldset>
+          <legend class="text-sm font-semibold text-gray-700">Especialidades de interés</legend>
+          <p class="text-xs text-gray-500 mt-0.5">Perfiles de estudiantes que busca la empresa. Los estudiantes podrán filtrar por ellas en «Empresas confirmadas».</p>
+          <div class="mt-2 grid gap-2 sm:grid-cols-2">
+            ${config.specialties.map(([value, label]) => `
+              <label class="flex items-start gap-2 text-sm"><input type="checkbox" name="specialties" value="${esc(value)}" class="mt-0.5" ${(c.specialties || []).includes(value) ? 'checked' : ''}> ${esc(label)}</label>`).join('')}
+          </div>
+        </fieldset>
         ${isOrganizer ? textareaField('Resumen público (directorio)', 'summary', c.summary, 3) : ''}
         <h3 class="text-xl pt-2">Contrato y facturación</h3>
         <div class="grid gap-4 sm:grid-cols-2">
@@ -1473,10 +1484,20 @@
   }
 
   function bindCompanyDataForm(root) {
-    $('#company-form', root).addEventListener('submit', async (e) => {
+    // «Otros» asks which sector in a text box.
+    const form = $('#company-form', root);
+    form.elements.sector.addEventListener('change', () => {
+      const other = form.elements.sector.value === 'otros';
+      $('[data-sector-other]', form).hidden = !other;
+      form.elements.sector_other.required = other;
+      if (other) form.elements.sector_other.focus();
+    });
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const data = formObject(e.target);
       if ('founded_year' in data && data.founded_year === '') data.founded_year = null;
+      data.specialties = new FormData(e.target).getAll('specialties');  // several checkboxes, one name
+      if (data.sector !== 'otros') data.sector_other = '';
       const updated = await run($('button', e.target), () => api(`companies/${state.company.id}/`, { method: 'PATCH', json: data }), 'Datos guardados.');
       if (updated) setCompany(updated);
     });

@@ -29,8 +29,8 @@
     </div>
 
     <div class="mt-10 pt-8 border-t border-slate-100 flex items-center gap-5">
-      {# Place for the Director's portrait: replace this monogram with an <img> when the photo is available. #}
-      <span class="w-20 h-20 rounded-2xl grad-red-navy flex items-center justify-center text-2xl font-black shrink-0" aria-hidden="true">AS</span>
+      {# Portrait from etsi.us.es/etsi/organizacion/direccion #}
+      <img src="{% static 'img/director-andres-saez.jpg' %}" alt="Andrés Sáez Pérez, Director de la ETSi" width="480" height="480" class="w-24 h-24 rounded-2xl object-cover shrink-0 shadow-md ring-1 ring-black/5">
       {% if event.director_signature %}
         <p class="text-lg font-extrabold text-slate-800">{{ event.director_signature }}</p>
       {% else %}

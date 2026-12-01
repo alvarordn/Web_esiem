@@ -9,7 +9,7 @@ from django.shortcuts import redirect, render
 from django.templatetags.static import static
 from django.urls import reverse
 
-from crm.models import Company, Sector
+from crm.models import Company, Sector, Specialty
 
 from . import content
 from .forms import ContactForm, StudentVolunteerForm
@@ -27,7 +27,9 @@ def _public_companies():
         result.append({
             'name': company.name,
             'sector': company.sector,
-            'sectorLabel': company.get_sector_display(),
+            'sectorLabel': company.sector_label,
+            'specialties': company.specialties or [],
+            'specialtyLabels': company.specialty_labels,
             'summary': company.summary,
             'website': company.website,
             'logo': doc.logo.url if doc and doc.logo else '',
@@ -118,11 +120,10 @@ def letter(request):
 
 
 def directory(request):
-    companies = _public_companies()
-    used_sectors = {c['sector'] for c in companies}
     return render(request, 'core/directory.html', {
-        'companies': companies,
-        'sectors': [(value, label) for value, label in Sector.choices if value in used_sectors],
+        'companies': _public_companies(),
+        'sectors': Sector.choices,
+        'specialties': Specialty.choices,
     })
 
 
@@ -150,10 +151,8 @@ def exhibitors(request):
 
 
 def etsi(request):
-    # Photo of the building: shown once static/img/web/etsi-edificio.jpg exists (the ETSi logo until then).
-    photo = 'img/web/etsi-edificio.jpg'
     return render(request, 'core/etsi.html', {
-        'figures': content.ETSI_FIGURES, 'building_photo': photo if finders.find(photo) else '',
+        'figures': content.ETSI_FIGURES, 'map_url': content.MAP_EMBED_URL, 'transport': content.TRANSPORT,
     })
 
 

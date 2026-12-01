@@ -15,6 +15,8 @@ from .models import (
     EventAttendee,
     Objective,
     OrganizationLogEntry,
+    Sector,
+    Specialty,
 )
 
 
@@ -47,6 +49,9 @@ CONFIRM_FIELDS = list(progress_mod.CONFIRM_FIELDS.values())
 
 class CompanySerializer(serializers.ModelSerializer):
     sector_display = serializers.CharField(source='get_sector_display', read_only=True)
+    specialties = serializers.ListField(
+        child=serializers.ChoiceField(choices=Specialty.choices), required=False,
+        error_messages={'not_a_list': 'Elige las especialidades de la lista.'})
     status_display = serializers.CharField(source='get_status_display', read_only=True)
     contacts = ContactSerializer(many=True, read_only=True)
     # Organizers only: the portal username/password given in the acceptance email, to resend them.
@@ -57,7 +62,8 @@ class CompanySerializer(serializers.ModelSerializer):
     class Meta:
         model = Company
         fields = [
-            'id', 'name', 'cif', 'sector', 'sector_display', 'founded_year', 'website', 'summary',
+            'id', 'name', 'cif', 'sector', 'sector_display', 'sector_other', 'specialties', 'founded_year',
+            'website', 'summary',
             'status', 'status_display', 'stand_number', 'contacts', 'updated_at',
             'address', 'city', 'postal_code', 'phone', 'fax',
             'signer_name', 'signer_capacity', 'hr_contact_name', 'hr_contact_email', 'max_attendees',
@@ -68,6 +74,10 @@ class CompanySerializer(serializers.ModelSerializer):
         # The attendee limit is changed in the Django admin / the DB, not through the panel;
         # the confirmations through the `confirm-section` endpoint.
         read_only_fields = ['max_attendees', 'diffusion_authorized_at', *CONFIRM_FIELDS]
+
+    def validate_specialties(self, value):
+        # Keep the canonical order and drop duplicates.
+        return [choice for choice in Specialty.values if choice in value]
 
     def validate_founded_year(self, value):
         if value is not None and not 1700 <= value <= timezone.localdate().year:
@@ -81,6 +91,14 @@ class CompanySerializer(serializers.ModelSerializer):
 
         if value('diffusion_authorized') and not (value('diffusion_authorized_name') or '').strip():
             raise serializers.ValidationError({'diffusion_authorized_name': 'Indica quién firma la autorización.'})
+        # «Otros» asks which sector; any other sector clears that text.
+        if 'sector' in attrs or 'sector_other' in attrs:
+            if value('sector') == Sector.OTROS:
+                if not (value('sector_other') or '').strip():
+                    raise serializers.ValidationError({'sector_other': 'Indica el sector de la empresa.'})
+                attrs['sector_other'] = value('sector_other').strip()
+            else:
+                attrs['sector_other'] = ''
         return attrs
 
     def update(self, company, validated_data):

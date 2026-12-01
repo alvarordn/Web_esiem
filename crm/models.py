@@ -16,6 +16,19 @@ class Sector(models.TextChoices):
     OTROS = 'otros', 'Otros'
 
 
+class Specialty(models.TextChoices):
+    """Engineering specialties of the ETSi a company may look for (its private area, «Datos generales»);
+    the public directory filters by them."""
+    INDUSTRIAL = 'industrial', 'Ingeniería Industrial'
+    TELECOMUNICACION = 'telecomunicacion', 'Ingeniería de Telecomunicación'
+    AEROESPACIAL = 'aeroespacial', 'Ingeniería Aeroespacial'
+    CAMINOS = 'caminos', 'Ingeniería de Caminos, Canales y Puertos'
+    QUIMICA = 'quimica', 'Ingeniería Química'
+    ORGANIZACION = 'organizacion', 'Ingeniería de la Organización Industrial'
+    ENERGIA = 'energia', 'Ingeniería de la Energía'
+    ELECTRONICA = 'electronica', 'Ingeniería Electrónica, Robótica y Mecatrónica'
+
+
 class EditionQuerySet(models.QuerySet):
     def current(self):
         """Records of the current ESIEM edition (the year of the event date)."""
@@ -46,6 +59,10 @@ class Company(EditionModel):
     name = models.CharField('nombre', max_length=200)
     cif = models.CharField('CIF', max_length=20, blank=True)
     sector = models.CharField(max_length=20, choices=Sector.choices, default=Sector.OTROS)
+    # Free text when the sector is «Otros» (asked in the private area, shown in the public directory).
+    sector_other = models.CharField('sector (otros)', max_length=120, blank=True)
+    # Specialty values (Specialty) of the students the company is looking for; set in the private area only.
+    specialties = models.JSONField('especialidades de interés', default=list, blank=True)
     website = models.URLField('sitio web', blank=True)
     summary = models.TextField('resumen público', blank=True)
     status = models.CharField('estado', max_length=10, choices=Status.choices, default=Status.INTERESTED)
@@ -74,6 +91,18 @@ class Company(EditionModel):
         help_text='Vacío = la empresa aún puede modificar sus personas asistentes.')
 
     founded_year = models.PositiveSmallIntegerField('año de fundación', null=True, blank=True)
+
+    @property
+    def sector_label(self):
+        """Sector as shown to the public: the company's own wording when it chose «Otros»."""
+        if self.sector == Sector.OTROS and self.sector_other.strip():
+            return self.sector_other.strip()
+        return self.get_sector_display()
+
+    @property
+    def specialty_labels(self):
+        labels = dict(Specialty.choices)
+        return [labels[value] for value in Specialty.values if value in (self.specialties or [])]
     # Contact for students interested in the company (CVs, job offers).
     hr_contact_name = models.CharField('contacto de RR. HH. para estudiantes', max_length=200, blank=True)
     hr_contact_email = models.EmailField('email de RR. HH. para estudiantes', blank=True)

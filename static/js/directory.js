@@ -1,9 +1,10 @@
-// «Empresas confirmadas»: client-side sector filter + live text search; clicking a card opens its ficha (<dialog>).
+// «Empresas confirmadas»: client-side sector and specialty filters + live text search; clicking a card opens its ficha (<dialog>).
 (function () {
   const companies = JSON.parse(document.getElementById('companies-data').textContent);
   const grid = document.getElementById('company-grid');
   const search = document.getElementById('company-search');
   const sector = document.getElementById('sector-filter');
+  const specialty = document.getElementById('specialty-filter');
   const count = document.getElementById('result-count');
   const empty = document.getElementById('no-results');
   const modal = document.getElementById('company-modal');
@@ -52,7 +53,8 @@
     const visible = companies
       .map((company, index) => ({ company, index }))
       .filter(({ company: c }) => (!sector.value || c.sector === sector.value) &&
-        (!query || normalize(`${c.name} ${c.summary} ${c.sectorLabel}`).includes(query)));
+        (!specialty.value || c.specialties.includes(specialty.value)) &&
+        (!query || normalize(`${c.name} ${c.summary} ${c.sectorLabel} ${c.specialtyLabels.join(' ')}`).includes(query)));
     grid.replaceChildren(...visible.map(({ company, index }) => card(company, index)));
     empty.hidden = visible.length > 0;
     count.textContent = visible.length;
@@ -63,6 +65,9 @@
     modal.querySelector('#cm-sector').textContent = company.sectorLabel;
     modal.querySelector('#cm-name').textContent = company.name;
     modal.querySelector('#cm-desc').textContent = company.summary || 'Empresa participante en el encuentro.';
+    const chips = company.specialtyLabels.map((label) => el('li', 'px-3 py-1 rounded-full bg-azul/5 border border-azul/15 text-xs font-semibold text-azul', label));
+    modal.querySelector('#cm-specialties').replaceChildren(...chips);
+    modal.querySelector('#cm-specialties-box').hidden = !chips.length;
     const web = modal.querySelector('#cm-web');
     web.href = safeUrl(company.website) || '#';
     web.hidden = !safeUrl(company.website);
@@ -87,5 +92,6 @@
   modal.addEventListener('click', (event) => { if (event.target === modal) modal.close(); });  // backdrop
   search.addEventListener('input', render);
   sector.addEventListener('change', render);
+  specialty.addEventListener('change', render);
   render();
 })();

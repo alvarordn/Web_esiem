@@ -26,6 +26,7 @@ from .models import (
     EventAttendee,
     Objective,
     OrganizationLogEntry,
+    Sector,
 )
 
 
@@ -309,6 +310,36 @@ class CompanyScopingTests(ApiTestCase):
         self.assertEqual(response.status_code, 400)
         self.assertIn('domicilio', response.json()['detail'])
         self.assertEqual(self.client.patch(url, {'founded_year': 3000}, format='json').status_code, 400)
+
+    def test_sector_other_and_specialties(self):
+        self.client.force_authenticate(self.company_user)
+        url = f'/api/companies/{self.acme.id}/'
+        # «Otros» needs the company's own wording; another sector clears it.
+        self.assertEqual(self.client.patch(url, {'sector': 'otros', 'sector_other': ' '}, format='json').status_code, 400)
+        response = self.client.patch(url, {'sector': 'otros', 'sector_other': ' Automoción '}, format='json')
+        self.assertEqual(response.json()['sector_other'], 'Automoción')
+        self.acme.refresh_from_db()
+        self.assertEqual(self.acme.sector_label, 'Automoción')
+        response = self.client.patch(url, {'sector': 'energia', 'sector_other': 'Automoción'}, format='json')
+        self.assertEqual(response.json()['sector_other'], '')
+        # Specialties: only the listed ones, kept in canonical order without duplicates; required for «Resumen».
+        general = lambda data: next(s for s in data['progress'] if s['key'] == 'general')  # noqa: E731
+        self.assertIn('especialidades de interés', general(response.json())['missing'])
+        self.assertEqual(self.client.patch(url, {'specialties': ['magia']}, format='json').status_code, 400)
+        response = self.client.patch(url, {'specialties': ['quimica', 'industrial', 'quimica']}, format='json')
+        self.assertEqual(response.json()['specialties'], ['industrial', 'quimica'])
+        self.assertNotIn('especialidades de interés', general(response.json())['missing'])
+
+    def test_directory_lists_specialties_and_all_sectors(self):
+        self.acme.status = Company.Status.CONFIRMED
+        self.acme.sector, self.acme.sector_other = 'otros', 'Automoción'
+        self.acme.specialties = ['aeroespacial']
+        self.acme.save()
+        response = self.client.get(reverse('core:directory'))
+        card = response.context['companies'][0]
+        self.assertEqual((card['sectorLabel'], card['specialtyLabels']), ('Automoción', ['Ingeniería Aeroespacial']))
+        self.assertEqual(len(response.context['sectors']), len(Sector.choices))
+        self.assertEqual(len(response.context['specialties']), 8)
 
     def test_logo_accepts_any_file(self):
         self.client.force_authenticate(self.company_user)
