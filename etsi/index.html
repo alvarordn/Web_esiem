@@ -146,7 +146,7 @@
 
 
 <section class="relative overflow-hidden bg-azul-oscuro">
-  <img src="../static/img/fig_etsi.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" aria-hidden="true">
+  <img src="../static/img/etsi/vista-aerea.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" aria-hidden="true">
   <div class="absolute inset-0 bg-gradient-to-r from-azul/90 via-[#3a2160]/70 to-rojo/60"></div>
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-white">
     <p class="hero-badge mb-6"><span class="hero-badge-dot" aria-hidden="true"></span>Universidad de Sevilla</p>
@@ -181,11 +181,13 @@
       <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Su estrecha relación con la industria, a través de cátedras de empresa, prácticas y proyectos de investigación, la convierte en el lugar natural para que estudiantes y empresas se encuentren en ESIEM.</p>
     </div>
     <div class="lg:col-span-6">
+      <button type="button" data-lightbox="../static/img/etsi/fachada.jpg" data-lightbox-group="etsi" data-caption="Fachada de la Escuela Técnica Superior de Ingeniería de Sevilla" aria-label="Ampliar foto de la fachada de la ETSi"
+              class="relative block w-full cursor-zoom-in rounded-3xl overflow-hidden shadow-xl shadow-slate-300/60 group">
+        <img src="../static/img/etsi/fachada.jpg" alt="Fachada de la Escuela Técnica Superior de Ingeniería de Sevilla" width="1286" height="712" class="w-full aspect-[16/10] object-cover transition-transform duration-500 group-hover:scale-105">
+        <span class="grad-red-navy absolute bottom-4 left-5 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-md">Isla de la Cartuja · Sevilla</span>
+      </button>
       
-        <div class="card w-full aspect-[16/10] flex items-center justify-center p-10">
-          <img src="../static/img/etsi.jpg" alt="Escuela Técnica Superior de Ingeniería de Sevilla" class="max-h-32 w-auto object-contain">
-        </div>
-      
+      <span hidden data-lightbox="../static/img/etsi/vista-aerea.jpg" data-lightbox-group="etsi" data-caption="Vista aérea de la Escuela Técnica Superior de Ingeniería de Sevilla"></span>
     </div>
   </section>
 
@@ -213,6 +215,23 @@
       </div>
     
   </div>
+
+  
+  <section class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm grid lg:grid-cols-12">
+    <div class="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-center">
+      <span class="kicker">Dónde estamos</span>
+      <h2 class="text-2xl sm:text-3xl text-slate-800 mt-1">Visita la <span class="text-grad-gold-red">ETSi</span></h2>
+      <p class="font-semibold text-slate-700 mt-1">Escuela Técnica Superior de Ingeniería de Sevilla</p>
+      <p class="text-sm text-slate-600 mt-4 leading-relaxed">La Escuela se encuentra en el Campus de la Cartuja, junto al Parque Científico y Tecnológico Cartuja, uno de los principales polos de innovación y empresas tecnológicas de Andalucía.</p>
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">Camino de los Descubrimientos, s/n<br>Isla de la Cartuja · 41092 Sevilla</p>
+      <div class="mt-6 pt-6 border-t border-slate-100 space-y-2 text-xs text-slate-500">
+        <p><span aria-hidden="true">🚌</span> <strong class="text-slate-700">Autobuses urbanos (TUSSAM):</strong> Líneas C1, C2 y 02 (parada Camino de los Descubrimientos).</p><p><span aria-hidden="true">🚲</span> <strong class="text-slate-700">Carril bici y Sevici:</strong> Estaciones en la puerta principal de la Escuela.</p>
+      </div>
+    </div>
+    <div class="lg:col-span-7 min-h-[300px] bg-slate-100">
+      <iframe title="Mapa de ubicación de la Escuela Técnica Superior de Ingeniería de Sevilla" src="https://www.google.com/maps?q=ETSI+(Escuela+T%C3%A9cnica+Superior+de+Ingenier%C3%ADa),+Camino+de+los+Descubrimientos,+Sevilla&amp;z=16&amp;output=embed" class="w-full h-full min-h-[300px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
 
   <div class="card p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
     <div>
@@ -350,5 +369,24 @@
     })();
   </script>
   
+
+
+<dialog id="lightbox" class="m-auto overflow-visible max-w-[min(92vw,960px)] w-full bg-transparent p-0 backdrop:bg-black/80" aria-label="Imagen ampliada">
+  <figure class="relative">
+    <img id="lightbox-img" src="" alt="" class="w-full max-h-[80vh] object-contain rounded-xl bg-white">
+    <figcaption class="mt-3 text-center text-white">
+      <span id="lightbox-caption" class="block text-xl font-extrabold"></span>
+      <span id="lightbox-counter" class="block text-xs font-semibold text-white/70 mt-1" hidden></span>
+    </figcaption>
+    <button type="button" data-lightbox-step="-1" hidden aria-label="Imagen anterior"
+            class="absolute top-1/2 -translate-y-1/2 left-2 xl:-left-16 w-11 h-11 rounded-full bg-white text-slate-700 font-bold text-lg shadow-lg flex items-center justify-center transition-transform hover:scale-105">←</button>
+    <button type="button" data-lightbox-step="1" hidden aria-label="Imagen siguiente"
+            class="absolute top-1/2 -translate-y-1/2 right-2 xl:-right-16 w-11 h-11 rounded-full grad-red-navy font-bold text-lg shadow-lg flex items-center justify-center transition-transform hover:scale-105">→</button>
+    <button type="button" data-lightbox-close class="absolute top-2 right-2 sm:-top-3 sm:-right-3 w-10 h-10 rounded-full bg-oro text-white text-2xl leading-none shadow-lg hover:bg-rojo" aria-label="Cerrar">×</button>
+  </figure>
+</dialog>
+<script src="../static/js/lightbox.js?v=1795860751" defer></script>
+
+
 </body>
 </html>

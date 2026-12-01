@@ -194,14 +194,14 @@
     <div>
       <span class="kicker">Catálogo interactivo</span>
       <h2 class="section-title mt-1">Empresas confirmadas</h2>
-      <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">Filtra por sector o busca por nombre y haz clic sobre cualquier entidad para ver su ficha y sus canales de empleo.</p>
+      <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">Filtra por sector o por la especialidad que buscan, o busca por nombre, y haz clic sobre cualquier entidad para ver su ficha y sus canales de empleo.</p>
     </div>
     <p class="card px-4 py-2 text-sm font-semibold text-slate-700 shrink-0 !rounded-xl" aria-live="polite">
       Mostrando <span id="result-count" class="text-grad-gold-red font-extrabold">0</span> empresas
     </p>
   </div>
 
-  <div class="card p-5 mb-8 grid sm:grid-cols-3 gap-4">
+  <div class="card p-5 mb-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
     <div class="sm:col-span-2 field">
       <label for="company-search">Buscar empresa o sector</label>
       <input id="company-search" type="search" class="input" placeholder="Ej. Airbus, Moeve, Indra, energía, aeronáutica…" autocomplete="off">
@@ -210,7 +210,14 @@
       <label for="sector-filter">Sector</label>
       <select id="sector-filter">
         <option value="">Todos los sectores</option>
-        
+        <option value="it">IT y Software</option><option value="consultoria">Consultoría</option><option value="energia">Energía</option><option value="aeroespacial">Aeroespacial</option><option value="industria">Industria y Fabricación</option><option value="construccion">Construcción e Infraestructuras</option><option value="institucion">Instituciones y Colegios Profesionales</option><option value="otros">Otros</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="specialty-filter">Especialidad de interés</label>
+      <select id="specialty-filter">
+        <option value="">Todas las especialidades</option>
+        <option value="industrial">Ingeniería Industrial</option><option value="telecomunicacion">Ingeniería de Telecomunicación</option><option value="aeroespacial">Ingeniería Aeroespacial</option><option value="caminos">Ingeniería de Caminos, Canales y Puertos</option><option value="quimica">Ingeniería Química</option><option value="organizacion">Ingeniería de la Organización Industrial</option><option value="energia">Ingeniería de la Energía</option><option value="electronica">Ingeniería Electrónica, Robótica y Mecatrónica</option>
       </select>
     </div>
   </div>
@@ -250,6 +257,10 @@
       <div class="bg-slate-50/70 rounded-2xl p-6 border border-slate-200/60">
         <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-3">Sobre la empresa y proyectos</h4>
         <p id="cm-desc" class="text-sm text-slate-700 leading-relaxed"></p>
+      </div>
+      <div id="cm-specialties-box" class="rounded-2xl p-6 border border-slate-200/60" hidden>
+        <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-3">Especialidades que busca</h4>
+        <ul id="cm-specialties" class="flex flex-wrap gap-2"></ul>
       </div>
       <div id="cm-ad-box" class="rounded-2xl p-5 border border-oro/50 bg-gradient-to-r from-oro/20 via-amber-50 to-oro/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4" hidden>
         <div class="min-w-0">
@@ -391,7 +402,7 @@
     })();
   </script>
   
-<script src="../static/js/directory.js" defer></script>
+<script src="../static/js/directory.js?v=1796126950" defer></script>
 
 </body>
 </html>
