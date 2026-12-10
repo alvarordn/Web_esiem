@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ESIEM 2027 · Guía del portal del expositor</title>
+<!-- Fuente de Guia_portal_expositor_ESIEM.pdf. Para regenerarlo (desde la raíz del repositorio):
+     "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --disable-gpu --no-pdf-header-footer
+       --print-to-pdf="docs\guia_empresas\Guia_portal_expositor_ESIEM.pdf" "docs\guia_empresas\guia_portal_expositor.html"
+     Las capturas (img/) son de una empresa ficticia, «Ingeniería Ejemplo S.L.». -->
+<style>
+  @page { size: A4; margin: 22mm 18mm 20mm 18mm;
+    @top-left { content: "ESIEM 2027 · Guía del portal del expositor"; font: 8pt Arial, sans-serif; color: #666;
+                border-bottom: 1.5px solid #D4900A; vertical-align: bottom; padding-bottom: 2mm; width: 100%; }
+    @bottom-right { content: "Página " counter(page); font: 8pt Arial, sans-serif; color: #666; }
+  }
+  @page cover { margin: 0; @top-left { content: none; border: none; } @bottom-right { content: none; } }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.55; color: #1d1d1d; margin: 0; }
+  .cover { page: cover; height: 297mm; position: relative; text-align: center; break-after: page; }
+  .cover .top { height: 12mm; background: #0B2C79; border-bottom: 2mm solid #D4900A; }
+  .cover .bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 6mm; background: #8E1B1B; }
+  .cover .title { padding-top: 70mm; }
+  .cover h1 { font-size: 34pt; font-style: italic; color: #0B2C79; margin: 0; }
+  .cover h2 { font-size: 21pt; font-style: italic; color: #8E1B1B; margin: 4mm 0 8mm; }
+  .cover .sub { font-size: 12.5pt; color: #555; max-width: 150mm; margin: 0 auto; }
+  .cover .meta { font-size: 11pt; color: #555; margin-top: 50mm; line-height: 1.7; }
+  h1 { font-size: 20pt; font-style: italic; color: #0B2C79; margin: 0 0 4mm; break-after: avoid; }
+  section.chapter { margin-top: 12mm; }
+  section.chapter:first-of-type { margin-top: 0; }
+  .chapter-start { break-inside: avoid; }
+  h2 { font-size: 13.5pt; color: #8E1B1B; margin: 7mm 0 2mm; break-after: avoid; }
+  h3 { font-size: 11pt; color: #0B2C79; margin: 5mm 0 1.5mm; break-after: avoid; }
+  p { margin: 0 0 2.5mm; }
+  b, strong { color: #111; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9pt; line-height: 1.4; }
+  th { background: #0B2C79; color: #fff; text-align: left; padding: 1.8mm 2mm; }
+  td { border: 1px solid #d5d8de; padding: 1.6mm 2mm; vertical-align: top; }
+  tr:nth-child(even) td { background: #f3f4f8; }
+  tr { break-inside: avoid; }
+  ul, ol.steps { padding-left: 5mm; margin: 0 0 3mm; }
+  ul { list-style: none; }
+  ul li { position: relative; margin-bottom: 1.2mm; }
+  ul li::before { content: "●"; color: #D4900A; position: absolute; left: -5mm; font-size: 8pt; top: 0.4mm; }
+  ol.steps { list-style: none; counter-reset: step; padding-left: 8mm; }
+  ol.steps > li { position: relative; margin-bottom: 1.8mm; counter-increment: step; }
+  ol.steps > li::before { content: counter(step); position: absolute; left: -8mm; top: 0.2mm; width: 5.2mm; height: 5.2mm;
+    border-radius: 50%; background: #E0102B; color: #fff; font: bold 8pt Arial; display: flex; align-items: center; justify-content: center; }
+  .block { break-inside: avoid; }
+  figure { margin: 3mm 0 5mm; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; border: 1px solid #d5d8de; border-radius: 2mm; box-shadow: 0 1mm 3mm rgba(0,0,0,.08); }
+  figcaption { font-size: 8.4pt; color: #666; margin-top: 1.5mm; font-style: italic; }
+  .note { padding: 3mm 4mm; margin: 3mm 0 4mm; font-size: 9pt; break-inside: avoid; }
+  .warn { background: #fdf0f0; border-left: 1.5mm solid #8E1B1B; }
+  .tip { background: #fdf6e7; border-left: 1.5mm solid #D4900A; }
+  .info { background: #eef2fa; border-left: 1.5mm solid #0B2C79; }
+  .legend { font-size: 9pt; color: #444; }
+  .dot { display: inline-block; width: 4.5mm; height: 4.5mm; border-radius: 50%; vertical-align: -1mm; text-align: center;
+         font: bold 7pt/4.5mm Arial; margin-right: 1mm; }
+  .dot.pending { border: 1px solid #aaa; color: #555; }
+  .dot.complete { background: #F2B830; color: #111; }
+  .dot.confirmed { background: #15803d; color: #fff; }
+  ul.legend { padding-left: 0; }
+  ul.legend li::before { content: none; }
+  .toc { margin-top: 4mm; }
+  .toc li { margin-bottom: 1.5mm; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="top"></div>
+  <div class="title">
+    <h1>ESIEM 2027</h1>
+    <h2>Guía del portal del expositor</h2>
+    <p class="sub">Cómo completar paso a paso la información que os pedimos en el área privada de la web</p>
+    <p class="meta">Encuentro Sobre Ingeniería y Empleo · ETSi, Universidad de Sevilla<br>
+      11 de marzo de 2027</p>
+  </div>
+  <div class="bottom"></div>
+</div>
+
+<!-- 1 ------------------------------------------------------------------------------------------>
+<section class="chapter">
+<div class="chapter-start">
+<h1>1. Introducción</h1>
+<p>¡Enhorabuena! Vuestra participación en <b>ESIEM 2027</b> ha sido aceptada. A partir de ahora, toda la información que
+necesitamos de vuestra empresa se gestiona desde el <b>portal del expositor</b>, el área privada de la web de ESIEM.</p>
+</div>
+<p>En esta guía os explicamos, paso a paso y con capturas de pantalla, cómo completar cada apartado. Las capturas son de una
+empresa ficticia, <i>Ingeniería Ejemplo S.L.</i>: en vuestro portal veréis los datos de vuestra empresa. En cada captura, los
+<b>recuadros rojos numerados</b> señalan dónde hay que hacer clic o qué hay que rellenar, en el orden de los números.</p>
+
+<p><b>Contenido de la guía</b></p>
+<ol class="toc" style="columns:2; column-gap:10mm">
+  <li>Introducción: cómo entrar en el portal y cómo salir.</li>
+  <li>Qué os pedimos y en qué plazos: el estado de la participación y cómo se confirma cada apartado.</li>
+  <li>Datos generales.</li>
+  <li>Stand.</li>
+  <li>Difusión.</li>
+  <li>Dossier.</li>
+  <li>Personas que asistirán al evento.</li>
+  <li>Dudas frecuentes y contacto.</li>
+</ol>
+
+<h2>Entrar en el portal</h2>
+<p>Necesitáis el <b>usuario</b> y la <b>contraseña</b> que os enviamos en el correo de aceptación. Os recomendamos guardar ese
+correo: el usuario y la contraseña son los mismos durante toda la edición, y podéis entrar tantas veces como queráis.</p>
+<div class="block">
+<p>Abrid la web de ESIEM (o el enlace de acceso del correo de aceptación) y pulsad el botón <b>«Área privada»</b>, arriba a la
+derecha (1).</p>
+<figure><img src="img/01_area_privada.png" style="width:100%"><figcaption>Botón «Área privada» en la cabecera de la web.</figcaption></figure>
+</div>
+<div class="block">
+<p>En la página de acceso:</p>
+<ol class="steps">
+  <li>Escribid el <b>usuario</b> del correo de aceptación.</li>
+  <li>Escribid la <b>contraseña</b>. Podéis pulsar el icono del ojo para comprobar que está bien escrita.</li>
+  <li>Pulsad <b>«Entrar»</b>.</li>
+</ol>
+<figure><img src="img/02_login.png" style="width:30%"><figcaption>Formulario de acceso al área privada.</figcaption></figure>
+</div>
+
+<h2>Volver al portal y salir</h2>
+<div class="block">
+<p>Mientras tengáis la sesión abierta, el botón de la cabecera pasa a llamarse <b>«Mi área»</b> (1): pulsadlo para volver al
+portal desde cualquier página de la web. Para cerrar la sesión, sobre todo en un ordenador compartido, pulsad <b>«Salir»</b> (2).</p>
+<figure><img src="img/61_salir.png" style="width:100%"><figcaption>«Mi área» y «Salir» en la cabecera, con la sesión iniciada.</figcaption></figure>
+</div>
+<div class="note tip"><b>Consejo.</b> Todo lo que guardéis queda registrado al momento: podéis completar el portal en varias
+sesiones, entre varias personas de la empresa y en el orden que prefiráis.</div>
+</section>
+
+<!-- 2 ------------------------------------------------------------------------------------------>
+<section class="chapter">
+<div class="chapter-start">
+<h1>2. Qué os pedimos y en qué plazos</h1>
+</div>
+<div class="block">
+<p>Al entrar veréis la cabecera con el nombre de vuestra empresa y el <b>stand asignado</b> (cuando lo tengamos asignado),
+el recuadro <b>«Estado de la participación»</b> y, debajo, las <b>pestañas</b> de cada apartado.</p>
+<figure><img src="img/03_portal.png" style="width:100%"><figcaption>Pantalla principal del portal del expositor.</figcaption></figure>
+</div>
+
+<h2>Los cinco apartados</h2>
+<p>Tenéis que completar y <b>confirmar</b> cinco apartados, cada uno con su fecha límite:</p>
+<table>
+  <tr><th style="width:22%">Apartado</th><th>Qué os pedimos</th><th style="width:19%">Fecha límite</th></tr>
+  <tr><td><b>Datos generales</b><br><span class="legend">(«Resumen» en el estado)</span></td><td>Revisar los datos del formulario de participación, el año de fundación, las especialidades de ingeniería que buscáis y un contacto de recursos humanos para los estudiantes.</td><td>11 de enero de 2027</td></tr>
+  <tr><td><b>Stand</b></td><td>El diseño de la platabanda (el rótulo del stand) y, si queréis, pedir personalizar el stand.</td><td>24 de febrero de 2027</td></tr>
+  <tr><td><b>Difusión</b></td><td>Firmar la autorización de difusión. Vuestra página web y redes sociales son opcionales.</td><td>11 de febrero de 2027</td></tr>
+  <tr><td><b>Dossier</b></td><td>Logotipo en alta calidad, dossier corporativo y anuncio para el catálogo.</td><td>24 de febrero de 2027</td></tr>
+  <tr><td><b>Personas que asistirán</b></td><td>Las personas de la empresa que vendrán al evento (máximo 5).</td><td>11 de febrero de 2027</td></tr>
+</table>
+<p class="legend">Las fechas del portal son siempre las vigentes: si alguna cambia, la veréis actualizada en «Estado de la participación».</p>
+
+<h3>Tened preparado</h3>
+<ul>
+  <li>El <b>logotipo</b> de la empresa en alta calidad (PNG o SVG, mejor con fondo transparente).</li>
+  <li>El <b>dossier corporativo</b> (PDF o Word) y el <b>anuncio</b> para el catálogo (PDF o imagen).</li>
+  <li>El texto o el diseño de la <b>platabanda</b> (máximo 15 caracteres).</li>
+  <li>El nombre y el cargo de quien <b>firma la autorización de difusión</b>.</li>
+  <li>Un <b>contacto de recursos humanos</b> (persona o buzón) para los estudiantes.</li>
+  <li>Nombre, apellidos y <b>DNI</b> de cada persona que asistirá, y si comerá en el evento y tiene alergias.</li>
+</ul>
+
+<h2>El estado de la participación</h2>
+<p>Cada tarjeta (1) corresponde a un apartado: muestra su fecha límite y lo que <b>falta</b> por completar. Si se pasa la fecha,
+la tarjeta lo indica en rojo («Plazo vencido»). Pulsando una tarjeta se abre su pestaña. El círculo de cada tarjeta indica su
+estado, según la leyenda (2):</p>
+<ul class="legend">
+  <li><span class="dot pending">1</span> <b>Pendiente</b>: falta información (el número es el del apartado).</li>
+  <li><span class="dot complete">✓</span> <b>Completo, sin confirmar</b>: ya está todo, falta confirmarlo.</li>
+  <li><span class="dot confirmed">✓</span> <b>Confirmado</b>: terminado.</li>
+</ul>
+<figure><img src="img/04_estado.png" style="width:100%"><figcaption>«Estado de la participación» de una empresa que acaba de entrar.</figcaption></figure>
+<div class="block">
+<p>Debajo están las pestañas de los cinco apartados. Cada pestaña empieza con un recuadro amarillo que dice qué falta para poder
+confirmarla.</p>
+<figure><img src="img/05_pestanas.png" style="width:100%"><figcaption>Pestañas de los apartados y recuadro de confirmación.</figcaption></figure>
+</div>
+
+<h2>Cómo se confirma un apartado</h2>
+<div class="block">
+<p>Todos los apartados se confirman igual. Primero, completad lo que pide el recuadro amarillo. Cuando esté todo, el recuadro
+cambia y se activa el botón <b>«Confirmar…»</b> (1): pulsadlo.</p>
+<figure><img src="img/13_general_confirmar.png" style="width:70%"><figcaption>El botón de confirmar, activo cuando el apartado está completo.</figcaption></figure>
+</div>
+<div class="block">
+<p>Se abre una ventana de aviso. Pulsad <b>«Aceptar»</b> (1) o, si queréis revisar algo antes, «Cancelar».</p>
+<figure><img src="img/14_dialogo_confirmar.png" style="width:46%"><figcaption>Ventana de confirmación.</figcaption></figure>
+</div>
+<div class="block">
+<p>El recuadro se vuelve verde y los campos quedan en gris: el apartado está <b>confirmado</b>.</p>
+<figure><img src="img/15_general_confirmado.png" style="width:56%"><figcaption>Apartado confirmado: los datos ya no se pueden modificar.</figcaption></figure>
+</div>
+<div class="note warn"><b>Importante.</b> Una vez confirmado, el apartado <b>ya no se puede modificar</b> desde el portal.
+Confirmad solo cuando hayáis revisado que todo es correcto. Si después necesitáis cambiar algo, escribidnos a
+<b>esiem-etsi@us.es</b> y la organización lo reabrirá.</div>
+</section>
+
+<!-- 3 ------------------------------------------------------------------------------------------>
+<section class="chapter">
+<div class="chapter-start">
+<h1>3. Datos generales</h1>
+<p>Pestaña <b>«Datos generales»</b>. Aquí están los datos que enviasteis en el formulario de participación. Revisadlos,
+corregid lo que haga falta y completad lo que falta.</p>
+</div>
+
+<h2>Datos de la empresa y especialidades</h2>
+<div class="block">
+<ol class="steps">
+  <li><b>Sector</b>: elegid el de vuestra empresa. Si elegís «Otros», aparecerá un campo para escribir cuál es.</li>
+  <li><b>Año de fundación</b> de la empresa.</li>
+  <li><b>Especialidades de interés</b>: marcad las ingenierías de la ETSi cuyos estudiantes os interesan. Hay que marcar al menos una. Los estudiantes podrán buscar empresas por especialidad en la web.</li>
+</ol>
+<figure><img src="img/11_general_empresa.png" style="width:60%"><figcaption>Sector, año de fundación y especialidades de interés.</figcaption></figure>
+</div>
+<p>Más abajo están los datos de <b>contrato y facturación</b> (domicilio, población, código postal, teléfono, firmante del
+contrato y calidad en la que firma). Comprobad que son correctos: son obligatorios, salvo el fax.</p>
+
+<h2>Contactos</h2>
+<div class="block">
+<ol class="steps">
+  <li><b>Contacto de recursos humanos para estudiantes</b>: la persona o el buzón al que pueden escribir los estudiantes interesados en vuestra empresa (currículum, ofertas de empleo y prácticas). Nombre (o departamento) y email.</li>
+  <li><b>Persona de contacto</b>: la persona que recibe los correos de la organización de ESIEM. Si cambia, actualizadla aquí.</li>
+  <li>Pulsad <b>«Guardar cambios»</b>.</li>
+</ol>
+<figure><img src="img/12_general_rrhh.png" style="width:50%"><figcaption>Contacto de recursos humanos, persona de contacto y botón de guardar.</figcaption></figure>
+</div>
+<p>Cuando esté todo, confirmad el apartado con el botón <b>«Confirmar datos generales»</b> del recuadro superior (ver
+«Cómo se confirma un apartado», en el apartado 2).</p>
+<div class="note info"><b>Recordad.</b> Pulsad «Guardar cambios» antes de cambiar de pestaña: si no, lo que hayáis escrito en
+esta pestaña se pierde.</div>
+</section>
+
+<!-- 4 ------------------------------------------------------------------------------------------>
+<section class="chapter">
+<div class="chapter-start">
+<h1>4. Stand</h1>
+</div>
+<div class="block">
+<p>Pestaña <b>«Stand»</b>. Cada empresa tiene un stand modular blanco de 3 × 2 m y 2,5 m de alto, en la planta baja de la
+Escuela. En la franja superior del frontal, la <b>platabanda</b>, va el rótulo de la empresa en vinilo adhesivo negro
+(máximo 15 caracteres).</p>
+<ol class="steps">
+  <li>Pulsad <b>«Seleccionar archivo»</b> y elegid el diseño de la platabanda (imagen o PDF), o un archivo con el texto tal como debe aparecer. El archivo se sube en cuanto lo elegís: no hay que pulsar ningún otro botón.</li>
+  <li>Si tenéis dudas, abrid <b>«Ejemplo de platabanda en un stand»</b> y <b>«Medidas del stand»</b> para ver cómo queda y sus medidas.</li>
+  <li>Opcional: si queréis <b>personalizar vuestro stand</b> (vinilos, decoración, mobiliario propio…), marcad la casilla. La organización se pondrá en contacto con vosotros para daros el contacto de la empresa que monta los stands.</li>
+</ol>
+<figure><img src="img/20_stand.png" style="width:58%"><figcaption>Pestaña «Stand» antes de subir la platabanda.</figcaption></figure>
+</div>
+<div class="block">
+<p>Una vez subido, veréis el archivo (1) con una vista previa. Si queréis cambiarlo, pulsad <b>«Reemplazar archivo»</b>.
+Cuando sea el definitivo, pulsad <b>«Confirmar stand»</b> (2).</p>
+<figure><img src="img/21_stand_subido.png" style="width:52%"><figcaption>Platabanda subida, lista para confirmar.</figcaption></figure>
+</div>
+</section>
+
+<!-- 5 ------------------------------------------------------------------------------------------>
+<section class="chapter">
+<div class="chapter-start">
+<h1>5. Difusión</h1>
+<p>Pestaña <b>«Difusión»</b>. Necesitamos vuestra autorización para difundir vuestra participación (nombre, logotipo, web,
+redes sociales, dossier y anuncio) en la web, el catálogo y las redes sociales de ESIEM y de la ETSi.</p>
+</div>
+
+<h2>Autorización de difusión</h2>
+<div class="block">
+<ol class="steps">
+  <li>Leed el texto de la autorización y marcad la casilla <b>«Autorizo, en nombre de la empresa, la difusión descrita»</b>.</li>
+  <li>Escribid el <b>nombre y apellidos</b> y el <b>cargo</b> de quien la firma.</li>
+</ol>
+<figure><img src="img/30_difusion_autorizacion.png" style="width:58%"><figcaption>Autorización de difusión.</figcaption></figure>
+</div>
+
+<h2>Página web, redes sociales y contenido especial</h2>
+<div class="block">
+<ol class="steps">
+  <li><b>Página web y redes sociales</b>: rellenad las que tengáis, con la dirección completa (empezando por https://). Son opcionales: si la empresa no tiene alguna, dejadla vacía.</li>
+  <li><b>Contenido especial en redes</b> (opcional): la difusión básica ya está incluida. Si queréis proponer una pieza extra, como un vídeo corto para presentaros a los estudiantes, marcad «Sí» y el equipo de Comunicación de ESIEM se pondrá en contacto con vuestra persona de contacto.</li>
+  <li>Pulsad <b>«Guardar cambios»</b>.</li>
+</ol>
+<figure><img src="img/31_difusion_redes.png" style="width:52%"><figcaption>Web, redes sociales, contenido especial y botón de guardar.</figcaption></figure>
+</div>
+<p>Después, confirmad el apartado con <b>«Confirmar difusión»</b> en el recuadro superior. Si no habéis indicado web o redes
+sociales, la ventana de confirmación os lo recordará; si no tenéis, podéis confirmar igualmente.</p>
+</section>
+
+<!-- 6 ------------------------------------------------------------------------------------------>
+<section class="chapter">
+<div class="chapter-start">
+<h1>6. Dossier</h1>
+<p>Pestaña <b>«Dossier»</b>. Es el material para el catálogo de empresas participantes y la web del encuentro. Hay que subir
+tres archivos:</p>
+</div>
+<table>
+  <tr><th style="width:24%">Archivo</th><th>Qué es</th><th style="width:22%">Formato</th></tr>
+  <tr><td><b>Logotipo</b></td><td>Logotipo de la empresa en alta calidad, preferiblemente con fondo transparente. Es el que aparecerá en la web.</td><td>PNG o SVG</td></tr>
+  <tr><td><b>Dossier corporativo</b></td><td>Presentación de la empresa: actividad, perfiles que buscáis, ofertas de empleo y prácticas.</td><td>PDF, DOC o DOCX</td></tr>
+  <tr><td><b>Anuncio</b></td><td>Anuncio de la empresa para el catálogo del encuentro.</td><td>PDF o imagen</td></tr>
+</table>
+<div class="block">
+<ol class="steps">
+  <li>En <b>«Logotipo en alta calidad»</b>, pulsad <b>«Seleccionar archivo»</b> y elegid el logotipo.</li>
+  <li>Haced lo mismo en <b>«Dossier corporativo»</b> y, más abajo, en <b>«Anuncio»</b>.</li>
+</ol>
+<figure><img src="img/40_dossier.png" style="width:62%"><figcaption>Pestaña «Dossier» antes de subir los archivos.</figcaption></figure>
+</div>
+<div class="block">
+<p>Cada archivo se sube en cuanto lo elegís. Cuando estén los tres, pulsad <b>«Confirmar dossier»</b> (1).</p>
+<figure><img src="img/42_dossier_completo.png" style="width:58%"><figcaption>Archivos subidos y botón de confirmar.</figcaption></figure>
+</div>
+
+<h2>Archivos que sube la organización</h2>
+<div class="block">
+<p>Si ya tenemos algún archivo vuestro (por ejemplo, de una edición anterior), puede que lo subamos nosotros por vosotros.
+Lo veréis destacado en amarillo, como <b>«Pendiente de vuestra confirmación»</b>. Revisadlo y:</p>
+<ol class="steps">
+  <li>si es el que queréis usar, pulsad <b>«Confirmar archivo»</b> y, en la ventana, «Aceptar»;</li>
+  <li>si no, pulsad <b>«Reemplazar archivo»</b> y subid el vuestro.</li>
+</ol>
+<p>Mientras haya un archivo pendiente de vuestra confirmación, el apartado no se puede confirmar. Lo mismo puede ocurrir con la
+platabanda en la pestaña «Stand».</p>
+<figure><img src="img/41_dossier_organizacion.png" style="width:56%"><figcaption>Anuncio subido por la organización, pendiente de confirmar.</figcaption></figure>
+</div>
+</section>
+
+<!-- 7 ------------------------------------------------------------------------------------------>
+<section class="chapter">
+<div class="chapter-start">
+<h1>7. Personas que asistirán al evento</h1>
+</div>
+<div class="block">
+<p>Pestaña <b>«Personas que asistirán al evento»</b>. Registrad a las personas de la empresa que vendrán a ESIEM. Cada
+empresa puede registrar <b>como máximo 5 personas</b>; hace falta al menos una para poder confirmar.</p>
+<ol class="steps">
+  <li>Pulsad <b>«+ Añadir persona»</b>.</li>
+</ol>
+<figure><img src="img/50_personas.png" style="width:100%"><figcaption>Lista vacía y botón para añadir personas.</figcaption></figure>
+</div>
+<div class="block">
+<p>Se abre el formulario <b>«Nueva persona»</b>. Rellenad nombre, apellidos y DNI (obligatorios) y, si queréis, cargo, email y
+teléfono. Después:</p>
+<ol class="steps">
+  <li><b>Participación</b>: si la persona estará en el <b>stand</b>, será <b>ponente</b> (por ejemplo, en una mesa redonda) o <b>ambas</b>.</li>
+  <li><b>¿Comerá en el evento?</b> Si respondéis «Sí», aparece <b>¿Tiene alergias?</b></li>
+  <li>Si tiene alergias, <b>especificadlas</b> para que podamos organizar el catering.</li>
+  <li>Pulsad <b>«Guardar»</b>.</li>
+</ol>
+<figure><img src="img/51_personas_formulario.png" style="width:82%"><figcaption>Formulario de una nueva persona.</figcaption></figure>
+</div>
+<div class="block">
+<p>Repetid el proceso con cada persona. En la lista podéis <b>«Editar»</b> o <b>«Borrar»</b> cada una (1). Al llegar al
+máximo, el botón «Añadir persona» se desactiva: para añadir otra, borrad una de la lista. Cuando la lista sea la definitiva,
+pulsad <b>«Confirmar personas asistentes»</b> (2).</p>
+<figure><img src="img/52_personas_lista.png" style="width:92%"><figcaption>Lista de personas registradas.</figcaption></figure>
+</div>
+<div class="note tip"><b>Consejo.</b> Si todavía no sabéis quién vendrá, podéis registrar a las personas más adelante. Lo
+importante es confirmar la lista definitiva antes de la fecha límite.</div>
+</section>
+
+<!-- 8 ------------------------------------------------------------------------------------------>
+<section class="chapter">
+<div class="chapter-start">
+<h1>8. Dudas frecuentes y contacto</h1>
+</div>
+<h2>¡Listo!</h2>
+<div class="block">
+<p>Cuando hayáis confirmado los cinco apartados, todas las tarjetas de «Estado de la participación» aparecerán con el círculo
+verde. No tenéis que hacer nada más en el portal: nos pondremos en contacto con vosotros para los últimos detalles del evento.</p>
+<figure><img src="img/60_estado_final.png" style="width:100%"><figcaption>Todos los apartados confirmados.</figcaption></figure>
+</div>
+
+<h2>Dudas frecuentes</h2>
+<h3>He confirmado un apartado y necesito cambiar algo.</h3>
+<p>Escribidnos a <b>esiem-etsi@us.es</b> indicando el apartado y el cambio: la organización puede corregirlo o reabrir el
+apartado para que lo modifiquéis vosotros y lo volváis a confirmar.</p>
+<h3>No puedo confirmar: el botón está desactivado.</h3>
+<p>Falta algo obligatorio. El recuadro amarillo de la pestaña (y la tarjeta del apartado en «Estado de la participación»)
+dice exactamente qué falta. Recordad también pulsar «Guardar cambios» en «Datos generales» y «Difusión».</p>
+<h3>He perdido el usuario o la contraseña.</h3>
+<p>Buscad el correo de aceptación de ESIEM 2027. Si no lo encontráis, escribidnos y os lo volveremos a enviar.</p>
+<h3>¿Varias personas de la empresa pueden usar el portal?</h3>
+<p>Sí, con el mismo usuario y contraseña. Los cambios que haga una persona los ven las demás.</p>
+<h3>Ha pasado la fecha límite y no he terminado.</h3>
+<p>Mientras no hayáis confirmado un apartado, todavía podéis completarlo, pero hacedlo cuanto antes y avisadnos: necesitamos
+la información para preparar el catálogo, los stands y el catering a tiempo.</p>
+
+<h2>Contacto</h2>
+<p>Para cualquier duda sobre el portal o sobre vuestra participación, escribid a la organización de ESIEM:
+<b>esiem-etsi@us.es</b>.</p>
+<p>¡Gracias por participar en ESIEM 2027!</p>
+</section>
+
+</body>
+</html>
