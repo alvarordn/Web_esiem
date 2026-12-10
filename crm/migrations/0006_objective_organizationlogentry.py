@@ -4,7 +4,7 @@ import django.db.models.deletion
 from django.conf import settings
 from django.db import migrations, models
 
-# Initial objectives, from objetivos.txt (title, deadline).
+# Initial objectives (title, deadline).
 OBJECTIVES = [
     ('Reserva de aulas para charlas', '21/10/2026'),
     ('Solicitud de actividad para reconocimiento de créditos', '02/12/2026'),

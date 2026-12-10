@@ -6,7 +6,7 @@ staticfiles/
 .env
 
 # Database copies: real contact data and password hashes.
-backups/
+antiguo/backups/
 *.sqlite3
 *.sqlite3.bak
 *.backup
@@ -21,3 +21,6 @@ _site/
 
 # Client mockups and raw graphic resources (1+ GB; the optimized copies live in static/)
 mejorasweb_Alicia/
+
+# Old material kept locally only (spec, test data, raw brand resources, DB backups)
+antiguo/

@@ -426,7 +426,7 @@ class NotesTests(ApiTestCase):
 
 
 class OrganizationLogTests(ApiTestCase):
-    def test_objectives_from_objetivos_txt_are_seeded(self):
+    def test_initial_objectives_are_seeded(self):
         objective = Objective.objects.get(title='Solicitar Red Wifi')
         self.assertEqual(objective.deadline.isoformat(), '2027-02-25')
         self.assertEqual(Objective.objects.count(), 24)

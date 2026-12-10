@@ -1,6 +1,6 @@
 # ESIEM · Plataforma web y CRM
 
-Web pública y CRM del **Encuentro Sobre Ingeniería y Empleo** (ETSi, Universidad de Sevilla). Especificación funcional en `especificaciones_del_proyecto.md`.
+Web pública y CRM del **Encuentro Sobre Ingeniería y Empleo** (ETSi, Universidad de Sevilla).
 
 ## Puesta en marcha (Windows / PowerShell)
 
