@@ -168,6 +168,25 @@ else:
         },
     }
 
+# Notices of the public forms («Contacto») to the general mailbox, sent from a separate account
+# (a Gmail address with an app password). Console output when it isn't configured.
+NOTIFY_EMAIL_USER = os.environ.get('ESIEM_NOTIFY_SMTP_USER', '')
+NOTIFY_FROM_EMAIL = os.environ.get('ESIEM_NOTIFY_FROM_EMAIL') or (
+    f'Web ESIEM <{NOTIFY_EMAIL_USER}>' if NOTIFY_EMAIL_USER else DEFAULT_FROM_EMAIL)
+if NOTIFY_EMAIL_USER:
+    MAILERS['notifications'] = {
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        'OPTIONS': {
+            'host': os.environ.get('ESIEM_NOTIFY_SMTP_HOST', 'smtp.gmail.com'),
+            'port': int(os.environ.get('ESIEM_NOTIFY_SMTP_PORT', 587)),
+            'username': NOTIFY_EMAIL_USER,
+            'password': os.environ.get('ESIEM_NOTIFY_SMTP_PASSWORD', ''),
+            'use_tls': True,
+        },
+    }
+else:
+    MAILERS['notifications'] = {'BACKEND': 'django.core.mail.backends.console.EmailBackend'}
+
 
 if not DEBUG:
     SESSION_COOKIE_SECURE = True

@@ -1,8 +1,10 @@
 import datetime
+import logging
 from urllib.parse import quote, urlencode
 from zoneinfo import ZoneInfo
 
 from django.conf import settings
+from django.core.mail import EmailMessage
 from django.contrib.staticfiles import finders
 from django.http import Http404
 from django.shortcuts import redirect, render
@@ -14,6 +16,8 @@ from crm.models import Company, Sector, Specialty
 from . import content
 from .forms import ContactForm, StudentVolunteerForm
 from .models import ContactMessage, EventSettings
+
+logger = logging.getLogger(__name__)
 
 IMAGE_EXTENSIONS = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg')
 
@@ -189,13 +193,37 @@ def organizers(request):
     return render(request, 'core/organizers.html', {'organizers': content.ORGANIZERS})
 
 
+def _notify_contact_message(message):
+    """Email the general mailbox about a new «Contacto» message, from the notifications account
+    (settings.MAILERS['notifications']). «Responder» answers the sender. The message is already
+    stored, so a mail failure is only logged."""
+    lines = [
+        f'Motivo: {message.get_kind_display()}',
+        f'Nombre: {message.name}',
+        f'Email: {message.email}',
+    ]
+    if message.company:
+        lines.append(f'Empresa / entidad: {message.company}')
+    if message.phone:
+        lines.append(f'Teléfono: {message.phone}')
+    body = '\n'.join(lines) + f'\n\nMensaje:\n{message.message}\n'
+    subject = f'[Web ESIEM] Nuevo mensaje de contacto: {message.name}'
+    if message.company:
+        subject += f' ({message.company})'
+    try:
+        EmailMessage(subject=subject, body=body, from_email=settings.NOTIFY_FROM_EMAIL,
+                     to=[content.GENERAL_EMAIL], reply_to=[message.email]).send(using='notifications')
+    except Exception:
+        logger.exception('No se pudo enviar el aviso del mensaje de contacto %s', message.pk)
+
+
 def contact(request):
     """«Contacto»: the message is stored as a ContactMessage (Django admin). ?tipo=empresa|estudiante preselects
     the reason; after sending, the page shows the confirmation (?enviado=1)."""
     if request.method == 'POST' and not getattr(settings, 'STATIC_EXPORT', False):
         form = ContactForm(request.POST)
         if form.is_valid():
-            form.save()
+            _notify_contact_message(form.save())
             return redirect(f"{reverse('core:contact')}?enviado=1#formulario")
     else:
         kind = request.GET.get('tipo')

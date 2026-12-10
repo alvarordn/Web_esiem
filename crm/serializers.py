@@ -69,7 +69,7 @@ class CompanySerializer(serializers.ModelSerializer):
             'signer_name', 'signer_capacity', 'hr_contact_name', 'hr_contact_email', 'max_attendees',
             'diffusion_authorized', 'diffusion_authorized_name', 'diffusion_authorized_position',
             'diffusion_authorized_at', *progress_mod.SOCIAL_FIELDS, 'extra_diffusion',
-            *CONFIRM_FIELDS, 'progress', 'portal_access',
+            'custom_stand', *CONFIRM_FIELDS, 'progress', 'portal_access',
         ]
         # The attendee limit is changed in the Django admin / the DB, not through the panel;
         # the confirmations through the `confirm-section` endpoint.

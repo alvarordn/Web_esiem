@@ -373,6 +373,25 @@ a.card:hover { box-shadow: 0 4px 12px -2px rgba(15, 23, 42, .1); }
 }
 .timeline-item.kind-system::before { background: var(--esiem-blue); }
 .timeline-item.kind-call::before { background: var(--esiem-red); }
+/* Sent emails stand out: framed green box and a bigger green dot with a ring, still centred on the line
+   (19px dot; the box's 2px border moves the item's padding edge). */
+.timeline-item.kind-email {
+  border: 2px solid #059669;
+  background: #ECFDF5;
+  border-radius: .9rem;
+  padding: .7rem 1rem;
+  margin-bottom: 1.1rem;
+}
+.timeline-item.kind-email::before {
+  left: -33px;
+  top: .85rem;
+  width: 19px;
+  height: 19px;
+  background: #059669;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px #059669;
+}
+.timeline-item.kind-email .badge { background: #059669; color: #fff; }
 
 .data-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
 .data-table th { text-align: left; font-weight: 700; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; }

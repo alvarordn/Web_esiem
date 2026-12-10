@@ -17,7 +17,7 @@ from rest_framework.response import Response
 from core.models import EventSettings, current_edition
 
 from . import credentials as credentials_mod
-from . import emailing, materials, progress
+from . import emailing, exports, materials, progress
 from .models import (
     Company,
     CompanyContact,
@@ -73,7 +73,7 @@ class CompanyViewSet(viewsets.ModelViewSet):
 
     def get_permissions(self):
         if self.action in ('create', 'destroy', 'emails', 'send_email', 'email_template', 'portal_credentials',
-                           'materials_zip', 'all_materials_zip'):
+                           'materials_zip', 'all_materials_zip', 'attendees_xlsx'):
             return [IsOrganizer()]
         return super().get_permissions()
 
@@ -102,7 +102,8 @@ class CompanyViewSet(viewsets.ModelViewSet):
             return
         keys = list(serializer.validated_data)
         groups = [('general', progress.GENERAL_FIELDS, 'sus datos generales'),
-                  ('diffusion', progress.DIFFUSION_FIELDS, 'sus datos de difusión')]
+                  ('diffusion', progress.DIFFUSION_FIELDS, 'sus datos de difusión'),
+                  ('stand', progress.STAND_FIELDS, 'sus datos del stand')]
         for section, fields, _ in groups:
             if fields.intersection(keys):
                 ensure_section_open(self.request.user, company, section)
@@ -119,7 +120,10 @@ class CompanyViewSet(viewsets.ModelViewSet):
                                        text=f'La empresa ha actualizado {what}: {", ".join(labels)}.')
         if 'extra_diffusion' in changed and company.extra_diffusion:
             CRMNote.objects.create(company=company, author=self.request.user, kind=CRMNote.Kind.SYSTEM,
-                                   text='La empresa desea una pieza extra de difusión: la organización debe ponerse en contacto con ella.')
+                                   text='La empresa quiere proponer contenido especial en redes: el equipo de Comunicación y Difusión debe ponerse en contacto con ella.')
+        if 'custom_stand' in changed and company.custom_stand:
+            CRMNote.objects.create(company=company, author=self.request.user, kind=CRMNote.Kind.SYSTEM,
+                                   text='La empresa desea personalizar su stand: la organización debe facilitarle el contacto de quien monta los stands.')
 
     def perform_destroy(self, instance):
         # Contacts, notes, attendees, emails and documentation cascade; the company's portal users
@@ -210,6 +214,15 @@ class CompanyViewSet(viewsets.ModelViewSet):
         edition = materials.safe_name(EventSettings.load().edition_name)
         filename = f'{edition}_{group}_{timezone.localdate():%Y-%m-%d}.zip'
         return FileResponse(archive, as_attachment=True, filename=filename, content_type='application/zip')
+
+    @action(detail=False, methods=['get'], url_path='attendees-xlsx')
+    def attendees_xlsx(self, request):
+        """Excel with every person the companies of the current edition registered for the event."""
+        event = EventSettings.load()
+        workbook = exports.attendees_workbook(event.edition_name)
+        filename = f'{materials.safe_name(event.edition_name)}_asistentes_{timezone.localdate():%Y-%m-%d}.xlsx'
+        return FileResponse(workbook, as_attachment=True, filename=filename,
+                            content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
 
     @staticmethod
     def _log_company_file_changes(company, user, data, previous):

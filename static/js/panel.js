@@ -406,6 +406,9 @@
            title="Logotipo, dossier y anuncio de cada empresa, en una carpeta por empresa">⬇ Descargar material del dossier</a>
         <a class="btn btn-ghost btn-sm" href="${esc(config.apiRoot)}companies/materials-zip/?group=stand" download
            title="Platabanda de cada empresa, en una carpeta por empresa">⬇ Descargar material del stand</a>
+        <span class="text-sm font-semibold text-gray-600 sm:ml-4">Asistentes:</span>
+        <a class="btn btn-ghost btn-sm" href="${esc(config.apiRoot)}companies/attendees-xlsx/" download
+           title="Todas las personas que asistirán al evento, con sus datos y su empresa">⬇ Descargar asistentes (Excel)</a>
       </div>`;
     // Fresh element per render so the delete listener doesn't pile up.
     const panel = document.createElement('div');
@@ -785,7 +788,7 @@
     if (!state.templates) state.templates = await api('email-templates/');
     let companies = await api('mailing/');
 
-    const filter = { combine: 'all', search: '', rules: [] };
+    const filter = { combine: 'all', search: '', primaryOnly: false, rules: [] };
     const selected = new Set(); // contact ids
     let visible = []; // [{c, p}] after filtering
     let preview = null; // the reviewed message: {subject, body, recipients, companies: [{id, name, recipients}]}
@@ -810,6 +813,9 @@
             <div class="flex flex-wrap items-center gap-3">
               <button type="button" class="btn btn-ghost btn-sm" data-add-rule>+ Añadir condición</button>
               <input type="search" data-search class="input sm:!w-80" placeholder="Buscar por empresa, nombre o email…">
+              <label class="flex items-center gap-2 text-sm font-semibold cursor-pointer">
+                <input type="checkbox" data-primary-only> Solo el contacto principal de cada empresa
+              </label>
             </div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -863,19 +869,13 @@
     function matches(c, p) {
       const q = filter.search.trim().toLowerCase();
       if (q && ![c.name, p.name, p.email].some((x) => (x || '').toLowerCase().includes(q))) return false;
+      if (filter.primaryOnly && !p.is_primary) return false;
       if (!filter.rules.length) return true;
       const results = filter.rules.map((r) => Boolean(FILTER_FIELDS[r.field].test(c, p, r.value)) !== r.negate);
       return filter.combine === 'all' ? results.every(Boolean) : results.some(Boolean);
     }
 
     // ----- list -----
-    const STATE_ICON = { done: ['✓', 'text-green-700'], pending: ['…', 'text-amber-700'], missing: ['✗', 'text-rojo'] };
-    const fileBadges = (c) => [['logo', 'Logo'], ['dossier', 'Dossier'], ['advert', 'Anuncio'], ['banner', 'Platabanda']]
-      .map(([f, label]) => {
-        const [icon, cls] = STATE_ICON[c[`${f}_state`]] || STATE_ICON.missing;
-        return `<span class="whitespace-nowrap ${cls}" title="${esc(label)}">${icon} ${esc(label)}</span>`;
-      }).join(' · ');
-
     function renderList() {
       visible = [];
       companies.forEach((c) => c.contacts.forEach((p) => { if (matches(c, p)) visible.push({ c, p }); }));
@@ -886,7 +886,7 @@
         <table class="data-table">
           <thead><tr>
             <th><input type="checkbox" data-check-all ${allChecked ? 'checked' : ''} aria-label="Seleccionar todos los contactos filtrados"></th>
-            <th>Empresa</th><th>Contacto</th><th>Email</th><th>Progreso</th><th>Asistentes</th><th>Material</th>
+            <th>Empresa</th><th>Contacto</th><th>Email</th><th>Progreso</th>
           </tr></thead>
           <tbody>${visible.map(({ c, p }) => `
             <tr>
@@ -896,8 +896,6 @@
               <td>${esc(p.name || '—')}${p.is_primary ? ' <span class="text-xs text-oro font-semibold">★ principal</span>' : ''}${p.position ? `<br><span class="text-xs text-gray-500">${esc(p.position)}</span>` : ''}</td>
               <td class="text-sm break-all">${esc(p.email)}</td>
               <td>${progressDots(c)}</td>
-              <td class="text-sm whitespace-nowrap">${c.attendee_count}/${esc(c.max_attendees)}</td>
-              <td class="text-xs">${fileBadges(c)}</td>
             </tr>`).join('')}</tbody>
         </table>` : '<p class="text-gray-500">Ningún contacto cumple el filtro.</p>';
       updateCounts();
@@ -986,6 +984,10 @@
     });
     $p('[data-search]').addEventListener('input', (e) => {
       filter.search = e.target.value;
+      renderList();
+    });
+    $p('[data-primary-only]').addEventListener('change', (e) => {
+      filter.primaryOnly = e.target.checked;
       renderList();
     });
 
@@ -1549,7 +1551,7 @@
       const open = new Set([...timeline.querySelectorAll('details[open]')].map((d) => d.dataset.note));
       timeline.innerHTML = notes.length ? notes.map((n) => `
         <div class="timeline-item kind-${esc(n.kind)}">
-          <p class="text-xs text-gray-500"><strong class="text-gray-700">${esc(fmtDateTime(n.created_at))}</strong> · ${esc(n.author_name)} · <span class="badge">${esc(n.kind_display)}</span></p>
+          <p class="text-xs text-gray-500"><strong class="text-gray-700">${esc(fmtDateTime(n.created_at))}</strong> · ${esc(n.author_name)} · <span class="badge">${n.kind === 'email' ? '✉ ' : ''}${esc(n.kind_display)}</span></p>
           ${noteBody(n, open.has(String(n.id)))}
         </div>`).join('') : '<p class="text-gray-500">Sin anotaciones todavía.</p>';
     }
@@ -1836,40 +1838,47 @@
 
     const fileRow = ([name, label, accept, help, examples = []]) => {
       const url = doc[name];
-      const preview = url && name === 'logo' ? `<div class="logo-tile border border-gray-200 rounded-lg mt-2 w-48 bg-white"><img src="${esc(url)}" alt="Logotipo"></div>` : '';
+      // Images (logo, platabanda, anuncio…) show a preview of the uploaded file.
+      const isImage = url && /\.(png|jpe?g|webp|gif|svg)$/i.test(fileName(url));
+      const preview = isImage ? `<div class="logo-tile border border-gray-200 rounded-lg mt-2 ${name === 'logo' ? 'w-48' : 'max-w-md h-40'} bg-white"><img src="${esc(url)}" alt="${esc(label)}"></div>` : '';
       // Only files the organizers uploaded for the company carry a confirmation step.
       const fromOrganizer = url && doc[`${name}_by_organizer`];
       const confirmedAt = doc[`${name}_confirmed_at`];
+      // Company view of an organizer's file still to confirm: highlighted box with «Confirmar archivo».
+      // Once confirmed (or replaced by the company's own file) it goes back to the normal view.
+      const pending = fromOrganizer && !confirmedAt && !isOrganizer && !locked;
       let status = '';
       if (fromOrganizer && isOrganizer) {
         status = confirmedAt
           ? `<p class="text-sm mt-2 text-green-700">✔ Confirmado por la empresa el ${esc(fmtDateTime(confirmedAt))}</p>`
           : '<p class="text-sm mt-2 text-amber-700">Subido por la organización · pendiente de confirmación por la empresa</p>';
-      } else if (fromOrganizer && !locked) {
+      } else if (pending) {
         status = `
-          <p class="text-sm mt-2 text-gray-600">Este archivo lo ha subido la organización del ESIEM. Puedes reemplazarlo por otro o confirmar que es el que queréis usar.</p>
-          <label class="flex items-start gap-2 mt-2 text-sm font-semibold cursor-pointer">
-            <input type="checkbox" data-confirm="${name}" class="mt-0.5" ${confirmedAt ? 'checked' : ''}>
-            <span>Confirmo que este es el archivo que queremos usar${confirmedAt ? ` <span class="font-normal text-gray-500">(${esc(fmtDateTime(confirmedAt))})</span>` : ''}</span>
-          </label>`;
+          <p class="text-sm mt-3 text-gray-800">La organización del ESIEM ha subido este archivo por vosotros. Revisadlo y confirmad que es el que queréis usar, o reemplazadlo por otro.</p>
+          <button type="button" class="btn btn-accent btn-sm mt-3" data-confirm-file="${name}">✔ Confirmar archivo</button>`;
       } else if (url && isOrganizer) {
         status = '<p class="text-sm mt-2 text-gray-500">Subido por la empresa</p>';
       }
+      const boxClass = locked ? 'locked-box' : pending ? 'border-2 border-oro bg-oro/10' : 'border border-gray-200';
       return `
-        <form class="rounded-lg p-4 ${locked ? 'locked-box' : 'border border-gray-200'}" data-file="${name}">
+        <form class="rounded-lg p-4 ${boxClass}" data-file="${name}">
+          ${pending ? '<p class="text-xs font-bold uppercase tracking-wide text-amber-700 mb-2">Pendiente de vuestra confirmación</p>' : ''}
           <p class="font-semibold">${esc(label)}</p>
           ${help ? `<p class="text-sm text-gray-600 mt-1">${esc(help)}</p>` : ''}
           ${examples.length ? `<p class="text-sm mt-1">${examples.map(([text, href]) => `<a class="text-azul hover:underline cursor-zoom-in" href="${esc(href)}" target="_blank" rel="noopener" data-lightbox="${esc(href)}" data-caption="${esc(text)}">🖼 ${esc(text)}</a>`).join(' · ')}</p>` : ''}
-          <p class="text-sm mt-2">${url ? `<a class="text-azul hover:underline break-all" href="${esc(url)}" target="_blank" rel="noopener">${esc(fileName(url))}</a> · <a class="text-azul hover:underline" href="${esc(url)}" download>Descargar</a>` : '<span class="text-gray-500">Sin archivo</span>'}</p>
-          ${preview}
+          ${url ? `
+            <div class="mt-3 rounded-lg border border-azul/30 bg-azul/5 p-3">
+              <p class="text-xs font-bold uppercase tracking-wide text-azul">Archivo subido</p>
+              <p class="text-sm mt-1">📄 <a class="text-azul font-semibold hover:underline break-all" href="${esc(url)}" target="_blank" rel="noopener">${esc(fileName(url))}</a> · <a class="text-azul hover:underline" href="${esc(url)}" download>Descargar</a></p>
+              ${preview}
+            </div>` : '<p class="text-sm mt-2 text-gray-500">Sin archivo</p>'}
           ${status}
-          ${locked ? '' : `<div class="flex flex-col sm:flex-row gap-2 mt-3 sm:items-center">
-            <label class="file-picker flex-1">
-              <input type="file" name="${name}" ${accept ? `accept="${accept}"` : ''} required>
-              <span class="file-picker-btn">📎 Seleccionar archivo</span>
-              <span class="file-picker-name">Ningún archivo seleccionado</span>
+          ${locked ? '' : `<div class="mt-3">
+            <label class="file-picker">
+              <input type="file" name="${name}" ${accept ? `accept="${accept}"` : ''}>
+              <span class="file-picker-btn">📎 ${url ? 'Reemplazar archivo' : 'Seleccionar archivo'}</span>
+              <span class="file-picker-name">Se subirá en cuanto lo elijas</span>
             </label>
-            <button class="btn btn-primary btn-sm">${url ? 'Reemplazar' : 'Subir'}</button>
           </div>`}
         </form>`;
     };
@@ -1889,6 +1898,15 @@
           </div>
           ${group.files.map(fileRow).join('')}
         </section>
+        ${section === 'stand' ? `
+          <section class="card p-5 space-y-3 ${locked ? 'locked-box' : ''}">
+            <h2 class="text-2xl">Personalización del stand</h2>
+            <p class="text-sm text-gray-600">Si queréis personalizar vuestro stand (vinilos, decoración, mobiliario propio…), marcad la casilla. La organización se pondrá en contacto con vosotros para facilitaros el contacto de la empresa que monta los stands.</p>
+            <label class="flex items-start gap-2 font-semibold cursor-pointer">
+              <input type="checkbox" data-custom-stand class="mt-1" ${c.custom_stand ? 'checked' : ''} ${locked ? 'disabled' : ''}>
+              <span>Sí, queremos personalizar nuestro stand</span>
+            </label>
+          </section>` : ''}
       </div>`;
 
     mountConfirmBar($('[data-confirm-bar]', root), section);
@@ -1897,26 +1915,48 @@
     root.querySelectorAll('[data-file]').forEach((form) => {
       const input = $('input[type=file]', form);
       if (!input) return; // locked: no upload controls
-      input.addEventListener('change', () => {
+      // Choosing a file uploads it straight away (no «Subir» button).
+      const nameEl = $('.file-picker-name', form);
+      const idleText = nameEl.textContent;
+      form.addEventListener('submit', (e) => e.preventDefault());
+      input.addEventListener('change', async () => {
         const picked = input.files[0];
-        const nameEl = $('.file-picker-name', form);
-        nameEl.textContent = picked ? picked.name : 'Ningún archivo seleccionado';
-        nameEl.classList.toggle('has-file', Boolean(picked));
-      });
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const ok = await run($('button', form), () => api(`companies/${c.id}/documentation/`, { method: 'PATCH', form: new FormData(form) }), 'Archivo subido.');
-        if (ok) showTab(section);
+        if (!picked) return;
+        nameEl.textContent = `Subiendo «${picked.name}»…`;
+        nameEl.classList.add('has-file');
+        // Built before run() disables the input: FormData skips disabled controls (it would send no file).
+        const body = new FormData(form);
+        const ok = await run(input, () => api(`companies/${c.id}/documentation/`, { method: 'PATCH', form: body }), 'Archivo subido.');
+        if (ok) {
+          showTab(section);
+        } else {
+          input.value = '';
+          nameEl.textContent = idleText;
+          nameEl.classList.remove('has-file');
+        }
       });
     });
 
-    root.querySelectorAll('[data-confirm]').forEach((box) => {
-      box.addEventListener('change', async () => {
-        const name = box.dataset.confirm;
-        const message = box.checked ? 'Archivo confirmado.' : 'Confirmación retirada.';
-        const ok = await run(box, () => api(`companies/${c.id}/documentation/`, { method: 'PATCH', json: { [`${name}_confirmed`]: box.checked } }), message);
-        if (ok) showTab(section);
-        else box.checked = !box.checked;
+    const customStand = $('[data-custom-stand]', root);
+    if (customStand) {
+      customStand.addEventListener('change', async () => {
+        const message = customStand.checked
+          ? 'Anotado: la organización se pondrá en contacto con vosotros.' : 'Personalización del stand retirada.';
+        const updated = await run(customStand, () => api(`companies/${c.id}/`, { method: 'PATCH', json: { custom_stand: customStand.checked } }), message);
+        if (updated) state.company = updated;
+        else customStand.checked = !customStand.checked;
+      });
+    }
+
+    root.querySelectorAll('[data-confirm-file]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const name = button.dataset.confirmFile;
+        const [, label] = group.files.find(([n]) => n === name);
+        const ok = await askConfirmation('Confirmar archivo',
+          `¿Confirmáis que el archivo que ha subido la organización para <strong>${esc(label)}</strong> es el que queréis usar?`);
+        if (!ok) return;
+        const saved = await run(button, () => api(`companies/${c.id}/documentation/`, { method: 'PATCH', json: { [`${name}_confirmed`]: true } }), 'Archivo confirmado.');
+        if (saved) showTab(section);
       });
     });
   }
@@ -1968,9 +2008,12 @@
             </div>
           </section>
           <section class="space-y-3">
-            <h2 class="text-2xl">Pieza extra de difusión</h2>
-            <p class="text-sm text-gray-600">Si deseáis una pieza extra de difusión de vuestra empresa (por ejemplo, una publicación destacada o un vídeo en las redes de ESIEM), marcad la casilla y la organización se pondrá en contacto con vosotros para concretarla.</p>
-            ${checkbox('extra_diffusion', c.extra_diffusion, 'Sí, deseamos una pieza extra de difusión')}
+            <h2 class="text-2xl">Contenido especial en redes <span class="text-base font-normal text-gray-500">(opcional)</span></h2>
+            <p class="text-sm text-gray-600">La difusión básica de tu participación ya está incluida. Solo si se desea proponer una pieza extra (como un vídeo corto para presentar la entidad o daros a conocer a los alumnos), marca tu interés aquí: el equipo de Comunicación y Difusión de ESIEM contactará con la persona de contacto para dar pautas y concretar el formato.</p>
+            ${[[true, 'Sí, me interesa hablar para proponer contenido especial'], [false, 'No, solo la difusión habitual']].map(([value, text]) => `
+              <label class="flex items-start gap-2 font-semibold cursor-pointer">
+                <input type="radio" name="extra_diffusion" value="${value}" class="mt-1" ${Boolean(c.extra_diffusion) === value ? 'checked' : ''}><span>${text}</span>
+              </label>`).join('')}
           </section>
           ${locked ? '' : '<button class="btn btn-primary">Guardar cambios</button>'}
           </fieldset>
@@ -1983,7 +2026,7 @@
       e.preventDefault();
       const data = formObject(form);
       data.diffusion_authorized = form.elements.diffusion_authorized.checked;
-      data.extra_diffusion = form.elements.extra_diffusion.checked;
+      data.extra_diffusion = form.elements.extra_diffusion.value === 'true';
       const updated = await run($('button', form), () => api(`companies/${c.id}/`, { method: 'PATCH', json: data }), 'Datos guardados.');
       if (updated) {
         state.company = updated;

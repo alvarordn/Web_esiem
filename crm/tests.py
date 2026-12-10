@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 from django.core import mail
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
+from django.utils import timezone
 from django.urls import reverse
 from rest_framework.test import APIClient
 
@@ -299,7 +300,7 @@ class CompanyScopingTests(ApiTestCase):
             'diffusion_authorized': True, 'diffusion_authorized_name': 'Ana López', 'extra_diffusion': True}, format='json')
         self.assertEqual(response.status_code, 200)
         self.assertIsNotNone(response.json()['diffusion_authorized_at'])
-        self.assertTrue(CRMNote.objects.filter(company=self.acme, text__contains='pieza extra de difusión').exists())
+        self.assertTrue(CRMNote.objects.filter(company=self.acme, text__contains='contenido especial en redes').exists())
         response = self.client.post(f'{url}confirm-section/', {'section': 'diffusion'}, format='json')
         self.assertIsNotNone(response.json()['diffusion_confirmed_at'])
         self.assertEqual(self.client.patch(url, {'instagram': 'https://instagram.com/acme'}, format='json').status_code, 403)
@@ -310,6 +311,18 @@ class CompanyScopingTests(ApiTestCase):
         self.assertEqual(response.status_code, 400)
         self.assertIn('domicilio', response.json()['detail'])
         self.assertEqual(self.client.patch(url, {'founded_year': 3000}, format='json').status_code, 400)
+
+    def test_custom_stand_request(self):
+        self.client.force_authenticate(self.company_user)
+        url = f'/api/companies/{self.acme.id}/'
+        response = self.client.patch(url, {'custom_stand': True}, format='json')
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()['custom_stand'])
+        self.assertTrue(CRMNote.objects.filter(company=self.acme, text__contains='personalizar su stand').exists())
+        # Part of the «Stand» section: locked once the company confirms it.
+        self.acme.stand_confirmed_at = timezone.now()
+        self.acme.save()
+        self.assertEqual(self.client.patch(url, {'custom_stand': False}, format='json').status_code, 403)
 
     def test_sector_other_and_specialties(self):
         self.client.force_authenticate(self.company_user)
@@ -756,6 +769,27 @@ class MaterialsZipTests(ApiTestCase):
     def test_company_users_cannot_download_zips(self):
         self.assertEqual(self.client.get(f'/api/companies/{self.acme.id}/materials-zip/').status_code, 403)
         self.assertEqual(self.client.get('/api/companies/materials-zip/?group=stand').status_code, 403)
+
+
+class AttendeesExcelTests(ApiTestCase):
+    def test_organizer_downloads_every_attendee(self):
+        from openpyxl import load_workbook
+        EventAttendee.objects.create(company=self.acme, first_name='Eva', last_name='Ruiz', dni='9',
+                                     eats_at_event=True, has_allergies=True, allergies='Gluten')
+        self.client.force_authenticate(self.organizer)
+        response = self.client.get('/api/companies/attendees-xlsx/')
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('.xlsx', response['Content-Disposition'])
+        ws = load_workbook(io.BytesIO(b''.join(response.streaming_content))).active
+        rows = list(ws.iter_rows(values_only=True))
+        self.assertEqual(rows[0][0], 'Empresa')
+        self.assertEqual(len(rows), EventAttendee.objects.count() + 1)
+        eva = next(row for row in rows if row[4] == 'Eva')
+        self.assertEqual((eva[0], eva[11], eva[12]), ('Acme', 'Sí', 'Gluten'))
+
+    def test_company_users_cannot_download_it(self):
+        self.client.force_authenticate(self.company_user)
+        self.assertEqual(self.client.get('/api/companies/attendees-xlsx/').status_code, 403)
 
 
 @override_settings(MEDIA_ROOT=tempfile.mkdtemp())

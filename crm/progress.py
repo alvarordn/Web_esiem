@@ -31,6 +31,8 @@ DIFFUSION_FIELDS = {
     'website', 'diffusion_authorized', 'diffusion_authorized_name', 'diffusion_authorized_position',
     'extra_diffusion', *SOCIAL_FIELDS,
 }
+# Company fields of the «Stand» tab (the rest of the stand lives in CompanyDocumentation).
+STAND_FIELDS = {'custom_stand'}
 # CompanyDocumentation fields per section.
 DOSSIER_FILES = ['logo', 'dossier', 'advert']
 STAND_FILES = ['banner']

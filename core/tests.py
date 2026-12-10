@@ -1,3 +1,6 @@
+from unittest import mock
+
+from django.core import mail
 from django.test import TestCase
 from django.urls import reverse
 
@@ -73,6 +76,20 @@ class ContactFormTests(TestCase):
         message = ContactMessage.objects.get()
         self.assertEqual((message.company, message.kind), ('Empresa SA', 'empresa'))
         self.assertContains(self.client.get(f'{self.url}?enviado=1'), '¡Mensaje enviado correctamente!')
+        # The general mailbox gets a notice; «Responder» answers the sender.
+        self.assertEqual(len(mail.outbox), 1)
+        notice = mail.outbox[0]
+        self.assertEqual(notice.to, ['esiem-etsi@us.es'])
+        self.assertEqual(notice.reply_to, ['laura@empresa.test'])
+        self.assertIn('Empresa SA', notice.subject)
+        self.assertIn('Queremos un stand.', notice.body)
+
+    def test_mail_failure_keeps_the_message(self):
+        with mock.patch('core.views.EmailMessage.send', side_effect=OSError('SMTP caído')), self.assertLogs('core.views', 'ERROR'):
+            response = self.client.post(self.url, {
+                'kind': 'estudiante', 'name': 'Pablo', 'email': 'pablo@alum.test', 'message': 'Hola', 'accept_privacy': 'on'})
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(ContactMessage.objects.exists())
 
     def test_company_name_required_for_companies_only(self):
         data = {'kind': 'empresa', 'name': 'Laura', 'email': 'laura@empresa.test', 'message': 'Hola', 'accept_privacy': 'on'}

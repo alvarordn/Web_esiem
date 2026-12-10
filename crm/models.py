@@ -119,7 +119,10 @@ class Company(EditionModel):
     facebook = models.URLField('Facebook', blank=True)
     youtube = models.URLField('YouTube', blank=True)
     other_social = models.CharField('otras redes sociales', max_length=255, blank=True)
-    extra_diffusion = models.BooleanField('desea una pieza extra de difusión', default=False)
+    extra_diffusion = models.BooleanField('quiere proponer contenido especial en redes', default=False)
+    # «Stand» tab: the company wants to customize its stand (the organizers give it the contact of
+    # whoever assembles the stands).
+    custom_stand = models.BooleanField('desea personalizar su stand', default=False)
 
     # Participation form (contract / billing data), filled in on registration.
     address = models.CharField('domicilio', max_length=255, blank=True)
