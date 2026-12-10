@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ESIEM · Documentación de la base de datos</title>
+<!-- Fuente del PDF Documentacion_base_de_datos_ESIEM.pdf. Para regenerarlo (desde la raíz del repositorio):
+     "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --disable-gpu --no-pdf-header-footer
+       --print-to-pdf="docs\Documentacion_base_de_datos_ESIEM.pdf" "docs\documentacion_base_de_datos.html" -->
+<style>
+  @page { size: A4; margin: 22mm 18mm 20mm 18mm;
+    @top-left { content: "ESIEM · Documentación de la base de datos"; font: 8pt Arial, sans-serif; color: #666;
+                border-bottom: 1.5px solid #D4900A; vertical-align: bottom; padding-bottom: 2mm; width: 100%; }
+    @bottom-right { content: "Página " counter(page); font: 8pt Arial, sans-serif; color: #666; }
+  }
+  @page cover { margin: 0; @top-left { content: none; border: none; } @bottom-right { content: none; } }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 9.6pt; line-height: 1.55; color: #1d1d1d; margin: 0; }
+  .cover { page: cover; height: 297mm; position: relative; text-align: center; break-after: page; }
+  .cover .top { height: 12mm; background: #0B2C79; border-bottom: 2mm solid #D4900A; }
+  .cover .bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 6mm; background: #8E1B1B; }
+  .cover .title { padding-top: 78mm; }
+  .cover h1 { font-size: 30pt; font-style: italic; color: #0B2C79; margin: 0; }
+  .cover h2 { font-size: 20pt; font-style: italic; color: #8E1B1B; margin: 4mm 0 8mm; }
+  .cover .sub { font-size: 12pt; color: #555; max-width: 150mm; margin: 0 auto; }
+  .cover .meta { font-size: 11pt; color: #555; margin-top: 48mm; line-height: 1.7; }
+  h1 { font-size: 20pt; font-style: italic; color: #0B2C79; margin: 0 0 4mm; break-after: avoid; }
+  section.chapter { break-before: page; }
+  h2 { font-size: 13.5pt; color: #8E1B1B; margin: 7mm 0 2mm; break-after: avoid; }
+  h3 { font-size: 10.5pt; color: #0B2C79; margin: 5mm 0 1.5mm; break-after: avoid; }
+  p { margin: 0 0 2.5mm; }
+  code { font-family: "Courier New", monospace; font-size: 8.8pt; color: #555; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 8.4pt; line-height: 1.4; }
+  th { background: #0B2C79; color: #fff; text-align: left; padding: 1.6mm 2mm; font-weight: bold; }
+  td { border: 1px solid #d5d8de; padding: 1.4mm 2mm; vertical-align: top; }
+  tr:nth-child(even) td { background: #f3f4f8; }
+  tr { break-inside: avoid; }
+  td:first-child { width: 30%; word-break: break-word; }
+  td:nth-child(2) { width: 13%; }
+  table.files td:first-child { width: 20%; }
+  table.files td:nth-child(2) { width: 42%; }
+  ul { list-style: none; padding-left: 5mm; margin: 0 0 3mm; }
+  li { position: relative; margin-bottom: 1.2mm; }
+  li::before { content: "●"; color: #D4900A; position: absolute; left: -5mm; font-size: 8pt; top: 0.4mm; }
+  .note { padding: 3mm 4mm; margin: 3mm 0 4mm; font-size: 8.8pt; break-inside: avoid; }
+  .warn { background: #fdf0f0; border-left: 1.5mm solid #8E1B1B; }
+  .tip { background: #fdf6e7; border-left: 1.5mm solid #D4900A; }
+  .table-meta { margin-bottom: 1.5mm; }
+  pre { font-family: "Courier New", monospace; font-size: 8.6pt; color: #555; white-space: pre-wrap; margin: 1mm 0 3mm; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="top"></div>
+  <div class="title">
+    <h1>ESIEM</h1>
+    <h2>Documentación de la base de datos</h2>
+    <p class="sub">Qué guarda cada tabla, qué puedes cambiar y qué efecto tiene en la web y en el CRM</p>
+    <p class="meta">Encuentro Sobre Ingeniería y Empleo · ETSi, Universidad de Sevilla<br>
+      Versión del 10/12/2026 · Base de datos PostgreSQL «esiem»</p>
+  </div>
+  <div class="bottom"></div>
+</div>
+
+<!-- 1 ------------------------------------------------------------------------------------------>
+<section class="chapter">
+<h1>1. Visión general</h1>
+<p>La aplicación guarda todos sus datos en una base de datos <b>PostgreSQL</b> llamada <code>esiem</code> (servicio local
+<code>postgresql-x64-18</code>; usuario y contraseña configurados en el archivo <code>.env</code>). Hay doce tablas propias de
+ESIEM y algunas tablas internas de Django.</p>
+
+<table>
+  <tr><th>Tabla</th><th>Edición</th><th>Contenido</th></tr>
+  <tr><td><code>core_eventsettings</code></td><td>Define la actual</td><td>Configuración del evento: fecha, lugar, clave de invitación, carta del director, programa, coste y fechas límite de cada sección del área privada. Una sola fila.</td></tr>
+  <tr><td><code>core_contactmessage</code></td><td>No</td><td>Mensajes enviados desde la página pública «Contacto».</td></tr>
+  <tr><td><code>core_studentvolunteer</code></td><td>Sí</td><td>Inscripciones de alumnos colaboradores (página «Alumnos colaboradores»).</td></tr>
+  <tr><td><code>accounts_user</code></td><td>No</td><td>Usuarios: organizadores y usuarios del portal de cada empresa.</td></tr>
+  <tr><td><code>crm_company</code></td><td>Sí</td><td>Empresas que han enviado el formulario de participación, con sus datos generales, de difusión y el estado de cada sección.</td></tr>
+  <tr><td><code>crm_companycontact</code></td><td>Sí</td><td>Personas de contacto de cada empresa.</td></tr>
+  <tr><td><code>crm_crmnote</code></td><td>Sí</td><td>Bitácora de cada empresa: notas, llamadas, correos y avisos del sistema.</td></tr>
+  <tr><td><code>crm_emailhistory</code></td><td>Sí</td><td>Historial de correos enviados (o registrados desde Outlook), también los masivos de «Contactos».</td></tr>
+  <tr><td><code>crm_eventattendee</code></td><td>Sí</td><td>Personas de cada empresa que asistirán al evento.</td></tr>
+  <tr><td><code>crm_companydocumentation</code></td><td>Sí</td><td>Materiales de cada empresa: logotipo, dossier, anuncio y platabanda.</td></tr>
+  <tr><td><code>crm_objective</code></td><td>Sí</td><td>Objetivos de organización con fecha límite (pestaña «Registro»).</td></tr>
+  <tr><td><code>crm_organizationlogentry</code></td><td>Sí</td><td>Diario de organización (pestaña «Registro»).</td></tr>
+</table>
+
+<h2>Relaciones entre tablas</h2>
+<ul>
+  <li>Cada <b>empresa</b> (<code>crm_company</code>) tiene sus contactos, anotaciones, correos y asistentes (relación uno a muchos) y una ficha de <b>materiales</b> (uno a uno).</li>
+  <li>Los <b>usuarios del portal</b> apuntan a su empresa con la columna <code>company_id</code>.</li>
+  <li>Las anotaciones del diario de organización pueden apuntar a un <b>objetivo</b> (<code>objective_id</code>).</li>
+  <li>Las anotaciones y los correos guardan su autor (<code>author_id</code> / <code>sender_id</code>), un usuario.</li>
+  <li>Los mensajes de contacto y los alumnos colaboradores no están relacionados con ninguna otra tabla.</li>
+</ul>
+
+<h2>Las ediciones de ESIEM</h2>
+<p>Todas las tablas del CRM y la de alumnos colaboradores tienen una columna <code>edition</code> («año de ESIEM»). Al crear un
+registro se rellena automáticamente con el <b>año de la fecha del evento</b> que haya en la configuración. Así cada registro sabe
+a qué edición pertenece.</p>
+<ul>
+  <li>La edición actual es siempre el año de la fecha del evento. No hay un campo «año» aparte: si la fecha es 11/03/2027, la edición es 2027 y el nombre que aparece en la web es «ESIEM 2027» (y el ordinal, «XXIV edición»).</li>
+  <li>La web pública, el formulario de participación, el CRM y el portal de las empresas solo muestran la edición actual.</li>
+  <li>Los registros de ediciones anteriores <b>no se borran nunca</b>: siguen en la base de datos y se consultan desde el admin de Django con el filtro «año de ESIEM».</li>
+</ul>
+
+<h2>Cómo modificar los datos</h2>
+<p>Hay tres formas, de más a menos recomendable:</p>
+<ul>
+  <li><b>El panel privado</b> (/panel/): para el trabajo diario con empresas, correos y objetivos. Registra en la bitácora lo que pasa y aplica todas las reglas (por ejemplo, crear el usuario del portal al enviar la aceptación o bloquear una sección confirmada).</li>
+  <li><b>El admin de Django</b> (/admin/, con un superusuario): para la configuración del evento, los usuarios, los mensajes de contacto y los alumnos colaboradores, las correcciones puntuales y la consulta de ediciones anteriores. Valida los datos y ejecuta la lógica de la aplicación.</li>
+  <li><b>SQL directo</b> (pgAdmin, psql): solo para consultas. Si escribes con SQL te saltas las validaciones y la lógica automática.</li>
+</ul>
+<div class="note warn"><b>Atención.</b> Si cambias la fecha del evento o la fecha límite de un objetivo con SQL (UPDATE), no se
+recalculan los días de antelación, no se mueven las fechas límite de las secciones ni se copian los objetivos a la nueva edición.
+Hazlo siempre desde el admin de Django.</div>
+</section>
+
+<!-- 2 ------------------------------------------------------------------------------------------>
+<section class="chapter">
+<h1>2. Configuración del evento</h1>
+<p class="table-meta">Tabla <code>core_eventsettings</code> · En el admin: <b>Core › Configuración del evento</b></p>
+<p>Una única fila (id = 1) con los datos de la edición actual. El admin no permite crear otra ni borrarla.</p>
+<table>
+  <tr><th>Columna</th><th>Tipo</th><th>Qué guarda</th></tr>
+  <tr><td><code>id</code></td><td>entero</td><td>Siempre 1.</td></tr>
+  <tr><td><code>event_date</code></td><td>fecha y hora</td><td>Fecha y hora del evento. Su año es la edición actual de ESIEM.</td></tr>
+  <tr><td><code>venue</code></td><td>texto</td><td>Lugar del evento.</td></tr>
+  <tr><td><code>invitation_key</code></td><td>texto</td><td>Clave común que las empresas introducen para acceder al formulario de participación.</td></tr>
+  <tr><td><code>director_letter</code></td><td>texto largo</td><td>Texto de la carta del director.</td></tr>
+  <tr><td><code>director_signature</code></td><td>texto</td><td>Firma de la carta del director.</td></tr>
+  <tr><td><code>programme</code></td><td>texto largo</td><td>Programa de la jornada, una actividad por línea: «HH:MM | Actividad», opcionalmente «| Descripción».</td></tr>
+  <tr><td><code>participation_fee</code></td><td>texto</td><td>Coste de participación (texto libre, p. ej. «1.500 € + IVA»).</td></tr>
+  <tr><td><code>general_deadline</code></td><td>fecha</td><td>Fecha límite de «Datos generales» (por defecto, dos meses antes del evento).</td></tr>
+  <tr><td><code>stand_deadline</code></td><td>fecha</td><td>Fecha límite del «Stand» (platabanda; por defecto, 15 días antes).</td></tr>
+  <tr><td><code>diffusion_deadline</code></td><td>fecha</td><td>Fecha límite de «Difusión» (por defecto, un mes antes).</td></tr>
+  <tr><td><code>dossier_deadline</code></td><td>fecha</td><td>Fecha límite del «Dossier» (logotipo, dossier y anuncio; por defecto, 15 días antes).</td></tr>
+  <tr><td><code>attendees_deadline</code></td><td>fecha</td><td>Fecha límite de «Personas que asistirán» (por defecto, un mes antes).</td></tr>
+</table>
+<p>Las instrucciones de pago (<code>payment_instructions</code>) ya no existen: el formulario de participación solo muestra el coste.</p>
+
+<h3>Qué puedes cambiar y qué efecto tiene</h3>
+<ul>
+  <li><b>Fecha y hora del evento</b>: es el campo más importante. Se muestra en la cuenta atrás de la portada y de la página de la edición, en la carta del director y en los correos (<code>{fecha_evento}</code>). Además:<br>
+    – Si la cambias <b>dentro del mismo año</b>, las fechas límite de los objetivos y de las cinco secciones se desplazan con ella (mantienen los mismos días de antelación). Si en el mismo guardado cambias también una fecha límite de sección, se respeta la que hayas escrito.<br>
+    – Si la cambias <b>a otro año</b>, empieza una edición nueva (ver apartado 6).</li>
+  <li><b>Lugar</b>: cabecera y pie de la web, portada, página de la edición, textos legales y correos (<code>{lugar_evento}</code>).</li>
+  <li><b>Clave de invitación</b>: la que se pide en el primer paso del formulario de participación y la que se envía en los correos (<code>{clave_registro}</code>). Al cambiarla, la antigua deja de funcionar al momento, incluso para quien esté rellenando el formulario. <b>Si la dejas vacía, nadie puede registrarse.</b></li>
+  <li><b>Carta del director y firma</b>: página «Carta del Director». Si la carta está vacía se muestra el texto por defecto.</li>
+  <li><b>Programa</b>: línea de tiempo de la página «Información» de la edición. Cada línea «HH:MM | Actividad | descripción» es un punto del programa; las líneas sin «|» se muestran sin hora. La página «Mesas redondas» toma las horas de las líneas que mencionan una mesa redonda.</li>
+  <li><b>Coste de participación</b>: páginas «Información para expositores» y de la edición, y formulario de participación.</li>
+  <li><b>Fechas límite de las secciones</b>: aparecen en la barra de estado del área privada de cada empresa y en los correos (<code>{fecha_limite_…}</code>). Son informativas: pasada la fecha, la empresa todavía puede editar mientras no haya confirmado la sección.</li>
+  <li>El nombre de la edición («ESIEM 2027») no se guarda: se calcula a partir de la fecha. Aparece en el título de la web, en el menú y en los correos (<code>{nombre_evento}</code>).</li>
+</ul>
+</section>
+
+<!-- 3 ------------------------------------------------------------------------------------------>
+<section class="chapter">
+<h1>3. Usuarios</h1>
+<p class="table-meta">Tabla <code>accounts_user</code> · En el admin: <b>Accounts › Usuarios</b></p>
+<p>Organizadores, superusuarios y usuarios del portal de cada empresa. Los usuarios de empresa los crea la aplicación al enviar el
+correo de aceptación.</p>
+<table>
+  <tr><th>Columna</th><th>Tipo</th><th>Qué guarda</th></tr>
+  <tr><td><code>id</code></td><td>entero</td><td>Identificador.</td></tr>
+  <tr><td><code>username</code></td><td>texto</td><td>Nombre de usuario para entrar. En las empresas es el del correo de aceptación: el nombre de la empresa sin la forma jurídica (p. ej. «airbus»; «-2», «-3»… si ya existe).</td></tr>
+  <tr><td><code>password</code></td><td>texto</td><td>Contraseña cifrada (hash). No se puede leer.</td></tr>
+  <tr><td><code>first_name</code>, <code>last_name</code></td><td>texto</td><td>Nombre y apellidos.</td></tr>
+  <tr><td><code>email</code></td><td>texto</td><td>Correo electrónico.</td></tr>
+  <tr><td><code>is_active</code></td><td>sí/no</td><td>Si es «no», el usuario no puede entrar.</td></tr>
+  <tr><td><code>is_staff</code></td><td>sí/no</td><td>«Es staff»: puede entrar en el admin de Django (con los permisos que tenga).</td></tr>
+  <tr><td><code>is_superuser</code></td><td>sí/no</td><td>Superusuario: todos los permisos del admin y acceso completo al CRM.</td></tr>
+  <tr><td><code>is_staff_admin</code></td><td>sí/no</td><td>«Es organizador»: acceso completo al CRM del panel.</td></tr>
+  <tr><td><code>is_company</code></td><td>sí/no</td><td>«Es empresa»: usuario del portal de una empresa.</td></tr>
+  <tr><td><code>company_id</code></td><td>enlace</td><td>Empresa a la que pertenece el usuario del portal.</td></tr>
+  <tr><td><code>last_login</code>, <code>date_joined</code></td><td>fecha y hora</td><td>Último acceso y fecha de alta.</td></tr>
+</table>
+
+<h3>Qué puedes cambiar y qué efecto tiene</h3>
+<ul>
+  <li><b>Es organizador</b>: actívalo para dar a alguien acceso completo al CRM (pestañas «Empresas», «Registro» y «Contactos», correos, descargas). Para que además entre en el admin de Django, marca también «Es staff» y dale permisos, o hazlo superusuario.</li>
+  <li><b>Activo</b>: desactívalo para cortar el acceso de alguien sin borrarlo. Rechazar a una empresa desde el panel lo hace automáticamente con su usuario.</li>
+  <li><b>Contraseña</b>: se cambia con el enlace «formulario» del campo contraseña. En una empresa, la nueva contraseña no se guarda en la ficha, así que el recuadro «Acceso al portal del expositor» del panel no la conocerá. Es mejor fijar otra desde ese recuadro y reenviarla con el correo de aceptación.</li>
+  <li><b>Usuario (username)</b>: es lo que la empresa escribe para entrar. Si lo cambias, comunícaselo.</li>
+  <li><b>Empresa</b>: el usuario solo ve los datos de esa empresa. Además, <b>solo puede entrar si la empresa es de la edición actual</b>: los usuarios de empresas de años anteriores ven un aviso al iniciar sesión y no acceden al portal.</li>
+</ul>
+<div class="note tip"><b>Consejo.</b> Borrar un usuario es definitivo. Las anotaciones y correos que escribió se conservan, pero
+quedan sin autor. Para quitar el acceso es mejor desactivarlo.</div>
+</section>
+
+<!-- 4 ------------------------------------------------------------------------------------------>
+<section class="chapter">
+<h1>4. Tablas del CRM</h1>
+<p>Todas estas tablas tienen además las columnas <code>id</code> y <code>edition</code> («año de ESIEM»), que no se repiten en las
+tablas siguientes. En el admin todas tienen el filtro «año de ESIEM» para consultar cualquier edición.</p>
+
+<h2>4.1 Empresas</h2>
+<p class="table-meta">Tabla <code>crm_company</code> · En el admin: <b>Crm › Empresas</b></p>
+<p>Una fila por empresa y edición. Se crean solo desde el formulario de participación público. El nombre no se puede repetir
+dentro de una misma edición (sin distinguir mayúsculas), pero sí en ediciones distintas: una empresa que repite participa con un
+registro nuevo cada año. En el admin, la ficha incluye también sus contactos y asistentes.</p>
+
+<h3>Datos generales y estado</h3>
+<table>
+  <tr><th>Columna</th><th>Tipo</th><th>Qué guarda</th></tr>
+  <tr><td><code>name</code></td><td>texto</td><td>Nombre de la empresa.</td></tr>
+  <tr><td><code>cif</code></td><td>texto</td><td>CIF (no se puede repetir dentro de la misma edición).</td></tr>
+  <tr><td><code>sector</code></td><td>opción</td><td>IT y Software, Consultoría, Energía, Aeroespacial, Industria y Fabricación, Construcción e Infraestructuras, Instituciones y Colegios Profesionales, Otros.</td></tr>
+  <tr><td><code>sector_other</code></td><td>texto</td><td>Sector escrito por la empresa cuando elige «Otros». Es el que se muestra en la web.</td></tr>
+  <tr><td><code>specialties</code></td><td>lista (JSON)</td><td>Especialidades de la ETSi que busca la empresa: <code>industrial</code>, <code>telecomunicacion</code>, <code>aeroespacial</code>, <code>caminos</code>, <code>quimica</code>, <code>organizacion</code>, <code>energia</code>, <code>electronica</code>.</td></tr>
+  <tr><td><code>founded_year</code></td><td>número</td><td>Año de fundación.</td></tr>
+  <tr><td><code>summary</code></td><td>texto largo</td><td>Resumen público para el directorio de empresas.</td></tr>
+  <tr><td><code>status</code></td><td>opción</td><td>Estado: <code>interested</code> «Interesada», <code>confirmed</code> «Aceptada», <code>declined</code> «Rechazada».</td></tr>
+  <tr><td><code>stand_number</code></td><td>texto</td><td>Stand asignado.</td></tr>
+  <tr><td><code>max_attendees</code></td><td>número</td><td>Máximo de personas que puede registrar la empresa (5 por defecto).</td></tr>
+  <tr><td><code>address</code>, <code>city</code>, <code>postal_code</code></td><td>texto</td><td>Domicilio, población y código postal (formulario de participación).</td></tr>
+  <tr><td><code>phone</code>, <code>fax</code></td><td>texto</td><td>Teléfono y fax de la empresa.</td></tr>
+  <tr><td><code>signer_name</code>, <code>signer_capacity</code></td><td>texto</td><td>Firmante del contrato y calidad en la que firma.</td></tr>
+  <tr><td><code>hr_contact_name</code>, <code>hr_contact_email</code></td><td>texto</td><td>Contacto de Recursos Humanos para estudiantes (CV, ofertas).</td></tr>
+  <tr><td><code>portal_password</code></td><td>texto</td><td>Contraseña del portal enviada en el correo de aceptación, guardada para poder reenviarla.</td></tr>
+  <tr><td><code>created_at</code>, <code>updated_at</code></td><td>fecha y hora</td><td>Alta y última modificación (automáticas).</td></tr>
+</table>
+
+<h3>Difusión y stand</h3>
+<table>
+  <tr><th>Columna</th><th>Tipo</th><th>Qué guarda</th></tr>
+  <tr><td><code>website</code></td><td>URL</td><td>Sitio web (pestaña «Difusión», opcional).</td></tr>
+  <tr><td><code>diffusion_authorized</code></td><td>sí/no</td><td>La empresa autoriza a ESIEM a difundir su participación. Es lo único obligatorio de «Difusión».</td></tr>
+  <tr><td><code>diffusion_authorized_name</code>, <code>diffusion_authorized_position</code></td><td>texto</td><td>Nombre y cargo de quien firma la autorización.</td></tr>
+  <tr><td><code>diffusion_authorized_at</code></td><td>fecha y hora</td><td>Cuándo se firmó la autorización.</td></tr>
+  <tr><td><code>linkedin</code>, <code>instagram</code>, <code>twitter</code>, <code>facebook</code>, <code>youtube</code></td><td>URL</td><td>Redes sociales de la empresa (opcionales).</td></tr>
+  <tr><td><code>other_social</code></td><td>texto</td><td>Otras redes sociales.</td></tr>
+  <tr><td><code>extra_diffusion</code></td><td>sí/no</td><td>Quiere proponer contenido especial en redes; la organización se pone en contacto.</td></tr>
+  <tr><td><code>custom_stand</code></td><td>sí/no</td><td>Quiere personalizar su stand; la organización le da el contacto de quien monta los stands.</td></tr>
+</table>
+
+<h3>Confirmación de las secciones del área privada</h3>
+<table>
+  <tr><th>Columna</th><th>Tipo</th><th>Qué guarda</th></tr>
+  <tr><td><code>general_confirmed_at</code></td><td>fecha y hora</td><td>Cuándo confirmó la empresa sus datos generales.</td></tr>
+  <tr><td><code>stand_confirmed_at</code></td><td>fecha y hora</td><td>Cuándo confirmó el stand (platabanda).</td></tr>
+  <tr><td><code>diffusion_confirmed_at</code></td><td>fecha y hora</td><td>Cuándo confirmó la difusión.</td></tr>
+  <tr><td><code>dossier_confirmed_at</code></td><td>fecha y hora</td><td>Cuándo confirmó el dossier (logotipo, dossier y anuncio).</td></tr>
+  <tr><td><code>attendees_confirmed_at</code></td><td>fecha y hora</td><td>Cuándo confirmó las personas que asistirán.</td></tr>
+</table>
+<p>La forma de pago (<code>payment_method</code>) ya no existe.</p>
+
+<h3>Qué puedes cambiar y qué efecto tiene</h3>
+<ul>
+  <li><b>Estado</b>: las empresas «Aceptadas» de la edición actual aparecen en el directorio público y en la portada. <b>Cambiar el estado en el admin no envía ningún correo ni crea el usuario del portal</b>; eso solo ocurre al enviar el correo de aceptación desde el panel. Igualmente, poner «Rechazada» en el admin no desactiva su usuario.</li>
+  <li><b>Nombre, sector, especialidades, sitio web y resumen público</b>: se ven en la tarjeta de la empresa en el directorio público (si está aceptada), que filtra por sector y especialidad. El nombre también se usa en los correos y para proponer el usuario del portal.</li>
+  <li><b>Stand asignado</b>: aparece en la cabecera de la ficha y en los correos (<code>{stand}</code>). La empresa no lo ve en su área privada.</li>
+  <li><b>Máximo de asistentes</b>: se puede cambiar directamente en la lista de empresas del admin. Al llegar al límite, la empresa ya no puede añadir más personas (<code>{max_asistentes}</code> en los correos).</li>
+  <li><b>Datos generales y de difusión</b>: la empresa los edita desde su portal y cada cambio se anota en la bitácora. Lo que falte aparece en la barra de estado de la empresa y en los indicadores de la vista «Empresas».</li>
+  <li><b>Fechas de confirmación</b>: mientras están vacías, la empresa puede modificar esa sección; con fecha, la sección queda bloqueada para ella (la organización sí puede editarla). Para reabrirla, usa «Reabrir para la empresa» en el panel (queda en la bitácora) o vacía la fecha en el admin.</li>
+  <li><b>Contraseña del portal</b>: solo es una copia para reenviarla. Cambiarla aquí <b>no</b> cambia la contraseña real del usuario.</li>
+  <li><b>Año de ESIEM</b>: decide en qué edición aparece la empresa. Cambiarlo la «mueve» de edición (desaparece del CRM actual o aparece en él). Úsalo solo para corregir errores.</li>
+</ul>
+<div class="note warn"><b>Atención.</b> Borrar una empresa desde el admin borra también sus contactos, anotaciones, correos,
+asistentes y materiales. Sus usuarios del portal no se borran: se quedan sin empresa. Los archivos subidos siguen en la carpeta
+<code>media/companies/</code>. Para conservar el historial, no borres empresas de ediciones pasadas.</div>
+
+<h2>4.2 Contactos</h2>
+<p class="table-meta">Tabla <code>crm_companycontact</code> · En el admin: <b>dentro de cada empresa (Crm › Empresas)</b></p>
+<p>Personas de contacto de cada empresa. Al registrarse se crean el contacto designado (principal) y, si es otra persona, el
+firmante.</p>
+<table>
+  <tr><th>Columna</th><th>Tipo</th><th>Qué guarda</th></tr>
+  <tr><td><code>company_id</code></td><td>enlace</td><td>Empresa.</td></tr>
+  <tr><td><code>name</code>, <code>email</code>, <code>phone</code>, <code>position</code></td><td>texto</td><td>Nombre, email (no se repite dentro de la misma empresa), teléfono y cargo.</td></tr>
+  <tr><td><code>is_primary</code></td><td>sí/no</td><td>Contacto principal.</td></tr>
+</table>
+<h3>Qué puedes cambiar y qué efecto tiene</h3>
+<ul>
+  <li><b>Email</b>: los correos del panel solo se pueden enviar a contactos de la empresa, y la pestaña «Contactos» lista estos mismos contactos para los envíos masivos. Añadir o corregir un email cambia a quién se puede escribir.</li>
+  <li><b>Contacto principal</b>: es el destinatario propuesto por defecto, el nombre del saludo (<code>{nombre_contacto}</code>), la persona de contacto que la empresa edita en «Datos generales» y el email que recibe el usuario del portal al crearse. En «Contactos» se puede filtrar «Solo el contacto principal». Debe haber uno solo: el panel lo garantiza, el admin no.</li>
+</ul>
+
+<h2>4.3 Anotaciones de la bitácora</h2>
+<p class="table-meta">Tabla <code>crm_crmnote</code> · En el admin: <b>Crm › Anotaciones CRM</b></p>
+<p>Historial de cada empresa en «Resumen &amp; Bitácora»: notas, llamadas, reuniones, correos enviados y avisos automáticos (registro,
+cambios de la empresa en su portal, confirmación o reapertura de secciones, autorización de difusión, petición de stand
+personalizado o de contenido especial…).</p>
+<table>
+  <tr><th>Columna</th><th>Tipo</th><th>Qué guarda</th></tr>
+  <tr><td><code>company_id</code></td><td>enlace</td><td>Empresa.</td></tr>
+  <tr><td><code>author_id</code></td><td>enlace</td><td>Quién la escribió (vacío = «Sistema»).</td></tr>
+  <tr><td><code>kind</code></td><td>opción</td><td><code>note</code> nota, <code>call</code> llamada, <code>email</code> correo, <code>meeting</code> reunión, <code>system</code> sistema.</td></tr>
+  <tr><td><code>text</code></td><td>texto largo</td><td>Contenido. En los correos: resumen, línea en blanco y el mensaje completo.</td></tr>
+  <tr><td><code>created_at</code></td><td>fecha y hora</td><td>Momento de la anotación (automático).</td></tr>
+</table>
+<h3>Qué puedes cambiar y qué efecto tiene</h3>
+<ul>
+  <li>En el panel las anotaciones no se pueden editar ni borrar: son un registro histórico. El admin sí lo permite, pero se recomienda no hacerlo. Lo que cambies aquí se ve tal cual en la bitácora.</li>
+</ul>
+
+<h2>4.4 Historial de correos</h2>
+<p class="table-meta">Tabla <code>crm_emailhistory</code> · En el admin: <b>Crm › Historial de correos</b></p>
+<p>Un registro por cada correo enviado desde el panel o registrado como enviado desde Outlook. Los envíos masivos de la pestaña
+«Contactos» (un solo correo con todos en copia oculta) dejan un registro por empresa, con las direcciones de esa empresa.</p>
+<table>
+  <tr><th>Columna</th><th>Tipo</th><th>Qué guarda</th></tr>
+  <tr><td><code>company_id</code>, <code>sender_id</code></td><td>enlace</td><td>Empresa y organizador que lo envió.</td></tr>
+  <tr><td><code>subject</code>, <code>body</code></td><td>texto</td><td>Asunto y cuerpo.</td></tr>
+  <tr><td><code>recipients</code></td><td>lista (JSON)</td><td>Destinatarios de esa empresa.</td></tr>
+  <tr><td><code>template</code></td><td>texto</td><td>Plantilla usada (archivo de la carpeta <code>email_templates</code>).</td></tr>
+  <tr><td><code>manual</code></td><td>sí/no</td><td>Sí = enviado desde el correo del organizador (Outlook) y solo registrado aquí.</td></tr>
+  <tr><td><code>sent_at</code></td><td>fecha y hora</td><td>Fecha de envío.</td></tr>
+</table>
+<h3>Qué puedes cambiar y qué efecto tiene</h3>
+<ul>
+  <li>Es de solo lectura en el admin: sirve de comprobante. Borrar un registro no «desenvía» el correo ni cambia el estado de la empresa.</li>
+</ul>
+
+<h2>4.5 Asistentes</h2>
+<p class="table-meta">Tabla <code>crm_eventattendee</code> · En el admin: <b>dentro de cada empresa (Crm › Empresas)</b></p>
+<p>Personas que cada empresa enviará al evento, como máximo las que indique su «máximo de asistentes». Las rellena la empresa desde
+su portal o la organización.</p>
+<table>
+  <tr><th>Columna</th><th>Tipo</th><th>Qué guarda</th></tr>
+  <tr><td><code>company_id</code></td><td>enlace</td><td>Empresa.</td></tr>
+  <tr><td><code>first_name</code>, <code>last_name</code>, <code>dni</code></td><td>texto</td><td>Nombre, apellidos y DNI.</td></tr>
+  <tr><td><code>position</code>, <code>email</code>, <code>phone</code></td><td>texto</td><td>Cargo, email y teléfono.</td></tr>
+  <tr><td><code>role</code></td><td>opción</td><td>Participación: <code>stand</code> Stand, <code>speaker</code> Ponente, <code>both</code> Stand y ponente.</td></tr>
+  <tr><td><code>eats_at_event</code></td><td>sí/no</td><td>Come en el evento.</td></tr>
+  <tr><td><code>has_allergies</code>, <code>allergies</code></td><td>sí/no, texto</td><td>Si tiene alergias y cuáles. Solo cuenta si come en el evento; el texto es obligatorio si tiene alergias.</td></tr>
+</table>
+<p>La antigua columna <code>dietary_needs</code> (necesidades de catering) se ha sustituido por las tres anteriores.</p>
+<h3>Qué puedes cambiar y qué efecto tiene</h3>
+<ul>
+  <li>Lo que cambies se ve en la pestaña «Personas que asistirán al evento» de la empresa, en el recuento de asistentes de la vista «Empresas» y en el Excel de asistentes que se descarga desde esa vista. Son datos personales (DNI, alergias): consúltalos solo para la organización del evento.</li>
+</ul>
+
+<h2>4.6 Materiales (dossier y stand)</h2>
+<p class="table-meta">Tabla <code>crm_companydocumentation</code> · En el admin: <b>Crm › Dossiers y stands</b></p>
+<p>Una ficha por empresa con los materiales del catálogo (pestaña «Dossier»: logotipo, dossier, anuncio) y del stand (pestaña
+«Stand»: platabanda).</p>
+<table>
+  <tr><th>Columna</th><th>Tipo</th><th>Qué guarda</th></tr>
+  <tr><td><code>company_id</code></td><td>enlace</td><td>Empresa (una ficha por empresa).</td></tr>
+  <tr><td><code>logo</code>, <code>dossier</code>, <code>advert</code>, <code>banner</code></td><td>archivo</td><td>Ruta del archivo dentro de <code>media/</code>: logotipo, dossier, anuncio y platabanda.</td></tr>
+  <tr><td><code>*_by_organizer</code></td><td>sí/no</td><td>El archivo lo subió la organización en nombre de la empresa.</td></tr>
+  <tr><td><code>*_confirmed_at</code></td><td>fecha y hora</td><td>Cuándo la empresa confirmó el archivo que subió la organización.</td></tr>
+  <tr><td><code>power_outlets</code>, <code>chairs</code>, <code>needs_wifi</code>, <code>stand_notes</code></td><td>varios</td><td>Enchufes, sillas, Wi-Fi y otras necesidades del stand. <b>Ya no se piden en el panel</b>: solo conservan lo que se rellenó antes.</td></tr>
+  <tr><td><code>updated_at</code></td><td>fecha y hora</td><td>Última modificación (automática).</td></tr>
+</table>
+<h3>Qué puedes cambiar y qué efecto tiene</h3>
+<ul>
+  <li><b>Logotipo</b>: es el que aparece en el directorio público y en la portada.</li>
+  <li><b>Archivos</b>: entran en las descargas ZIP del panel (por empresa, o de todas por grupo: catálogo o stand). Lo que falte aparece en el LEEME.txt del ZIP, en la barra de estado de la empresa y en los indicadores de la vista «Empresas». Cambiar la ruta en la base de datos no mueve el archivo del disco.</li>
+  <li><b>Subido por la organización / confirmado</b>: un archivo subido por la organización cuenta como pendiente hasta que la empresa lo confirma.</li>
+  <li>No confundas estas fechas de confirmación de cada archivo con las de las secciones «Stand» y «Dossier», que están en la tabla de empresas y son las que bloquean la sección.</li>
+</ul>
+
+<h2>4.7 Objetivos</h2>
+<p class="table-meta">Tabla <code>crm_objective</code> · En el admin: <b>Crm › Objetivos</b></p>
+<p>Tareas de organización del evento con fecha límite (pestaña «Registro»). Se guardan en relación con la fecha del evento para que
+sirvan cualquier año.</p>
+<table>
+  <tr><th>Columna</th><th>Tipo</th><th>Qué guarda</th></tr>
+  <tr><td><code>title</code></td><td>texto</td><td>Objetivo.</td></tr>
+  <tr><td><code>deadline</code></td><td>fecha</td><td>Fecha límite real de esa edición.</td></tr>
+  <tr><td><code>days_before_event</code></td><td>número</td><td>Días entre la fecha límite y el evento (negativo si es después del evento). Se calcula solo.</td></tr>
+  <tr><td><code>done</code></td><td>sí/no</td><td>Completado.</td></tr>
+  <tr><td><code>created_at</code></td><td>fecha y hora</td><td>Alta (automática).</td></tr>
+</table>
+<h3>Qué puedes cambiar y qué efecto tiene</h3>
+<ul>
+  <li><b>Fecha límite</b>: al guardar un objetivo de la edición actual se recalculan sus días de antelación. Ejemplo: evento el 11/03/2027 y fecha límite el 25/02/2027 = 14 días antes.</li>
+  <li><b>Días antes del evento</b>: es de solo lectura. Es lo que se mantiene de un año a otro: si mueves el evento, la fecha límite se recoloca a los mismos días de antelación.</li>
+  <li><b>Completado</b>: el objetivo sale como completado en el panel. Si lo marcas desde el panel se anota en el diario; desde el admin, no.</li>
+  <li><b>Crear objetivos</b> en la edición actual hace que también se copien a la siguiente edición.</li>
+  <li>Si borras un objetivo, sus anotaciones del diario se conservan, sin objetivo asociado.</li>
+</ul>
+
+<h2>4.8 Diario de organización</h2>
+<p class="table-meta">Tabla <code>crm_organizationlogentry</code> · En el admin: <b>Crm › Registro de organización</b></p>
+<p>Anotaciones de la pestaña «Registro»: acciones de organización, opcionalmente asociadas a un objetivo. Al completar o reabrir un
+objetivo desde el panel se añade una anotación automática.</p>
+<table>
+  <tr><th>Columna</th><th>Tipo</th><th>Qué guarda</th></tr>
+  <tr><td><code>objective_id</code></td><td>enlace</td><td>Objetivo asociado (opcional).</td></tr>
+  <tr><td><code>author_id</code></td><td>enlace</td><td>Autor.</td></tr>
+  <tr><td><code>text</code></td><td>texto largo</td><td>Contenido.</td></tr>
+  <tr><td><code>created_at</code></td><td>fecha y hora</td><td>Momento de la anotación (automático).</td></tr>
+</table>
+<h3>Qué puedes cambiar y qué efecto tiene</h3>
+<ul>
+  <li>Como la bitácora, en el panel es inmutable. Se recomienda no editar ni borrar anotaciones desde el admin.</li>
+</ul>
+</section>
+
+<!-- 5 ------------------------------------------------------------------------------------------>
+<section class="chapter">
+<h1>5. Formularios de la web pública</h1>
+<p>Dos tablas recogen lo que se envía desde la web pública. No forman parte del CRM del panel: se consultan en el admin de Django.</p>
+
+<h2>5.1 Mensajes de contacto</h2>
+<p class="table-meta">Tabla <code>core_contactmessage</code> · En el admin: <b>Core › Mensajes de contacto</b></p>
+<p>Un registro por cada mensaje enviado desde la página «Contacto». Además, la web envía un aviso por correo al buzón general de
+ESIEM (con «Responder» dirigido a quien escribió). Esta tabla no tiene columna de edición.</p>
+<table>
+  <tr><th>Columna</th><th>Tipo</th><th>Qué guarda</th></tr>
+  <tr><td><code>kind</code></td><td>opción</td><td>Motivo: <code>empresa</code> Empresa / Entidad, <code>estudiante</code> Estudiante / Visitante.</td></tr>
+  <tr><td><code>name</code>, <code>email</code>, <code>phone</code></td><td>texto</td><td>Nombre y apellidos, correo y teléfono (opcional).</td></tr>
+  <tr><td><code>company</code></td><td>texto</td><td>Empresa o entidad (opcional).</td></tr>
+  <tr><td><code>message</code></td><td>texto largo</td><td>Mensaje.</td></tr>
+  <tr><td><code>created_at</code></td><td>fecha y hora</td><td>Recibido (automático).</td></tr>
+  <tr><td><code>handled</code></td><td>sí/no</td><td>Atendido.</td></tr>
+</table>
+<h3>Qué puedes cambiar y qué efecto tiene</h3>
+<ul>
+  <li>El mensaje es de solo lectura en el admin. Solo se marca «Atendido», que se puede cambiar directamente desde la lista. Es una ayuda para la organización y no tiene ningún otro efecto.</li>
+  <li>Si el aviso por correo falla, el mensaje se guarda igualmente: revisa esta tabla de vez en cuando.</li>
+</ul>
+
+<h2>5.2 Alumnos colaboradores</h2>
+<p class="table-meta">Tabla <code>core_studentvolunteer</code> · En el admin: <b>Core › Alumnos colaboradores</b></p>
+<p>Inscripciones de estudiantes que quieren ayudar el día del evento (página «Alumnos colaboradores»). Una por email y edición.</p>
+<table>
+  <tr><th>Columna</th><th>Tipo</th><th>Qué guarda</th></tr>
+  <tr><td><code>edition</code></td><td>número</td><td>Edición en la que se inscribió.</td></tr>
+  <tr><td><code>name</code>, <code>email</code>, <code>phone</code></td><td>texto</td><td>Nombre y apellidos, correo y teléfono.</td></tr>
+  <tr><td><code>degree</code></td><td>texto</td><td>Titulación.</td></tr>
+  <tr><td><code>course</code></td><td>opción</td><td>Curso: <code>1</code> a <code>4</code> (de grado) o <code>master</code>.</td></tr>
+  <tr><td><code>availability</code></td><td>opción</td><td>Disponibilidad: <code>completa</code> toda la jornada, <code>manana</code> solo mañana, <code>tarde</code> solo tarde.</td></tr>
+  <tr><td><code>previous_editions</code></td><td>sí/no</td><td>Ha colaborado en ediciones anteriores.</td></tr>
+  <tr><td><code>comments</code></td><td>texto largo</td><td>Comentarios.</td></tr>
+  <tr><td><code>created_at</code></td><td>fecha y hora</td><td>Recibido (automático).</td></tr>
+  <tr><td><code>handled</code></td><td>sí/no</td><td>Contactado.</td></tr>
+</table>
+<h3>Qué puedes cambiar y qué efecto tiene</h3>
+<ul>
+  <li><b>Contactado</b>: se marca desde la lista del admin, que también filtra por edición, curso y disponibilidad. Es solo una ayuda para la organización.</li>
+  <li><b>Email</b>: un mismo email no puede inscribirse dos veces en la misma edición. Si borras una inscripción, esa persona puede volver a enviarla.</li>
+</ul>
+</section>
+
+<!-- 6 ------------------------------------------------------------------------------------------>
+<section class="chapter">
+<h1>6. Tareas habituales</h1>
+
+<h2>Empezar una nueva edición (p. ej. ESIEM 2028)</h2>
+<ul>
+  <li>Haz antes una copia de seguridad (ver apartado 7).</li>
+  <li>En el admin, abre <b>Configuración del evento</b>, cambia la <b>fecha y hora del evento</b> (p. ej. 09/03/2028 10:00) y guarda.</li>
+  <li>Cambia también la <b>clave de invitación</b> para que no sirva la del año anterior.</li>
+  <li>Revisa la carta del director, el programa, el coste y las fechas límite de las secciones (se habrán desplazado con la fecha).</li>
+  <li>En el panel, pestaña «Registro», revisa los objetivos: ya estarán creados.</li>
+</ul>
+<p>Al guardar la nueva fecha, automáticamente:</p>
+<ul>
+  <li>La web pasa a llamarse «ESIEM 2028» y la cuenta atrás apunta a la nueva fecha.</li>
+  <li>El CRM, el directorio público, las descargas y la pestaña «Contactos» solo muestran las empresas de 2028 (al principio, ninguna).</li>
+  <li>Las empresas de 2027 pueden volver a registrarse con el mismo nombre y CIF.</li>
+  <li>Los usuarios del portal de 2027 ya no pueden entrar. Si la empresa repite, recibirá un usuario nuevo con su aceptación (si el nombre de usuario ya existe, se le añade «-2»).</li>
+  <li>Los objetivos de 2027 se copian a 2028, sin completar, con los mismos días de antelación. Los de 2027 se quedan como estaban.</li>
+  <li>Los alumnos colaboradores de 2027 pueden volver a inscribirse.</li>
+  <li>Todo lo de 2027 sigue en la base de datos: en el admin, filtra por «año de ESIEM: 2027».</li>
+</ul>
+<div class="note tip"><b>Consejo.</b> Si te equivocas de año, vuelve a poner la fecha correcta: la edición anterior vuelve a
+mostrarse tal como estaba. Los objetivos que se hayan copiado al año erróneo se quedan en la base de datos, y puedes borrarlos desde
+el admin filtrando por ese año.</div>
+
+<h2>Cambiar la fecha sin cambiar de año</h2>
+<p>Edita la fecha en la configuración. Las fechas límite de los objetivos y de las cinco secciones de la edición actual se desplazan
+los mismos días.</p>
+
+<h2>Dar acceso a un nuevo organizador</h2>
+<p>En el admin, <b>Usuarios › Añadir</b>: usuario y contraseña. Después, en su ficha, marca <b>«Es organizador»</b>. Si debe entrar
+también en el admin de Django, marca «Es staff» y dale permisos, o «Estado de superusuario».</p>
+
+<h2>Quitar el acceso a una empresa</h2>
+<p>Lo normal es enviarle el correo de rechazo desde el panel (cambia el estado y desactiva su usuario). Para cortar solo el acceso,
+desmarca «Activo» en su usuario.</p>
+
+<h2>Permitir más asistentes a una empresa</h2>
+<p>En el admin, <b>Crm › Empresas</b>: cambia «máximo de asistentes» en la lista y pulsa «Guardar».</p>
+
+<h2>Reabrir una sección que la empresa ya confirmó</h2>
+<p>Desde el panel, en la pestaña de esa sección, usa «Reabrir para la empresa»: queda anotado en la bitácora. En el admin también se puede vaciar la
+fecha de confirmación correspondiente en la ficha de la empresa, pero no deja anotación.</p>
+
+<h2>Consultar ediciones anteriores</h2>
+<p>En el admin, cualquier tabla del CRM › filtro <b>«Por año de ESIEM»</b>. Con SQL, por ejemplo:</p>
+<pre>SELECT name, status, stand_number FROM crm_company WHERE edition = 2027 ORDER BY name;</pre>
+</section>
+
+<!-- 7 ------------------------------------------------------------------------------------------>
+<section class="chapter">
+<h1>7. Lo que no está en la base de datos</h1>
+<p>Algunas cosas se configuran en archivos y no se pueden cambiar desde el admin:</p>
+<table class="files">
+  <tr><th>Dónde</th><th>Qué contiene</th><th>Efecto de cambiarlo</th></tr>
+  <tr><td><code>.env</code></td><td>Conexión a la base de datos (<code>ESIEM_DB_*</code>), servidor de correo SMTP (<code>ESIEM_SMTP_*</code>), <code>ESIEM_EMAIL_AUTOMATIC</code> (envío automático o desde Outlook) y la cuenta de avisos de «Contacto» (<code>ESIEM_NOTIFY_SMTP_*</code>).</td><td>Requiere reiniciar el servidor (runserver).</td></tr>
+  <tr><td><code>email_templates/*.txt</code></td><td>Plantillas de los correos (primera línea «Asunto: …») con marcadores como <code>{nombre_empresa}</code>, <code>{fecha_evento}</code>, <code>{stand}</code>, <code>{fecha_limite_…}</code>, <code>{usuario}</code>…</td><td>Cambia el borrador que propone el panel. El organizador puede editarlo antes de enviar.</td></tr>
+  <tr><td><code>core/content.py</code></td><td>Organizadores, cátedras, redes sociales, cifras de la ETSi y de la portada, y el email general de ESIEM.</td><td>Cambia esas secciones de la web pública y la dirección de respuesta de los correos.</td></tr>
+  <tr><td><code>media/companies/</code></td><td>Archivos subidos por las empresas (logotipos, dossiers…). La base de datos solo guarda la ruta.</td><td>Borrar o mover archivos los deja «rotos» en la web y en los ZIP.</td></tr>
+  <tr><td><code>static/</code></td><td>Estilos, scripts, imágenes y vídeos de la web.</td><td>Cambia el aspecto de la web.</td></tr>
+</table>
+
+<h2>Tablas internas de Django</h2>
+<p><code>auth_group</code>, <code>auth_permission</code>, <code>accounts_user_groups</code>, <code>accounts_user_user_permissions</code>,
+<code>django_session</code>, <code>django_admin_log</code>, <code>django_content_type</code> y <code>django_migrations</code>: grupos y
+permisos, sesiones abiertas, historial de cambios del admin y control de versiones de la base de datos. No hace falta tocarlas.</p>
+<div class="note warn"><b>Atención.</b> No modifiques <code>django_migrations</code> ni la estructura de las tablas (columnas,
+restricciones) a mano: los cambios de estructura se hacen con las migraciones de la aplicación (<code>manage.py migrate</code>).</div>
+
+<h2>Copias de seguridad</h2>
+<p>Antes de cambios importantes (por ejemplo, empezar una edición nueva), conviene hacer una copia con:</p>
+<pre>pg_dump -U esiem -F c -f esiem_AAAA-MM-DD.backup esiem</pre>
+<p>Y para restaurarla (sustituye los datos actuales por los de la copia):</p>
+<pre>pg_restore -U esiem -d esiem --clean esiem_AAAA-MM-DD.backup</pre>
+<p>La copia solo incluye la base de datos: guarda también la carpeta <code>media/</code>, donde están los archivos de las empresas.</p>
+</section>
+
+</body>
+</html>
