@@ -8,6 +8,8 @@ variables (see README.md).
 import os
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -30,11 +32,12 @@ def env_bool(name, default=False):
     return os.environ.get(name, str(default)).lower() in ('1', 'true', 'yes', 'on')
 
 
-SECRET_KEY = os.environ.get(
-    'DJANGO_SECRET_KEY',
-    'django-insecure-vtzw9yta@)+4g58r)jmk=5ypwu#3h7qdp)g^nq$r1+3n^^j0)p',
-)
 DEBUG = env_bool('DJANGO_DEBUG', True)
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', '')
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured('DJANGO_SECRET_KEY is required when DJANGO_DEBUG is false.')
+    SECRET_KEY = 'django-insecure-vtzw9yta@)+4g58r)jmk=5ypwu#3h7qdp)g^nq$r1+3n^^j0)p'
 ALLOWED_HOSTS = [h for h in os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',') if h]
 CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',') if o]
 
@@ -191,3 +194,16 @@ else:
 if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+    # In production the container logs (docker compose logs web) must show errors and tracebacks.
+    LOGGING = {
+        'version': 1,
+        'disable_existing_loggers': False,
+        'handlers': {'console': {'class': 'logging.StreamHandler'}},
+        'root': {'handlers': ['console'], 'level': os.environ.get('ESIEM_LOG_LEVEL', 'WARNING')},
+    }
+
+# Deployment behind the ETSi reverse proxy, which terminates HTTPS and forwards plain HTTP to
+# the nginx container (docker/nginx.conf), which passes X-Forwarded-Proto on to gunicorn.
+# Only enable it when the proxy really sends that header.
+if env_bool('ESIEM_BEHIND_HTTPS_PROXY', False):
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
