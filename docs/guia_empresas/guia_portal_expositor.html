@@ -61,8 +61,34 @@
   .dot.confirmed { background: #15803d; color: #fff; }
   ul.legend { padding-left: 0; }
   ul.legend li::before { content: none; }
-  .toc { margin-top: 4mm; }
-  .toc li { margin-bottom: 1.5mm; }
+  a { color: inherit; text-decoration: none; }
+  /* Índice: una página propia, cada línea es un enlace al apartado. Los números de página se
+     escriben a mano (Chromium no soporta target-counter): comprobadlos al regenerar el PDF. */
+  .toc-page { break-after: page; }
+  .toc-page h1 { margin-bottom: 2mm; }
+  .toc-page .hint { font-size: 9pt; color: #666; margin-bottom: 7mm; }
+  .toc-list { list-style: none; padding: 0; margin: 0; }
+  .toc-list li::before { content: none; }
+  .toc-list > li { margin: 0 0 4mm; }
+  .toc-list a { display: flex; align-items: baseline; }
+  .toc-list a .t { flex: none; }
+  .toc-list a .lead { flex: 1; border-bottom: 1px dotted #999; margin: 0 2mm; transform: translateY(-1mm); }
+  .toc-list a .p { flex: none; }
+  .toc-list > li > a { font-size: 12pt; font-weight: bold; color: #0B2C79; }
+  .toc-list > li > a .n { display: inline-block; width: 8mm; color: #8E1B1B; }
+  .toc-list ul { list-style: none; padding: 0 0 0 8mm; margin: 1.5mm 0 0; }
+  .toc-list ul li { margin: 0 0 1mm; font-size: 10pt; color: #333; }
+  .back { float: right; font: 8pt Arial, sans-serif; color: #8E1B1B; margin-top: 2mm; }
+  /* Pasos a seguir */
+  .flow { display: flex; align-items: stretch; gap: 0; margin: 4mm 0 5mm; break-inside: avoid; }
+  .flow a { flex: 1; display: block; background: #eef2fa; border-top: 1.2mm solid #0B2C79; border-radius: 2mm;
+            padding: 3mm 3mm 3.5mm; text-align: center; }
+  .flow a:nth-of-type(4) { border-top-color: #15803d; background: #edf7f0; }
+  .flow .num { display: block; width: 8mm; height: 8mm; margin: 0 auto 2mm; border-radius: 50%; background: #E0102B;
+               color: #fff; font: bold 12pt/8mm Arial; }
+  .flow .what { display: block; font-weight: bold; color: #0B2C79; font-size: 10pt; line-height: 1.3; }
+  .flow .how { display: block; font-size: 8.4pt; color: #555; line-height: 1.35; margin-top: 1.5mm; }
+  .flow .arrow { flex: none; align-self: center; width: 7mm; text-align: center; color: #D4900A; font: bold 16pt Arial; }
 </style>
 </head>
 <body>
@@ -79,9 +105,43 @@
   <div class="bottom"></div>
 </div>
 
+<!-- Índice ------------------------------------------------------------------------------------->
+<section class="toc-page" id="indice">
+<h1>Índice</h1>
+<p class="hint">Pulsad cualquier apartado para ir directamente a él. Desde cada capítulo, «Índice ↑» os devuelve aquí.</p>
+<ol class="toc-list">
+  <li><a href="#introduccion"><span class="t"><span class="n">1.</span>Introducción</span><span class="lead"></span><span class="p">3</span></a>
+    <ul>
+      <li><a href="#pasos"><span class="t">Pasos a seguir</span><span class="lead"></span><span class="p">3</span></a></li>
+      <li><a href="#entrar"><span class="t">Entrar en el portal</span><span class="lead"></span><span class="p">3</span></a></li>
+      <li><a href="#salir"><span class="t">Volver al portal y salir</span><span class="lead"></span><span class="p">4</span></a></li>
+    </ul></li>
+  <li><a href="#plazos"><span class="t"><span class="n">2.</span>Qué os pedimos y en qué plazos</span><span class="lead"></span><span class="p">5</span></a>
+    <ul>
+      <li><a href="#apartados"><span class="t">Los cinco apartados y sus fechas límite</span><span class="lead"></span><span class="p">5</span></a></li>
+      <li><a href="#preparado"><span class="t">Tened preparado</span><span class="lead"></span><span class="p">5</span></a></li>
+      <li><a href="#estado"><span class="t">El estado de la participación</span><span class="lead"></span><span class="p">6</span></a></li>
+      <li><a href="#confirmar"><span class="t">Cómo se confirma un apartado</span><span class="lead"></span><span class="p">6</span></a></li>
+    </ul></li>
+  <li><a href="#datos-generales"><span class="t"><span class="n">3.</span>Datos generales</span><span class="lead"></span><span class="p">7</span></a></li>
+  <li><a href="#stand"><span class="t"><span class="n">4.</span>Stand</span><span class="lead"></span><span class="p">9</span></a></li>
+  <li><a href="#difusion"><span class="t"><span class="n">5.</span>Difusión</span><span class="lead"></span><span class="p">10</span></a></li>
+  <li><a href="#dossier"><span class="t"><span class="n">6.</span>Dossier</span><span class="lead"></span><span class="p">11</span></a></li>
+  <li><a href="#asistentes"><span class="t"><span class="n">7.</span>Personas que asistirán al evento</span><span class="lead"></span><span class="p">13</span></a></li>
+  <li><a href="#ediciones-anteriores"><span class="t"><span class="n">8.</span>Si habéis participado en ediciones anteriores</span><span class="lead"></span><span class="p">14</span></a></li>
+  <li><a href="#dudas"><span class="t"><span class="n">9.</span>Dudas frecuentes y contacto</span><span class="lead"></span><span class="p">15</span></a>
+    <ul>
+      <li><a href="#listo"><span class="t">¡Listo!</span><span class="lead"></span><span class="p">15</span></a></li>
+      <li><a href="#faq"><span class="t">Dudas frecuentes</span><span class="lead"></span><span class="p">16</span></a></li>
+      <li><a href="#contacto"><span class="t">Contacto</span><span class="lead"></span><span class="p">16</span></a></li>
+    </ul></li>
+</ol>
+</section>
+
 <!-- 1 ------------------------------------------------------------------------------------------>
-<section class="chapter">
+<section class="chapter" id="introduccion">
 <div class="chapter-start">
+<a class="back" href="#indice">Índice ↑</a>
 <h1>1. Introducción</h1>
 <p>¡Enhorabuena! Vuestra participación en <b>ESIEM 2027</b> ha sido aceptada. A partir de ahora, toda la información que
 necesitamos de vuestra empresa se gestiona desde el <b>portal del expositor</b>, el área privada de la web de ESIEM.</p>
@@ -90,19 +150,26 @@ necesitamos de vuestra empresa se gestiona desde el <b>portal del expositor</b>,
 empresa ficticia, <i>Ingeniería Ejemplo S.L.</i>: en vuestro portal veréis los datos de vuestra empresa. En cada captura, los
 <b>recuadros rojos numerados</b> señalan dónde hay que hacer clic o qué hay que rellenar, en el orden de los números.</p>
 
-<p><b>Contenido de la guía</b></p>
-<ol class="toc" style="columns:2; column-gap:10mm">
-  <li>Introducción: cómo entrar en el portal y cómo salir.</li>
-  <li>Qué os pedimos y en qué plazos: el estado de la participación y cómo se confirma cada apartado.</li>
-  <li>Datos generales.</li>
-  <li>Stand.</li>
-  <li>Difusión.</li>
-  <li>Dossier.</li>
-  <li>Personas que asistirán al evento.</li>
-  <li>Dudas frecuentes y contacto.</li>
-</ol>
+<h2 id="pasos">Pasos a seguir</h2>
+<p>En resumen, esto es todo lo que tenéis que hacer. Pulsad cada paso para ver los detalles.</p>
+<div class="flow">
+  <a href="#entrar"><span class="num">1</span><span class="what">Entrad con vuestras credenciales</span>
+    <span class="how">El usuario y la contraseña del correo de aceptación.</span></a>
+  <span class="arrow">➜</span>
+  <a href="#preparado"><span class="num">2</span><span class="what">Preparad el material</span>
+    <span class="how">Logotipo, dossier, anuncio, platabanda y datos de los asistentes.</span></a>
+  <span class="arrow">➜</span>
+  <a href="#datos-generales"><span class="num">3</span><span class="what">Rellenad y guardad cada apartado</span>
+    <span class="how">Datos generales, Stand, Difusión, Dossier y Personas que asistirán.</span></a>
+  <span class="arrow">➜</span>
+  <a href="#confirmar"><span class="num">4</span><span class="what">Confirmad cada apartado</span>
+    <span class="how">Antes de su fecha límite. Una vez confirmado, ya no se puede modificar.</span></a>
+</div>
+<div class="note info"><b>¿Habéis participado en ediciones anteriores?</b> Puede que ya hayamos subido parte de vuestro
+material por vosotros: solo tenéis que revisarlo y confirmarlo. Lo explicamos en el
+<a href="#ediciones-anteriores"><b>apartado 8</b></a>.</div>
 
-<h2>Entrar en el portal</h2>
+<h2 id="entrar">Entrar en el portal</h2>
 <p>Necesitáis el <b>usuario</b> y la <b>contraseña</b> que os enviamos en el correo de aceptación. Os recomendamos guardar ese
 correo: el usuario y la contraseña son los mismos durante toda la edición, y podéis entrar tantas veces como queráis.</p>
 <div class="block">
@@ -120,7 +187,7 @@ derecha (1).</p>
 <figure><img src="img/02_login.png" style="width:30%"><figcaption>Formulario de acceso al área privada.</figcaption></figure>
 </div>
 
-<h2>Volver al portal y salir</h2>
+<h2 id="salir">Volver al portal y salir</h2>
 <div class="block">
 <p>Mientras tengáis la sesión abierta, el botón de la cabecera pasa a llamarse <b>«Mi área»</b> (1): pulsadlo para volver al
 portal desde cualquier página de la web. Para cerrar la sesión, sobre todo en un ordenador compartido, pulsad <b>«Salir»</b> (2).</p>
@@ -131,8 +198,9 @@ sesiones, entre varias personas de la empresa y en el orden que prefiráis.</div
 </section>
 
 <!-- 2 ------------------------------------------------------------------------------------------>
-<section class="chapter">
+<section class="chapter" id="plazos">
 <div class="chapter-start">
+<a class="back" href="#indice">Índice ↑</a>
 <h1>2. Qué os pedimos y en qué plazos</h1>
 </div>
 <div class="block">
@@ -141,7 +209,7 @@ el recuadro <b>«Estado de la participación»</b> y, debajo, las <b>pestañas</
 <figure><img src="img/03_portal.png" style="width:100%"><figcaption>Pantalla principal del portal del expositor.</figcaption></figure>
 </div>
 
-<h2>Los cinco apartados</h2>
+<h2 id="apartados">Los cinco apartados</h2>
 <p>Tenéis que completar y <b>confirmar</b> cinco apartados, cada uno con su fecha límite:</p>
 <table>
   <tr><th style="width:22%">Apartado</th><th>Qué os pedimos</th><th style="width:19%">Fecha límite</th></tr>
@@ -153,7 +221,7 @@ el recuadro <b>«Estado de la participación»</b> y, debajo, las <b>pestañas</
 </table>
 <p class="legend">Las fechas del portal son siempre las vigentes: si alguna cambia, la veréis actualizada en «Estado de la participación».</p>
 
-<h3>Tened preparado</h3>
+<h3 id="preparado">Tened preparado</h3>
 <ul>
   <li>El <b>logotipo</b> de la empresa en alta calidad (PNG o SVG, mejor con fondo transparente).</li>
   <li>El <b>dossier corporativo</b> (PDF o Word) y el <b>anuncio</b> para el catálogo (PDF o imagen).</li>
@@ -163,7 +231,7 @@ el recuadro <b>«Estado de la participación»</b> y, debajo, las <b>pestañas</
   <li>Nombre, apellidos y <b>DNI</b> de cada persona que asistirá, y si comerá en el evento y tiene alergias.</li>
 </ul>
 
-<h2>El estado de la participación</h2>
+<h2 id="estado">El estado de la participación</h2>
 <p>Cada tarjeta (1) corresponde a un apartado: muestra su fecha límite y lo que <b>falta</b> por completar. Si se pasa la fecha,
 la tarjeta lo indica en rojo («Plazo vencido»). Pulsando una tarjeta se abre su pestaña. El círculo de cada tarjeta indica su
 estado, según la leyenda (2):</p>
@@ -179,7 +247,7 @@ confirmarla.</p>
 <figure><img src="img/05_pestanas.png" style="width:100%"><figcaption>Pestañas de los apartados y recuadro de confirmación.</figcaption></figure>
 </div>
 
-<h2>Cómo se confirma un apartado</h2>
+<h2 id="confirmar">Cómo se confirma un apartado</h2>
 <div class="block">
 <p>Todos los apartados se confirman igual. Primero, completad lo que pide el recuadro amarillo. Cuando esté todo, el recuadro
 cambia y se activa el botón <b>«Confirmar…»</b> (1): pulsadlo.</p>
@@ -199,8 +267,9 @@ Confirmad solo cuando hayáis revisado que todo es correcto. Si después necesit
 </section>
 
 <!-- 3 ------------------------------------------------------------------------------------------>
-<section class="chapter">
+<section class="chapter" id="datos-generales">
 <div class="chapter-start">
+<a class="back" href="#indice">Índice ↑</a>
 <h1>3. Datos generales</h1>
 <p>Pestaña <b>«Datos generales»</b>. Aquí están los datos que enviasteis en el formulario de participación. Revisadlos,
 corregid lo que haga falta y completad lo que falta.</p>
@@ -228,14 +297,15 @@ contrato y calidad en la que firma). Comprobad que son correctos: son obligatori
 <figure><img src="img/12_general_rrhh.png" style="width:50%"><figcaption>Contacto de recursos humanos, persona de contacto y botón de guardar.</figcaption></figure>
 </div>
 <p>Cuando esté todo, confirmad el apartado con el botón <b>«Confirmar datos generales»</b> del recuadro superior (ver
-«Cómo se confirma un apartado», en el apartado 2).</p>
+<a href="#confirmar"><b>«Cómo se confirma un apartado»</b></a>, en el apartado 2).</p>
 <div class="note info"><b>Recordad.</b> Pulsad «Guardar cambios» antes de cambiar de pestaña: si no, lo que hayáis escrito en
 esta pestaña se pierde.</div>
 </section>
 
 <!-- 4 ------------------------------------------------------------------------------------------>
-<section class="chapter">
+<section class="chapter" id="stand">
 <div class="chapter-start">
+<a class="back" href="#indice">Índice ↑</a>
 <h1>4. Stand</h1>
 </div>
 <div class="block">
@@ -257,8 +327,9 @@ Cuando sea el definitivo, pulsad <b>«Confirmar stand»</b> (2).</p>
 </section>
 
 <!-- 5 ------------------------------------------------------------------------------------------>
-<section class="chapter">
+<section class="chapter" id="difusion">
 <div class="chapter-start">
+<a class="back" href="#indice">Índice ↑</a>
 <h1>5. Difusión</h1>
 <p>Pestaña <b>«Difusión»</b>. Necesitamos vuestra autorización para difundir vuestra participación (nombre, logotipo, web,
 redes sociales, dossier y anuncio) en la web, el catálogo y las redes sociales de ESIEM y de la ETSi.</p>
@@ -287,8 +358,9 @@ sociales, la ventana de confirmación os lo recordará; si no tenéis, podéis c
 </section>
 
 <!-- 6 ------------------------------------------------------------------------------------------>
-<section class="chapter">
+<section class="chapter" id="dossier">
 <div class="chapter-start">
+<a class="back" href="#indice">Índice ↑</a>
 <h1>6. Dossier</h1>
 <p>Pestaña <b>«Dossier»</b>. Es el material para el catálogo de empresas participantes y la web del encuentro. Hay que subir
 tres archivos:</p>
@@ -310,24 +382,14 @@ tres archivos:</p>
 <p>Cada archivo se sube en cuanto lo elegís. Cuando estén los tres, pulsad <b>«Confirmar dossier»</b> (1).</p>
 <figure><img src="img/42_dossier_completo.png" style="width:58%"><figcaption>Archivos subidos y botón de confirmar.</figcaption></figure>
 </div>
-
-<h2>Archivos que sube la organización</h2>
-<div class="block">
-<p>Si ya tenemos algún archivo vuestro (por ejemplo, de una edición anterior), puede que lo subamos nosotros por vosotros.
-Lo veréis destacado en amarillo, como <b>«Pendiente de vuestra confirmación»</b>. Revisadlo y:</p>
-<ol class="steps">
-  <li>si es el que queréis usar, pulsad <b>«Confirmar archivo»</b> y, en la ventana, «Aceptar»;</li>
-  <li>si no, pulsad <b>«Reemplazar archivo»</b> y subid el vuestro.</li>
-</ol>
-<p>Mientras haya un archivo pendiente de vuestra confirmación, el apartado no se puede confirmar. Lo mismo puede ocurrir con la
-platabanda en la pestaña «Stand».</p>
-<figure><img src="img/41_dossier_organizacion.png" style="width:56%"><figcaption>Anuncio subido por la organización, pendiente de confirmar.</figcaption></figure>
-</div>
+<div class="note info">Si alguno de los archivos aparece ya subido y destacado en amarillo, lo ha subido la organización por
+vosotros: id al <a href="#ediciones-anteriores"><b>apartado 8</b></a>.</div>
 </section>
 
 <!-- 7 ------------------------------------------------------------------------------------------>
-<section class="chapter">
+<section class="chapter" id="asistentes">
 <div class="chapter-start">
+<a class="back" href="#indice">Índice ↑</a>
 <h1>7. Personas que asistirán al evento</h1>
 </div>
 <div class="block">
@@ -360,18 +422,44 @@ importante es confirmar la lista definitiva antes de la fecha límite.</div>
 </section>
 
 <!-- 8 ------------------------------------------------------------------------------------------>
-<section class="chapter">
+<section class="chapter" id="ediciones-anteriores">
 <div class="chapter-start">
-<h1>8. Dudas frecuentes y contacto</h1>
+<a class="back" href="#indice">Índice ↑</a>
+<h1>8. Si habéis participado en ediciones anteriores</h1>
+<p>Si vuestra empresa ya ha participado en ESIEM, puede que tengamos parte de vuestro material de otros años: el logotipo,
+el dossier, el anuncio o la platabanda. Para ahorraros trabajo, la organización puede subirlo por vosotros a vuestro portal,
+y vosotros solo tenéis que revisarlo.</p>
 </div>
-<h2>¡Listo!</h2>
+<div class="block">
+<p>Cada archivo que suba la organización aparece en su pestaña («Dossier» para el logotipo, el dossier y el anuncio;
+«Stand» para la platabanda) destacado en amarillo, con el aviso <b>«Pendiente de vuestra confirmación»</b>. Revisadlo y:</p>
+<ol class="steps">
+  <li>si es el que queréis usar, pulsad <b>«Confirmar archivo»</b> y, en la ventana, «Aceptar»;</li>
+  <li>si no, pulsad <b>«Reemplazar archivo»</b> y subid el vuestro.</li>
+</ol>
+<figure><img src="img/41_dossier_organizacion.png" style="width:56%"><figcaption>Anuncio subido por la organización, pendiente de confirmar.</figcaption></figure>
+</div>
+<div class="note warn"><b>Importante.</b> Mientras haya un archivo pendiente de vuestra confirmación, su apartado no se puede
+confirmar. Y confirmar el archivo no confirma el apartado: cuando estén todos los archivos, pulsad también
+<b>«Confirmar dossier»</b> o <b>«Confirmar stand»</b>.</div>
+<p>El resto de apartados (datos generales, difusión y personas que asistirán) hay que completarlo y confirmarlo de nuevo en
+cada edición, aunque los datos no hayan cambiado.</p>
+</section>
+
+<!-- 9 ------------------------------------------------------------------------------------------>
+<section class="chapter" id="dudas">
+<div class="chapter-start">
+<a class="back" href="#indice">Índice ↑</a>
+<h1>9. Dudas frecuentes y contacto</h1>
+</div>
+<h2 id="listo">¡Listo!</h2>
 <div class="block">
 <p>Cuando hayáis confirmado los cinco apartados, todas las tarjetas de «Estado de la participación» aparecerán con el círculo
 verde. No tenéis que hacer nada más en el portal: nos pondremos en contacto con vosotros para los últimos detalles del evento.</p>
 <figure><img src="img/60_estado_final.png" style="width:100%"><figcaption>Todos los apartados confirmados.</figcaption></figure>
 </div>
 
-<h2>Dudas frecuentes</h2>
+<h2 id="faq">Dudas frecuentes</h2>
 <h3>He confirmado un apartado y necesito cambiar algo.</h3>
 <p>Escribidnos a <b>esiem-etsi@us.es</b> indicando el apartado y el cambio: la organización puede corregirlo o reabrir el
 apartado para que lo modifiquéis vosotros y lo volváis a confirmar.</p>
@@ -386,7 +474,7 @@ dice exactamente qué falta. Recordad también pulsar «Guardar cambios» en «D
 <p>Mientras no hayáis confirmado un apartado, todavía podéis completarlo, pero hacedlo cuanto antes y avisadnos: necesitamos
 la información para preparar el catálogo, los stands y el catering a tiempo.</p>
 
-<h2>Contacto</h2>
+<h2 id="contacto">Contacto</h2>
 <p>Para cualquier duda sobre el portal o sobre vuestra participación, escribid a la organización de ESIEM:
 <b>esiem-etsi@us.es</b>.</p>
 <p>¡Gracias por participar en ESIEM 2027!</p>
