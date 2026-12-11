@@ -3,3 +3,4 @@ djangorestframework==3.18.3
 pillow==13.0.0
 psycopg[binary]==3.3.9
 openpyxl==3.1.5
+gunicorn==27.0.1
