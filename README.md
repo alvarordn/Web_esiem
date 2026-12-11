@@ -16,6 +16,8 @@ python -m venv .venv
 - Área privada (CRM / portal del expositor): http://127.0.0.1:8000/panel/
 - Administración Django (fecha, clave de invitación, carta del director, programa y coste): http://127.0.0.1:8000/admin/
 
+Despliegue en el servidor con Docker: [docs/despliegue.md](docs/despliegue.md).
+
 `seed_demo` crea 33 empresas confirmadas con sus logos de `estilo/Empresas` y dos usuarios de prueba (se muestran por consola).
 
 Organizadores, cátedras, redes sociales y cifras de la ETSi se editan en `core/content.py` (logos en `static/img/`). Para un superusuario propio: `manage.py createsuperuser` (los superusuarios tienen acceso completo al CRM).
