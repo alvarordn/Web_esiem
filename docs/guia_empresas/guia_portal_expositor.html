@@ -8,25 +8,20 @@
        --print-to-pdf="docs\guia_empresas\Guia_portal_expositor_ESIEM.pdf" "docs\guia_empresas\guia_portal_expositor.html"
      Las capturas (img/) son de una empresa ficticia, «Ingeniería Ejemplo S.L.». -->
 <style>
-  @page { size: A4; margin: 22mm 18mm 20mm 18mm;
+  @page { size: A4; margin: 28mm 18mm 18mm 18mm;
     @top-left { content: "ESIEM 2027 · Guía del portal del expositor"; font: 8pt Arial, sans-serif; color: #666;
-                border-bottom: 1.5px solid #D4900A; vertical-align: bottom; padding-bottom: 2mm; width: 100%; }
+                border-bottom: 1.5px solid #D4900A; vertical-align: bottom; padding-bottom: 2mm; margin-bottom: 9mm; width: 100%; }
     @bottom-right { content: "Página " counter(page); font: 8pt Arial, sans-serif; color: #666; }
   }
   @page cover { margin: 0; @top-left { content: none; border: none; } @bottom-right { content: none; } }
   * { box-sizing: border-box; }
   body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.55; color: #1d1d1d; margin: 0; }
-  .cover { page: cover; height: 297mm; position: relative; text-align: center; break-after: page; }
-  .cover .top { height: 12mm; background: #0B2C79; border-bottom: 2mm solid #D4900A; }
-  .cover .bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 6mm; background: #8E1B1B; }
-  .cover .title { padding-top: 70mm; }
-  .cover h1 { font-size: 34pt; font-style: italic; color: #0B2C79; margin: 0; }
-  .cover h2 { font-size: 21pt; font-style: italic; color: #8E1B1B; margin: 4mm 0 8mm; }
-  .cover .sub { font-size: 12.5pt; color: #555; max-width: 150mm; margin: 0 auto; }
-  .cover .meta { font-size: 11pt; color: #555; margin-top: 50mm; line-height: 1.7; }
+  /* Portada: la misma del dossier; fuente en Invitaciones\Dossier\latex\portada_guia_{esp,eng}.tex */
+  .cover { page: cover; height: 297mm; overflow: hidden; break-after: page; }
+  .cover img { display: block; width: 210mm; height: 297mm; }
   h1 { font-size: 20pt; font-style: italic; color: #0B2C79; margin: 0 0 4mm; break-after: avoid; }
   section.chapter { margin-top: 12mm; }
-  section.chapter:first-of-type { margin-top: 0; }
+  #introduccion { margin-top: 0; }
   .chapter-start { break-inside: avoid; }
   h2 { font-size: 13.5pt; color: #8E1B1B; margin: 7mm 0 2mm; break-after: avoid; }
   h3 { font-size: 11pt; color: #0B2C79; margin: 5mm 0 1.5mm; break-after: avoid; }
@@ -93,17 +88,7 @@
 </head>
 <body>
 
-<div class="cover">
-  <div class="top"></div>
-  <div class="title">
-    <h1>ESIEM 2027</h1>
-    <h2>Guía del portal del expositor</h2>
-    <p class="sub">Cómo completar paso a paso la información que os pedimos en el área privada de la web</p>
-    <p class="meta">Encuentro Sobre Ingeniería y Empleo · ETSi, Universidad de Sevilla<br>
-      11 de marzo de 2027</p>
-  </div>
-  <div class="bottom"></div>
-</div>
+<div class="cover"><img src="img/portada_esp.svg" alt="ESIEM 2027. Guía del portal del expositor. Cómo completar paso a paso la información que os pedimos en el área privada de la web. Encuentro sobre Ingeniería y Empleo, ETSi · Universidad de Sevilla, 11 de marzo de 2027."></div>
 
 <!-- Índice ------------------------------------------------------------------------------------->
 <section class="toc-page" id="indice">
@@ -129,9 +114,9 @@
   <li><a href="#dossier"><span class="t"><span class="n">6.</span>Dossier</span><span class="lead"></span><span class="p">11</span></a></li>
   <li><a href="#asistentes"><span class="t"><span class="n">7.</span>Personas que asistirán al evento</span><span class="lead"></span><span class="p">13</span></a></li>
   <li><a href="#ediciones-anteriores"><span class="t"><span class="n">8.</span>Si habéis participado en ediciones anteriores</span><span class="lead"></span><span class="p">14</span></a></li>
-  <li><a href="#dudas"><span class="t"><span class="n">9.</span>Dudas frecuentes y contacto</span><span class="lead"></span><span class="p">15</span></a>
+  <li><a href="#dudas"><span class="t"><span class="n">9.</span>Dudas frecuentes y contacto</span><span class="lead"></span><span class="p">16</span></a>
     <ul>
-      <li><a href="#listo"><span class="t">¡Listo!</span><span class="lead"></span><span class="p">15</span></a></li>
+      <li><a href="#listo"><span class="t">¡Listo!</span><span class="lead"></span><span class="p">16</span></a></li>
       <li><a href="#faq"><span class="t">Dudas frecuentes</span><span class="lead"></span><span class="p">16</span></a></li>
       <li><a href="#contacto"><span class="t">Contacto</span><span class="lead"></span><span class="p">16</span></a></li>
     </ul></li>

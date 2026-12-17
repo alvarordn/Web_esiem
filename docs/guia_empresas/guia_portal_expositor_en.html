@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ESIEM 2027 · Exhibitor portal guide</title>
+<!-- Versión en inglés de guia_portal_expositor.html: mantener las dos a la par.
+     Fuente de Exhibitor_portal_guide_ESIEM.pdf. Para regenerarlo (desde la raíz del repositorio):
+     "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --disable-gpu --no-pdf-header-footer
+       --print-to-pdf="docs\guia_empresas\Exhibitor_portal_guide_ESIEM.pdf" "docs\guia_empresas\guia_portal_expositor_en.html"
+     Las capturas (img/) son de una empresa ficticia, «Ingeniería Ejemplo S.L.». -->
+<style>
+  @page { size: A4; margin: 28mm 18mm 18mm 18mm;
+    @top-left { content: "ESIEM 2027 · Exhibitor portal guide"; font: 8pt Arial, sans-serif; color: #666;
+                border-bottom: 1.5px solid #D4900A; vertical-align: bottom; padding-bottom: 2mm; margin-bottom: 9mm; width: 100%; }
+    @bottom-right { content: "Page " counter(page); font: 8pt Arial, sans-serif; color: #666; }
+  }
+  @page cover { margin: 0; @top-left { content: none; border: none; } @bottom-right { content: none; } }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.55; color: #1d1d1d; margin: 0; }
+  /* Portada: la misma del dossier; fuente en Invitaciones\Dossier\latex\portada_guia_{esp,eng}.tex */
+  .cover { page: cover; height: 297mm; overflow: hidden; break-after: page; }
+  .cover img { display: block; width: 210mm; height: 297mm; }
+  h1 { font-size: 20pt; font-style: italic; color: #0B2C79; margin: 0 0 4mm; break-after: avoid; }
+  section.chapter { margin-top: 12mm; }
+  #introduccion { margin-top: 0; }
+  .chapter-start { break-inside: avoid; }
+  h2 { font-size: 13.5pt; color: #8E1B1B; margin: 7mm 0 2mm; break-after: avoid; }
+  h3 { font-size: 11pt; color: #0B2C79; margin: 5mm 0 1.5mm; break-after: avoid; }
+  p { margin: 0 0 2.5mm; }
+  b, strong { color: #111; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9pt; line-height: 1.4; }
+  th { background: #0B2C79; color: #fff; text-align: left; padding: 1.8mm 2mm; }
+  td { border: 1px solid #d5d8de; padding: 1.6mm 2mm; vertical-align: top; }
+  tr:nth-child(even) td { background: #f3f4f8; }
+  tr { break-inside: avoid; }
+  ul, ol.steps { padding-left: 5mm; margin: 0 0 3mm; }
+  ul { list-style: none; }
+  ul li { position: relative; margin-bottom: 1.2mm; }
+  ul li::before { content: "●"; color: #D4900A; position: absolute; left: -5mm; font-size: 8pt; top: 0.4mm; }
+  ol.steps { list-style: none; counter-reset: step; padding-left: 8mm; }
+  ol.steps > li { position: relative; margin-bottom: 1.8mm; counter-increment: step; }
+  ol.steps > li::before { content: counter(step); position: absolute; left: -8mm; top: 0.2mm; width: 5.2mm; height: 5.2mm;
+    border-radius: 50%; background: #E0102B; color: #fff; font: bold 8pt Arial; display: flex; align-items: center; justify-content: center; }
+  .block { break-inside: avoid; }
+  figure { margin: 3mm 0 5mm; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; border: 1px solid #d5d8de; border-radius: 2mm; box-shadow: 0 1mm 3mm rgba(0,0,0,.08); }
+  figcaption { font-size: 8.4pt; color: #666; margin-top: 1.5mm; font-style: italic; }
+  .note { padding: 3mm 4mm; margin: 3mm 0 4mm; font-size: 9pt; break-inside: avoid; }
+  .warn { background: #fdf0f0; border-left: 1.5mm solid #8E1B1B; }
+  .tip { background: #fdf6e7; border-left: 1.5mm solid #D4900A; }
+  .info { background: #eef2fa; border-left: 1.5mm solid #0B2C79; }
+  .legend { font-size: 9pt; color: #444; }
+  .dot { display: inline-block; width: 4.5mm; height: 4.5mm; border-radius: 50%; vertical-align: -1mm; text-align: center;
+         font: bold 7pt/4.5mm Arial; margin-right: 1mm; }
+  .dot.pending { border: 1px solid #aaa; color: #555; }
+  .dot.complete { background: #F2B830; color: #111; }
+  .dot.confirmed { background: #15803d; color: #fff; }
+  ul.legend { padding-left: 0; }
+  ul.legend li::before { content: none; }
+  a { color: inherit; text-decoration: none; }
+  /* Índice: una página propia, cada línea es un enlace al apartado. Los números de página se
+     escriben a mano (Chromium no soporta target-counter): comprobadlos al regenerar el PDF. */
+  .toc-page { break-after: page; }
+  .toc-page h1 { margin-bottom: 2mm; }
+  .toc-page .hint { font-size: 9pt; color: #666; margin-bottom: 7mm; }
+  .toc-list { list-style: none; padding: 0; margin: 0; }
+  .toc-list li::before { content: none; }
+  .toc-list > li { margin: 0 0 4mm; }
+  .toc-list a { display: flex; align-items: baseline; }
+  .toc-list a .t { flex: none; }
+  .toc-list a .lead { flex: 1; border-bottom: 1px dotted #999; margin: 0 2mm; transform: translateY(-1mm); }
+  .toc-list a .p { flex: none; }
+  .toc-list > li > a { font-size: 12pt; font-weight: bold; color: #0B2C79; }
+  .toc-list > li > a .n { display: inline-block; width: 8mm; color: #8E1B1B; }
+  .toc-list ul { list-style: none; padding: 0 0 0 8mm; margin: 1.5mm 0 0; }
+  .toc-list ul li { margin: 0 0 1mm; font-size: 10pt; color: #333; }
+  .back { float: right; font: 8pt Arial, sans-serif; color: #8E1B1B; margin-top: 2mm; }
+  /* Pasos a seguir */
+  .flow { display: flex; align-items: stretch; gap: 0; margin: 4mm 0 5mm; break-inside: avoid; }
+  .flow a { flex: 1; display: block; background: #eef2fa; border-top: 1.2mm solid #0B2C79; border-radius: 2mm;
+            padding: 3mm 3mm 3.5mm; text-align: center; }
+  .flow a:nth-of-type(4) { border-top-color: #15803d; background: #edf7f0; }
+  .flow .num { display: block; width: 8mm; height: 8mm; margin: 0 auto 2mm; border-radius: 50%; background: #E0102B;
+               color: #fff; font: bold 12pt/8mm Arial; }
+  .flow .what { display: block; font-weight: bold; color: #0B2C79; font-size: 10pt; line-height: 1.3; }
+  .flow .how { display: block; font-size: 8.4pt; color: #555; line-height: 1.35; margin-top: 1.5mm; }
+  .flow .arrow { flex: none; align-self: center; width: 7mm; text-align: center; color: #D4900A; font: bold 16pt Arial; }
+</style>
+</head>
+<body>
+
+<div class="cover"><img src="img/portada_eng.svg" alt="ESIEM 2027. Exhibitor portal guide. How to complete, step by step, the information we ask for in the private area of the website. Engineering and Employment Meeting, ETSi · University of Seville, March 11, 2027."></div>
+
+<!-- Contents ------------------------------------------------------------------------------------>
+<section class="toc-page" id="indice">
+<h1>Contents</h1>
+<p class="hint">Click any section to go straight to it. In each chapter, “Contents ↑” brings you back here.</p>
+<ol class="toc-list">
+  <li><a href="#introduccion"><span class="t"><span class="n">1.</span>Introduction</span><span class="lead"></span><span class="p">3</span></a>
+    <ul>
+      <li><a href="#pasos"><span class="t">Steps to follow</span><span class="lead"></span><span class="p">3</span></a></li>
+      <li><a href="#entrar"><span class="t">Logging in to the portal</span><span class="lead"></span><span class="p">3</span></a></li>
+      <li><a href="#salir"><span class="t">Returning to the portal and logging out</span><span class="lead"></span><span class="p">4</span></a></li>
+    </ul></li>
+  <li><a href="#plazos"><span class="t"><span class="n">2.</span>What we need from you and by when</span><span class="lead"></span><span class="p">5</span></a>
+    <ul>
+      <li><a href="#apartados"><span class="t">The five sections and their deadlines</span><span class="lead"></span><span class="p">5</span></a></li>
+      <li><a href="#preparado"><span class="t">What to have ready</span><span class="lead"></span><span class="p">6</span></a></li>
+      <li><a href="#estado"><span class="t">Participation status</span><span class="lead"></span><span class="p">6</span></a></li>
+      <li><a href="#confirmar"><span class="t">How to confirm a section</span><span class="lead"></span><span class="p">7</span></a></li>
+    </ul></li>
+  <li><a href="#datos-generales"><span class="t"><span class="n">3.</span>General information</span><span class="lead"></span><span class="p">8</span></a></li>
+  <li><a href="#stand"><span class="t"><span class="n">4.</span>Stand</span><span class="lead"></span><span class="p">10</span></a></li>
+  <li><a href="#difusion"><span class="t"><span class="n">5.</span>Promotion</span><span class="lead"></span><span class="p">11</span></a></li>
+  <li><a href="#dossier"><span class="t"><span class="n">6.</span>Dossier</span><span class="lead"></span><span class="p">13</span></a></li>
+  <li><a href="#asistentes"><span class="t"><span class="n">7.</span>People attending the event</span><span class="lead"></span><span class="p">14</span></a></li>
+  <li><a href="#ediciones-anteriores"><span class="t"><span class="n">8.</span>If you have taken part in previous editions</span><span class="lead"></span><span class="p">16</span></a></li>
+  <li><a href="#dudas"><span class="t"><span class="n">9.</span>Frequently asked questions and contact</span><span class="lead"></span><span class="p">17</span></a>
+    <ul>
+      <li><a href="#listo"><span class="t">All done!</span><span class="lead"></span><span class="p">17</span></a></li>
+      <li><a href="#faq"><span class="t">Frequently asked questions</span><span class="lead"></span><span class="p">17</span></a></li>
+      <li><a href="#contacto"><span class="t">Contact</span><span class="lead"></span><span class="p">17</span></a></li>
+    </ul></li>
+</ol>
+</section>
+
+<!-- 1 ------------------------------------------------------------------------------------------>
+<section class="chapter" id="introduccion">
+<div class="chapter-start">
+<a class="back" href="#indice">Contents ↑</a>
+<h1>1. Introduction</h1>
+<p>Congratulations! Your participation in <b>ESIEM 2027</b> has been accepted. From now on, all the information we need from
+your company is managed through the <b>exhibitor portal</b>, the private area of the ESIEM website.</p>
+</div>
+<p>This guide explains, step by step and with screenshots, how to complete each section. The screenshots belong to a fictitious
+company, <i>Ingeniería Ejemplo S.L.</i>: in your portal you will see your own company's details. In each screenshot, the
+<b>numbered red boxes</b> show where to click or what to fill in, in numerical order.</p>
+<div class="note info"><b>The portal is in Spanish.</b> In this guide, the names of buttons, tabs and fields are given exactly
+as they appear on screen, followed by their English translation in brackets: <b>«Guardar cambios»</b> (Save changes).</div>
+
+<h2 id="pasos">Steps to follow</h2>
+<p>In short, this is all you have to do. Click each step to see the details.</p>
+<div class="flow">
+  <a href="#entrar"><span class="num">1</span><span class="what">Log in with your credentials</span>
+    <span class="how">The username and password in the acceptance email.</span></a>
+  <span class="arrow">➜</span>
+  <a href="#preparado"><span class="num">2</span><span class="what">Prepare the material</span>
+    <span class="how">Logo, dossier, advertisement, stand sign and attendees' details.</span></a>
+  <span class="arrow">➜</span>
+  <a href="#datos-generales"><span class="num">3</span><span class="what">Fill in and save each section</span>
+    <span class="how">General information, Stand, Promotion, Dossier and People attending.</span></a>
+  <span class="arrow">➜</span>
+  <a href="#confirmar"><span class="num">4</span><span class="what">Confirm each section</span>
+    <span class="how">Before its deadline. Once confirmed, it can no longer be changed.</span></a>
+</div>
+<div class="note info"><b>Have you taken part in previous editions?</b> We may already have uploaded some of your material for
+you: you only have to review and confirm it. See <a href="#ediciones-anteriores"><b>section 8</b></a>.</div>
+
+<h2 id="entrar">Logging in to the portal</h2>
+<p>You need the <b>username</b> and <b>password</b> we sent you in the acceptance email. We recommend keeping that email: the
+username and password stay the same throughout this edition, and you can log in as many times as you like.</p>
+<div class="block">
+<p>Open the ESIEM website (or the login link in the acceptance email) and click the <b>«Área privada»</b> (Private area)
+button at the top right (1).</p>
+<figure><img src="img/01_area_privada.png" style="width:100%"><figcaption>«Área privada» button in the website header.</figcaption></figure>
+</div>
+<div class="block">
+<p>On the login page:</p>
+<ol class="steps">
+  <li>Enter the <b>username</b> («Usuario») from the acceptance email.</li>
+  <li>Enter the <b>password</b> («Contraseña»). You can click the eye icon to check that you have typed it correctly.</li>
+  <li>Click <b>«Entrar»</b> (Log in).</li>
+</ol>
+<figure><img src="img/02_login.png" style="width:30%"><figcaption>Private area login form.</figcaption></figure>
+</div>
+
+<h2 id="salir">Returning to the portal and logging out</h2>
+<div class="block">
+<p>While you are logged in, the button in the header changes to <b>«Mi área»</b> (My area) (1): click it to return to the portal
+from any page of the website. To log out, especially on a shared computer, click <b>«Salir»</b> (Log out) (2).</p>
+<figure><img src="img/61_salir.png" style="width:100%"><figcaption>«Mi área» and «Salir» in the header, once logged in.</figcaption></figure>
+</div>
+<div class="note tip"><b>Tip.</b> Everything you save is recorded immediately: you can complete the portal over several
+sessions, with several people from the company, and in whatever order you prefer.</div>
+</section>
+
+<!-- 2 ------------------------------------------------------------------------------------------>
+<section class="chapter" id="plazos">
+<div class="chapter-start">
+<a class="back" href="#indice">Contents ↑</a>
+<h1>2. What we need from you and by when</h1>
+</div>
+<div class="block">
+<p>When you log in you will see a header with your company's name and <b>assigned stand</b> (once we have assigned it), the
+<b>«Estado de la participación»</b> (Participation status) box and, below it, the <b>tabs</b> for each section.</p>
+<figure><img src="img/03_portal.png" style="width:100%"><figcaption>Main screen of the exhibitor portal.</figcaption></figure>
+</div>
+
+<h2 id="apartados">The five sections</h2>
+<p>You have to complete and <b>confirm</b> five sections, each with its own deadline:</p>
+<table>
+  <tr><th style="width:25%">Section</th><th>What we need</th><th style="width:19%">Deadline</th></tr>
+  <tr><td><b>General information</b><br><span class="legend">«Datos generales» («Resumen» in the status box)</span></td><td>Review the details from the participation form and add the year of foundation, the engineering specialties you are looking for and a human resources contact for students.</td><td>January 11, 2027</td></tr>
+  <tr><td><b>Stand</b><br><span class="legend">«Stand»</span></td><td>The design of the «platabanda» (the sign on the front of the stand) and, if you wish, a request to customize the stand.</td><td>February 24, 2027</td></tr>
+  <tr><td><b>Promotion</b><br><span class="legend">«Difusión»</span></td><td>Sign the promotion authorization. Your website and social networks are optional.</td><td>February 11, 2027</td></tr>
+  <tr><td><b>Dossier</b><br><span class="legend">«Dossier»</span></td><td>High-quality logo, corporate dossier and advertisement for the catalogue.</td><td>February 24, 2027</td></tr>
+  <tr><td><b>People attending</b><br><span class="legend">«Personas que asistirán»</span></td><td>The people from your company who will come to the event (maximum 5).</td><td>February 11, 2027</td></tr>
+</table>
+<p class="legend">The dates shown in the portal are always the current ones: if any of them changes, you will see it updated in «Estado de la participación».</p>
+
+<h3 id="preparado">What to have ready</h3>
+<ul>
+  <li>The company <b>logo</b> in high quality (PNG or SVG, preferably with a transparent background).</li>
+  <li>The <b>corporate dossier</b> (PDF or Word) and the <b>advertisement</b> for the catalogue (PDF or image).</li>
+  <li>The text or design of the <b>stand sign</b> («platabanda», maximum 15 characters).</li>
+  <li>The name and position of the person <b>signing the promotion authorization</b>.</li>
+  <li>A <b>human resources contact</b> (person or mailbox) for students.</li>
+  <li>First name, last name and <b>ID number</b> («DNI») of each person attending, and whether they will eat at the event and have any allergies.</li>
+</ul>
+
+<h2 id="estado">Participation status</h2>
+<p>Each card (1) corresponds to a section: it shows its deadline and what is still <b>missing</b> («Falta»). If the deadline has
+passed, the card says so in red («Plazo vencido»). Clicking a card opens its tab. The circle on each card shows its status,
+according to the key (2):</p>
+<ul class="legend">
+  <li><span class="dot pending">1</span> <b>«Pendiente»</b> (Pending): information is missing (the number is that of the section).</li>
+  <li><span class="dot complete">✓</span> <b>«Completo, sin confirmar»</b> (Complete, not confirmed): everything is there, it only needs to be confirmed.</li>
+  <li><span class="dot confirmed">✓</span> <b>«Confirmado»</b> (Confirmed): finished.</li>
+</ul>
+<figure><img src="img/04_estado.png" style="width:100%"><figcaption>Participation status of a company that has just logged in for the first time.</figcaption></figure>
+<div class="block">
+<p>Below are the tabs of the five sections. Each tab starts with a yellow box telling you what is missing before you can confirm
+it.</p>
+<figure><img src="img/05_pestanas.png" style="width:100%"><figcaption>Section tabs and confirmation box.</figcaption></figure>
+</div>
+
+<h2 id="confirmar">How to confirm a section</h2>
+<div class="block">
+<p>All sections are confirmed in the same way. First, complete whatever the yellow box asks for. When everything is there, the
+box changes and the <b>«Confirmar…»</b> (Confirm…) button (1) becomes active: click it.</p>
+<figure><img src="img/13_general_confirmar.png" style="width:70%"><figcaption>The confirm button, active once the section is complete.</figcaption></figure>
+</div>
+<div class="block">
+<p>A warning window opens. Click <b>«Aceptar»</b> (Accept) (1) or, if you want to check something first, «Cancelar» (Cancel).</p>
+<figure><img src="img/14_dialogo_confirmar.png" style="width:46%"><figcaption>Confirmation window.</figcaption></figure>
+</div>
+<div class="block">
+<p>The box turns green and the fields are greyed out: the section is <b>confirmed</b>.</p>
+<figure><img src="img/15_general_confirmado.png" style="width:56%"><figcaption>Confirmed section: the information can no longer be changed.</figcaption></figure>
+</div>
+<div class="note warn"><b>Important.</b> Once confirmed, a section <b>can no longer be changed</b> from the portal. Confirm it
+only when you have checked that everything is correct. If you need to change something afterwards, write to us at
+<b>esiem-etsi@us.es</b> and the organizers will reopen it.</div>
+</section>
+
+<!-- 3 ------------------------------------------------------------------------------------------>
+<section class="chapter" id="datos-generales" style="break-before: page; margin-top: 0">
+<div class="chapter-start">
+<a class="back" href="#indice">Contents ↑</a>
+<h1>3. General information</h1>
+<p><b>«Datos generales»</b> tab. It contains the details you sent in the participation form. Review them, correct anything that
+needs correcting and fill in what is missing.</p>
+</div>
+
+<h2>Company details and specialties</h2>
+<div class="block">
+<ol class="steps">
+  <li><b>«Sector»</b>: choose your company's sector. If you choose «Otros» (Other), a field will appear for you to specify it.</li>
+  <li><b>«Año de fundación»</b>: the year the company was founded.</li>
+  <li><b>«Especialidades de interés»</b> (Specialties of interest): tick the ETSi engineering degrees whose students you are interested in. At least one must be ticked. Students will be able to search for companies by specialty on the website.</li>
+</ol>
+<figure><img src="img/11_general_empresa.png" style="width:60%"><figcaption>Sector, year of foundation and specialties of interest.</figcaption></figure>
+</div>
+<p>Further down are the <b>contract and billing</b> details (address, town, postcode, telephone, contract signatory and the
+capacity in which they sign). Check that they are correct: they are all required, except the fax number.</p>
+
+<h2>Contacts</h2>
+<div class="block">
+<ol class="steps">
+  <li><b>«Contacto de recursos humanos para estudiantes»</b> (Human resources contact for students): the person or mailbox that students interested in your company can write to (CVs, job offers and internships). Name (or department) and email.</li>
+  <li><b>«Persona de contacto»</b> (Contact person): the person who receives the emails from the ESIEM organizers. If it changes, update it here.</li>
+  <li>Click <b>«Guardar cambios»</b> (Save changes).</li>
+</ol>
+<figure><img src="img/12_general_rrhh.png" style="width:50%"><figcaption>Human resources contact, contact person and save button.</figcaption></figure>
+</div>
+<p>When everything is ready, confirm the section with the <b>«Confirmar datos generales»</b> (Confirm general information) button
+in the box at the top (see <a href="#confirmar"><b>“How to confirm a section”</b></a>, in section 2).</p>
+<div class="note info"><b>Remember.</b> Click «Guardar cambios» before switching to another tab: otherwise, anything you have
+typed in this tab will be lost.</div>
+</section>
+
+<!-- 4 ------------------------------------------------------------------------------------------>
+<section class="chapter" id="stand">
+<div class="chapter-start">
+<a class="back" href="#indice">Contents ↑</a>
+<h1>4. Stand</h1>
+</div>
+<div class="block">
+<p><b>«Stand»</b> tab. Each company has a white modular stand measuring 3 × 2 m and 2.5 m high, on the ground floor of the School.
+The strip along the top of the front, the <b>«platabanda»</b>, carries the company's sign in black adhesive vinyl (maximum 15
+characters).</p>
+<ol class="steps">
+  <li>Click <b>«Seleccionar archivo»</b> (Select file) and choose the design of the sign (image or PDF), or a file with the text exactly as it should appear. The file is uploaded as soon as you choose it: there is no other button to click.</li>
+  <li>If in doubt, open <b>«Ejemplo de platabanda en un stand»</b> (Example of a sign on a stand) and <b>«Medidas del stand»</b> (Stand dimensions) to see what it looks like and its measurements.</li>
+  <li>Optional: if you want to <b>customize your stand</b> (vinyls, decoration, your own furniture…), tick the box. The organizers will get in touch to give you the contact details of the company that builds the stands.</li>
+</ol>
+<figure><img src="img/20_stand.png" style="width:58%"><figcaption>«Stand» tab before uploading the sign.</figcaption></figure>
+</div>
+<div class="block">
+<p>Once uploaded, you will see the file (1) with a preview. If you want to change it, click <b>«Reemplazar archivo»</b> (Replace
+file). When it is the final version, click <b>«Confirmar stand»</b> (Confirm stand) (2).</p>
+<figure><img src="img/21_stand_subido.png" style="width:52%"><figcaption>Sign uploaded, ready to confirm.</figcaption></figure>
+</div>
+</section>
+
+<!-- 5 ------------------------------------------------------------------------------------------>
+<section class="chapter" id="difusion">
+<div class="chapter-start">
+<a class="back" href="#indice">Contents ↑</a>
+<h1>5. Promotion</h1>
+<p><b>«Difusión»</b> tab. We need your authorization to publicize your participation (name, logo, website, social networks,
+dossier and advertisement) on the website, in the catalogue and on the social networks of ESIEM and the ETSi.</p>
+</div>
+
+<h2>Promotion authorization</h2>
+<div class="block">
+<ol class="steps">
+  <li>Read the authorization text (translated below) and tick the box <b>«Autorizo, en nombre de la empresa, la difusión descrita»</b> (On behalf of the company, I authorize the promotion described).</li>
+  <li>Enter the <b>full name</b> («Nombre y apellidos») and <b>position</b> («Cargo») of the person signing it.</li>
+</ol>
+<figure><img src="img/30_difusion_autorizacion.png" style="width:58%"><figcaption>Promotion authorization.</figcaption></figure>
+</div>
+<div class="note info"><b>Translation of the authorization (for information only).</b> “The company authorizes the organizers of
+ESIEM 2027 (Escuela Técnica Superior de Ingeniería, University of Seville) to publicize its participation in the event: to
+publish its name, logo, website, social networks and the material provided (dossier and advertisement) on the website, in the
+catalogue and on the social networks of ESIEM and the ETSi, and to mention it in the event's communications.”</div>
+
+<h2>Website, social networks and special content</h2>
+<div class="block">
+<ol class="steps">
+  <li><b>«Página web y redes sociales»</b> (Website and social networks): fill in the ones you have, with the full address (starting with https://). They are optional: if your company does not have one, leave it blank.</li>
+  <li><b>«Contenido especial en redes»</b> (Special social media content, optional): basic promotion is already included. If you would like to propose something extra, such as a short video introducing yourselves to the students, choose «Sí» (Yes) and the ESIEM Communication team will get in touch with your contact person.</li>
+  <li>Click <b>«Guardar cambios»</b> (Save changes).</li>
+</ol>
+<figure><img src="img/31_difusion_redes.png" style="width:52%"><figcaption>Website, social networks, special content and save button.</figcaption></figure>
+</div>
+<p>Then confirm the section with <b>«Confirmar difusión»</b> (Confirm promotion) in the box at the top. If you have not given a
+website or social networks, the confirmation window will remind you; if you have none, you can confirm anyway.</p>
+</section>
+
+<!-- 6 ------------------------------------------------------------------------------------------>
+<section class="chapter" id="dossier" style="break-before: page; margin-top: 0">
+<div class="chapter-start">
+<a class="back" href="#indice">Contents ↑</a>
+<h1>6. Dossier</h1>
+<p><b>«Dossier»</b> tab. This is the material for the catalogue of participating companies and the event website. Three files
+must be uploaded:</p>
+</div>
+<table>
+  <tr><th style="width:26%">File</th><th>What it is</th><th style="width:22%">Format</th></tr>
+  <tr><td><b>Logo</b><br><span class="legend">«Logotipo en alta calidad»</span></td><td>Company logo in high quality, preferably with a transparent background. It is the one that will appear on the website.</td><td>PNG or SVG</td></tr>
+  <tr><td><b>Corporate dossier</b><br><span class="legend">«Dossier corporativo»</span></td><td>Presentation of the company: activity, profiles you are looking for, job offers and internships.</td><td>PDF, DOC or DOCX</td></tr>
+  <tr><td><b>Advertisement</b><br><span class="legend">«Anuncio»</span></td><td>Company advertisement for the event catalogue.</td><td>PDF or image</td></tr>
+</table>
+<div class="block">
+<ol class="steps">
+  <li>Under <b>«Logotipo en alta calidad»</b>, click <b>«Seleccionar archivo»</b> (Select file) and choose the logo.</li>
+  <li>Do the same under <b>«Dossier corporativo»</b> and, further down, under <b>«Anuncio»</b>.</li>
+</ol>
+<figure><img src="img/40_dossier.png" style="width:62%"><figcaption>«Dossier» tab before uploading the files.</figcaption></figure>
+</div>
+<div class="block">
+<p>Each file is uploaded as soon as you choose it. When all three are there, click <b>«Confirmar dossier»</b> (Confirm dossier) (1).</p>
+<figure><img src="img/42_dossier_completo.png" style="width:58%"><figcaption>Uploaded files and confirm button.</figcaption></figure>
+</div>
+<div class="note info">If any of the files is already there and highlighted in yellow, the organizers have uploaded it for you:
+go to <a href="#ediciones-anteriores"><b>section 8</b></a>.</div>
+</section>
+
+<!-- 7 ------------------------------------------------------------------------------------------>
+<section class="chapter" id="asistentes">
+<div class="chapter-start">
+<a class="back" href="#indice">Contents ↑</a>
+<h1>7. People attending the event</h1>
+</div>
+<div class="block">
+<p><b>«Personas que asistirán al evento»</b> tab. Register the people from your company who will come to ESIEM. Each company can
+register <b>a maximum of 5 people</b>; at least one is needed in order to confirm.</p>
+<ol class="steps">
+  <li>Click <b>«+ Añadir persona»</b> (Add person).</li>
+</ol>
+<figure><img src="img/50_personas.png" style="width:100%"><figcaption>Empty list and button to add people.</figcaption></figure>
+</div>
+<div class="block">
+<p>The <b>«Nueva persona»</b> (New person) form opens. Fill in the first name («Nombre»), last name («Apellidos») and ID number
+(«DNI»; if you do not have a Spanish DNI, your passport or national ID number), which are required, and, if you wish, the
+position («Cargo»), email and telephone. Then:</p>
+<ol class="steps">
+  <li><b>«Participación»</b> (Participation): whether the person will be at the <b>stand</b>, will be a <b>speaker</b> («Ponente», for example at a round table) or <b>both</b> («Stand y ponente»).</li>
+  <li><b>«¿Comerá en el evento?»</b> (Will they eat at the event?) If you answer «Sí» (Yes), <b>«¿Tiene alergias?»</b> (Any allergies?) appears.</li>
+  <li>If they have any allergies, <b>specify them</b> so that we can organize the catering.</li>
+  <li>Click <b>«Guardar»</b> (Save).</li>
+</ol>
+<figure><img src="img/51_personas_formulario.png" style="width:82%"><figcaption>New person form.</figcaption></figure>
+</div>
+<div class="block">
+<p>Repeat the process for each person. In the list you can <b>«Editar»</b> (Edit) or <b>«Borrar»</b> (Delete) each of them (1).
+When you reach the maximum, the «Añadir persona» button is disabled: to add someone else, delete a person from the list. When
+the list is final, click <b>«Confirmar personas asistentes»</b> (Confirm attendees) (2).</p>
+<figure><img src="img/52_personas_lista.png" style="width:92%"><figcaption>List of registered people.</figcaption></figure>
+</div>
+<div class="note tip"><b>Tip.</b> If you do not know yet who will be coming, you can register them later. What matters is
+confirming the final list before the deadline.</div>
+</section>
+
+<!-- 8 ------------------------------------------------------------------------------------------>
+<section class="chapter" id="ediciones-anteriores">
+<div class="chapter-start">
+<a class="back" href="#indice">Contents ↑</a>
+<h1>8. If you have taken part in previous editions</h1>
+<p>If your company has already taken part in ESIEM, we may have some of your material from other years: the logo, the dossier,
+the advertisement or the stand sign. To save you work, the organizers can upload it to your portal for you, and you only have to
+review it.</p>
+</div>
+<div class="block">
+<p>Each file uploaded by the organizers appears in its tab («Dossier» for the logo, the dossier and the advertisement; «Stand»
+for the sign) highlighted in yellow, with the notice <b>«Pendiente de vuestra confirmación»</b> (Awaiting your confirmation).
+Review it and:</p>
+<ol class="steps">
+  <li>if it is the one you want to use, click <b>«Confirmar archivo»</b> (Confirm file) and, in the window, «Aceptar» (Accept);</li>
+  <li>if not, click <b>«Reemplazar archivo»</b> (Replace file) and upload your own.</li>
+</ol>
+<figure><img src="img/41_dossier_organizacion.png" style="width:56%"><figcaption>Advertisement uploaded by the organizers, awaiting confirmation.</figcaption></figure>
+</div>
+<div class="note warn"><b>Important.</b> While a file is awaiting your confirmation, its section cannot be confirmed. And
+confirming the file does not confirm the section: when all the files are there, also click <b>«Confirmar dossier»</b> or
+<b>«Confirmar stand»</b>.</div>
+<p>The other sections (general information, promotion and people attending) must be completed and confirmed again for each
+edition, even if the information has not changed.</p>
+</section>
+
+<!-- 9 ------------------------------------------------------------------------------------------>
+<section class="chapter" id="dudas">
+<div class="chapter-start">
+<a class="back" href="#indice">Contents ↑</a>
+<h1>9. Frequently asked questions and contact</h1>
+</div>
+<h2 id="listo">All done!</h2>
+<div class="block">
+<p>When you have confirmed all five sections, every card in «Estado de la participación» will show a green circle. There is
+nothing else to do in the portal: we will get in touch with you about the final details of the event.</p>
+<figure><img src="img/60_estado_final.png" style="width:100%"><figcaption>All sections confirmed.</figcaption></figure>
+</div>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3>I have confirmed a section and need to change something.</h3>
+<p>Write to us at <b>esiem-etsi@us.es</b> indicating the section and the change: the organizers can correct it or reopen the
+section so that you can change it and confirm it again.</p>
+<h3>I cannot confirm: the button is disabled.</h3>
+<p>Something required is missing. The yellow box in the tab (and the section's card in «Estado de la participación») tells you
+exactly what is missing. Remember to click «Guardar cambios» (Save changes) in «Datos generales» and «Difusión» as well.</p>
+<h3>I have lost the username or password.</h3>
+<p>Look for the ESIEM 2027 acceptance email. If you cannot find it, write to us and we will send it to you again.</p>
+<h3>Can several people from the company use the portal?</h3>
+<p>Yes, with the same username and password. Changes made by one person are seen by the others.</p>
+<h3>The deadline has passed and I have not finished.</h3>
+<p>As long as you have not confirmed a section, you can still complete it, but please do so as soon as possible and let us know:
+we need the information to prepare the catalogue, the stands and the catering on time.</p>
+
+<h2 id="contacto">Contact</h2>
+<p>If you have any questions about the portal or your participation, write to the ESIEM organizers: <b style="white-space: nowrap">esiem-etsi@us.es</b>.</p>
+<p>Thank you for taking part in ESIEM 2027!</p>
+</section>
+
+</body>
+</html>
